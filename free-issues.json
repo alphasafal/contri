@@ -1,0 +1,1208 @@
+{
+ "generatedAt": "2026-12-05T12:18:37.162Z",
+ "issues": [
+  {
+   "repo": "alexsergivan/kwant",
+   "number": 1675,
+   "title": "Add inline documentation for routing decision logic",
+   "url": "https://github.com/alexsergivan/kwant/issues/1675",
+   "labels": [
+    "documentation",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-05T11:48:44Z",
+   "language": "Rust",
+   "stars": 708,
+   "replyHours": 0.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "alexsergivan/kwant",
+   "number": 1674,
+   "title": "Improve \"Docker not found\" error message in doctor and setup",
+   "url": "https://github.com/alexsergivan/kwant/issues/1674",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-05T11:48:41Z",
+   "language": "Rust",
+   "stars": 708,
+   "replyHours": 0.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "alexsergivan/kwant",
+   "number": 1673,
+   "title": "Add validation to prevent empty bot names on creation",
+   "url": "https://github.com/alexsergivan/kwant/issues/1673",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-05T11:48:37Z",
+   "language": "Rust",
+   "stars": 708,
+   "replyHours": 0.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "tinygo-org/tinygo",
+   "number": 6125,
+   "title": "ci: nix-test fails to link on the ubuntu-26.04 runner image",
+   "url": "https://github.com/tinygo-org/tinygo/issues/6125",
+   "labels": [
+    "bug",
+    "good first issue",
+    "CI"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-28T11:05:53Z",
+   "language": "Go",
+   "stars": 18185,
+   "replyHours": 1.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "unitystation/unitystation",
+   "number": 11228,
+   "title": "Relicta needs a functioning atmospherics loop, pipes, vents, air alarms, light switches, and a lighting pass.",
+   "url": "https://github.com/unitystation/unitystation/issues/11228",
+   "labels": [
+    "Priority: Low",
+    "Good First Issue",
+    "Group: Mapping"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-05-16T06:25:24Z",
+   "language": "C#",
+   "stars": 737,
+   "replyHours": 2.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "unitystation/unitystation",
+   "number": 11121,
+   "title": "Some weapon magazines need to be updated to use Dynamic Magazine Sprites",
+   "url": "https://github.com/unitystation/unitystation/issues/11121",
+   "labels": [
+    "Good First Issue",
+    "Group: Spriting",
+    "System: Animation"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-03-06T09:00:29Z",
+   "language": "C#",
+   "stars": 737,
+   "replyHours": 2.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "unitystation/unitystation",
+   "number": 7627,
+   "title": "check/button for random character/role for new rounds (QOL)",
+   "url": "https://github.com/unitystation/unitystation/issues/7627",
+   "labels": [
+    "Type: Feature",
+    "Good First Issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2025-10-08T12:16:12Z",
+   "language": "C#",
+   "stars": 737,
+   "replyHours": 2.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "zzet/gortex",
+   "number": 1657,
+   "title": "indexer tests: no test pins recordCheckoutPublication's completion bound (cycle start after completion)",
+   "url": "https://github.com/zzet/gortex/issues/1657",
+   "labels": [
+    "good first issue",
+    "worktrees",
+    "ci-tests"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-02T09:37:33Z",
+   "language": "Go",
+   "stars": 2817,
+   "replyHours": 5,
+   "replyInstant": false
+  },
+  {
+   "repo": "zzet/gortex",
+   "number": 1649,
+   "title": "mcp tests: bound and back off the follow-up re-read loop in verifyOwnCaller",
+   "url": "https://github.com/zzet/gortex/issues/1649",
+   "labels": [
+    "good first issue",
+    "mcp",
+    "ci-tests"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-02T09:37:22Z",
+   "language": "Go",
+   "stars": 2817,
+   "replyHours": 5,
+   "replyInstant": false
+  },
+  {
+   "repo": "zzet/gortex",
+   "number": 1493,
+   "title": "Token savings not recorded for facade MCP tools (search/read/...)",
+   "url": "https://github.com/zzet/gortex/issues/1493",
+   "labels": [
+    "bug",
+    "good first issue",
+    "mcp",
+    "token-savings"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-02T09:36:51Z",
+   "language": "Go",
+   "stars": 2817,
+   "replyHours": 5,
+   "replyInstant": false
+  },
+  {
+   "repo": "cheaper-inference/OmniRoute",
+   "number": 20501,
+   "title": "feat: Copilot system prompt and routing are half-Spanish",
+   "url": "https://github.com/cheaper-inference/OmniRoute/issues/20501",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-11-18T19:21:42Z",
+   "language": "TypeScript",
+   "stars": 92325,
+   "replyHours": 5.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "symfony/symfony",
+   "number": 51897,
+   "title": "Missing translations for Burmese (my)",
+   "url": "https://github.com/symfony/symfony/issues/51897",
+   "labels": [
+    "Good first issue",
+    "Help wanted",
+    "Missing translations"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-12-04T17:28:18Z",
+   "language": "PHP",
+   "stars": 31536,
+   "replyHours": 5.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "symfony/symfony",
+   "number": 51903,
+   "title": "Missing translations for Welsh (cy)",
+   "url": "https://github.com/symfony/symfony/issues/51903",
+   "labels": [
+    "Good first issue",
+    "Help wanted",
+    "Missing translations"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-30T19:45:56Z",
+   "language": "PHP",
+   "stars": 31536,
+   "replyHours": 5.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "symfony/symfony",
+   "number": 68435,
+   "title": "Missing translations for Standard Moroccan Tamazight (zgh)",
+   "url": "https://github.com/symfony/symfony/issues/68435",
+   "labels": [
+    "Good first issue",
+    "Help wanted",
+    "Missing translations"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-30T19:45:54Z",
+   "language": "PHP",
+   "stars": 31536,
+   "replyHours": 5.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "Revolutionary-Games/Thrive",
+   "number": 5096,
+   "title": "Create an icon to represent default organelle state / no upgrade selected",
+   "url": "https://github.com/Revolutionary-Games/Thrive/issues/5096",
+   "labels": [
+    "easy",
+    "2d_art",
+    "gui",
+    "good first issue"
+   ],
+   "comments": 9,
+   "updatedAt": "2024-06-03T12:20:09Z",
+   "language": "C#",
+   "stars": 3905,
+   "replyHours": 5.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "Revolutionary-Games/Thrive",
+   "number": 4766,
+   "title": "Make translation trailing lines always check all files on windows",
+   "url": "https://github.com/Revolutionary-Games/Thrive/issues/4766",
+   "labels": [
+    "easy",
+    "programming",
+    "good first issue",
+    "bug",
+    "C#",
+    "platform:windows"
+   ],
+   "comments": 0,
+   "updatedAt": "2024-01-04T13:05:50Z",
+   "language": "C#",
+   "stars": 3905,
+   "replyHours": 5.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "Revolutionary-Games/Thrive",
+   "number": 3410,
+   "title": "Write creative descriptions to the gallery items",
+   "url": "https://github.com/Revolutionary-Games/Thrive/issues/3410",
+   "labels": [
+    "easy",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2022-06-14T16:34:38Z",
+   "language": "C#",
+   "stars": 3905,
+   "replyHours": 5.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "quarkusio/quarkus",
+   "number": 6983,
+   "title": "Document and expose documentation of BuildItems in an automated fashion",
+   "url": "https://github.com/quarkusio/quarkus/issues/6983",
+   "labels": [
+    "kind/enhancement",
+    "good first issue"
+   ],
+   "comments": 8,
+   "updatedAt": "2020-03-24T19:51:39Z",
+   "language": "Java",
+   "stars": 16025,
+   "replyHours": 9.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 27210,
+   "title": "XY focus remembers a dead end forever: `TryMoveFocus` keeps failing after a new candidate appears",
+   "url": "https://github.com/unoplatform/uno/issues/27210",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "triage/untriaged",
+    "platform/all",
+    "difficulty/starter 🚀",
+    "area/focus",
+    "area/porting 🖨️"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T13:30:02Z",
+   "language": "C#",
+   "stars": 10142,
+   "replyHours": 14.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 27172,
+   "title": "XamlReader rejects text-content Geometry resources inside a DataTemplate or ControlTemplate (\"does not support direct content\")",
+   "url": "https://github.com/unoplatform/uno/issues/27172",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "triage/untriaged",
+    "area/xaml-reader",
+    "project/core-tools 🛠️",
+    "platform/all",
+    "difficulty/starter 🚀"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T12:49:12Z",
+   "language": "C#",
+   "stars": 10142,
+   "replyHours": 14.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 27157,
+   "title": "JumpList.SaveAsync throws on Android when there are more items than the launcher's shortcut limit",
+   "url": "https://github.com/unoplatform/uno/issues/27157",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "platform/android 🤖",
+    "triage/untriaged",
+    "project/non-ui ⚙️",
+    "difficulty/starter 🚀"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T12:24:00Z",
+   "language": "C#",
+   "stars": 10142,
+   "replyHours": 14.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "jbangdev/jbang",
+   "number": 313,
+   "title": "add flatpack distro",
+   "url": "https://github.com/jbangdev/jbang/issues/313",
+   "labels": [
+    "good first issue",
+    "installers"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-04T14:05:38Z",
+   "language": "Java",
+   "stars": 1889,
+   "replyHours": 16.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "jbangdev/jbang",
+   "number": 862,
+   "title": "allow .war files to run things like jenkins",
+   "url": "https://github.com/jbangdev/jbang/issues/862",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 5,
+   "updatedAt": "2021-05-09T18:39:57Z",
+   "language": "Java",
+   "stars": 1889,
+   "replyHours": 16.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "MISP/MISP",
+   "number": 3438,
+   "title": "Enhance footer to include link to privacy policy",
+   "url": "https://github.com/MISP/MISP/issues/3438",
+   "labels": [
+    "T: feature request",
+    "S: stale",
+    "good first issue"
+   ],
+   "comments": 4,
+   "updatedAt": "2026-06-09T23:43:57Z",
+   "language": "PHP",
+   "stars": 6742,
+   "replyHours": 18.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "MISP/MISP",
+   "number": 9403,
+   "title": "[3.x-migration] SharingGroupBlueprints",
+   "url": "https://github.com/MISP/MISP/issues/9403",
+   "labels": [
+    "good first issue",
+    "3.x-migration",
+    "3.x-phase-2"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-08-27T12:03:11Z",
+   "language": "PHP",
+   "stars": 6742,
+   "replyHours": 18.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "MISP/MISP",
+   "number": 8881,
+   "title": "[3.x-migration] TagCollectionTag",
+   "url": "https://github.com/MISP/MISP/issues/8881",
+   "labels": [
+    "good first issue",
+    "3.x-migration",
+    "3.x-phase-2"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-11-22T14:53:42Z",
+   "language": "PHP",
+   "stars": 6742,
+   "replyHours": 18.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "truffleruby/truffleruby",
+   "number": 2825,
+   "title": "ObjectSpace.each_object(Module) should visit singleton classes",
+   "url": "https://github.com/truffleruby/truffleruby/issues/2825",
+   "labels": [
+    "compatibility",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-19T10:33:51Z",
+   "language": "Ruby",
+   "stars": 3229,
+   "replyHours": 21,
+   "replyInstant": false
+  },
+  {
+   "repo": "truffleruby/truffleruby",
+   "number": 4282,
+   "title": "Assert assignPositionOnly() and copyNewlineFlag() are never called on a SequenceNode",
+   "url": "https://github.com/truffleruby/truffleruby/issues/4282",
+   "labels": [
+    "good first issue",
+    "cleanup"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-19T10:33:47Z",
+   "language": "Ruby",
+   "stars": 3229,
+   "replyHours": 21,
+   "replyInstant": false
+  },
+  {
+   "repo": "truffleruby/truffleruby",
+   "number": 1498,
+   "title": "#load should prioritize $LOAD_PATH before the `pwd`",
+   "url": "https://github.com/truffleruby/truffleruby/issues/1498",
+   "labels": [
+    "compatibility",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-11-19T10:31:57Z",
+   "language": "Ruby",
+   "stars": 3229,
+   "replyHours": 21,
+   "replyInstant": false
+  },
+  {
+   "repo": "rubocop/rubocop",
+   "number": 8022,
+   "title": "Quick performance review",
+   "url": "https://github.com/rubocop/rubocop/issues/8022",
+   "labels": [
+    "enhancement",
+    "refactoring",
+    "good first issue",
+    "help wanted"
+   ],
+   "comments": 14,
+   "updatedAt": "2026-09-01T06:07:34Z",
+   "language": "Ruby",
+   "stars": 12928,
+   "replyHours": 44.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "lobsters/lobsters",
+   "number": 2238,
+   "title": "Deleting the second copy of a private message returns 500 when its notification exists",
+   "url": "https://github.com/lobsters/lobsters/issues/2238",
+   "labels": [
+    "bug",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-30T17:12:22Z",
+   "language": "Ruby",
+   "stars": 4865,
+   "replyHours": 122.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "lobsters/lobsters",
+   "number": 2237,
+   "title": "Anonymous comment JSON remains readable after its story is removed",
+   "url": "https://github.com/lobsters/lobsters/issues/2237",
+   "labels": [
+    "bug",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-29T20:14:33Z",
+   "language": "Ruby",
+   "stars": 4865,
+   "replyHours": 122.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "lobsters/lobsters",
+   "number": 2239,
+   "title": "Account deactivation bypasses cleanup for messages already deleted by the other party",
+   "url": "https://github.com/lobsters/lobsters/issues/2239",
+   "labels": [
+    "bug",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-29T20:14:26Z",
+   "language": "Ruby",
+   "stars": 4865,
+   "replyHours": 122.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "memgraph/memgraph",
+   "number": 2460,
+   "title": "Extend MGP API with enum and point data type",
+   "url": "https://github.com/memgraph/memgraph/issues/2460",
+   "labels": [
+    "feature",
+    "good first issue",
+    "community",
+    "Effort - Low",
+    "Severity - S2",
+    "Priority - Later",
+    "Frequency - Monthly",
+    "Reach - Some"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-29T02:30:59Z",
+   "language": "C++",
+   "stars": 4689,
+   "replyHours": 180.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "memgraph/memgraph",
+   "number": 471,
+   "title": "Fix min int value throws error",
+   "url": "https://github.com/memgraph/memgraph/issues/471",
+   "labels": [
+    "bug",
+    "good first issue",
+    "needs triage",
+    "community",
+    "Effort - Low",
+    "Severity - S3",
+    "Priority - Later",
+    "Frequency - Monthly",
+    "Reach - VeryFew"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-11-29T02:27:54Z",
+   "language": "C++",
+   "stars": 4689,
+   "replyHours": 180.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "memgraph/memgraph",
+   "number": 1600,
+   "title": "Implement a COLLECT subquery that correctly handles null values",
+   "url": "https://github.com/memgraph/memgraph/issues/1600",
+   "labels": [
+    "feature",
+    "good first issue",
+    "community",
+    "Effort - Low",
+    "Severity - S3",
+    "Priority - Later",
+    "Frequency - Monthly",
+    "Reach - VeryFew"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-29T02:27:41Z",
+   "language": "C++",
+   "stars": 4689,
+   "replyHours": 180.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 13196,
+   "title": "`bun -` keeps running forever",
+   "url": "https://github.com/oven-sh/bun/issues/13196",
+   "labels": [
+    "bug",
+    "good first issue",
+    "cli",
+    "confirmed bug"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-30T06:33:01Z",
+   "language": "Rust",
+   "stars": 97243,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "Agent-Field/CodeAF",
+   "number": 1007,
+   "title": "ask's options sent as a JSON string still gets refused: unwrapEncoded does not fire when the list carries blocks",
+   "url": "https://github.com/Agent-Field/CodeAF/issues/1007",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-18T14:00:31Z",
+   "language": "Go",
+   "stars": 893,
+   "replyHours": 0,
+   "replyInstant": true
+  },
+  {
+   "repo": "Agent-Field/CodeAF",
+   "number": 1053,
+   "title": "cmd/codeaf: quitting a keyless first run leaves a raw Go log line on the terminal",
+   "url": "https://github.com/Agent-Field/CodeAF/issues/1053",
+   "labels": [
+    "bug",
+    "area:chat",
+    "sev:papercut",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-18T14:00:30Z",
+   "language": "Go",
+   "stars": 893,
+   "replyHours": 0,
+   "replyInstant": true
+  },
+  {
+   "repo": "Agent-Field/CodeAF",
+   "number": 1475,
+   "title": "The manual's tab-row examples show the wrong spacing after home",
+   "url": "https://github.com/Agent-Field/CodeAF/issues/1475",
+   "labels": [
+    "bug",
+    "area:chat",
+    "sev:papercut",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-18T14:00:30Z",
+   "language": "Go",
+   "stars": 893,
+   "replyHours": 0,
+   "replyInstant": true
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 14498,
+   "title": "`undici.Agent` is missing `async close()` method",
+   "url": "https://github.com/oven-sh/bun/issues/14498",
+   "labels": [
+    "bug",
+    "good first issue",
+    "confirmed bug"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-08-04T23:40:40Z",
+   "language": "Rust",
+   "stars": 97243,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 3888,
+   "title": "Automatically create directories for the path passed to `new Database` ",
+   "url": "https://github.com/oven-sh/bun/issues/3888",
+   "labels": [
+    "enhancement",
+    "bun:sqlite",
+    "bun.js",
+    "good first issue"
+   ],
+   "comments": 10,
+   "updatedAt": "2025-11-25T01:47:02Z",
+   "language": "Rust",
+   "stars": 97243,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 12142,
+   "title": "Clarify weekly attendance chart coverage for empty and future ranges",
+   "url": "https://github.com/ChurchCRM/CRM/issues/12142",
+   "labels": [
+    "good first issue",
+    "follow-up"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T23:18:28Z",
+   "language": "PHP",
+   "stars": 1009,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 12163,
+   "title": "Telemetry: omit plugin properties when the approved registry is unavailable",
+   "url": "https://github.com/ChurchCRM/CRM/issues/12163",
+   "labels": [
+    "Platform: Plugin",
+    "good first issue",
+    "follow-up"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T22:10:15Z",
+   "language": "PHP",
+   "stars": 1009,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 12230,
+   "title": "Show readable names in custom field Security Option lists",
+   "url": "https://github.com/ChurchCRM/CRM/issues/12230",
+   "labels": [
+    "UI",
+    "good first issue",
+    "follow-up"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T22:10:12Z",
+   "language": "PHP",
+   "stars": 1009,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 30,
+   "title": "Enable Running Evaluations in Agent Playground",
+   "url": "https://github.com/future-agi/future-agi/issues/30",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "agent-playground"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-04T14:39:15Z",
+   "language": "Python",
+   "stars": 2313,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 27,
+   "title": "Add Code Execution Node with Multi-Language Support",
+   "url": "https://github.com/future-agi/future-agi/issues/27",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "agent-playground"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-04T14:34:19Z",
+   "language": "Python",
+   "stars": 2313,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 572,
+   "title": "Add starter widget templates in the widget editor",
+   "url": "https://github.com/future-agi/future-agi/issues/572",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-04T11:07:21Z",
+   "language": "Python",
+   "stars": 2313,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "erkamyaman/rust-anything",
+   "number": 1450,
+   "title": "PowerShell: analyze misses a time-only `[datetime]::Parse(` whose string is on the next line, which bridge keeps",
+   "url": "https://github.com/erkamyaman/rust-anything/issues/1450",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T08:05:20Z",
+   "language": "Rust",
+   "stars": 14217,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "erkamyaman/rust-anything",
+   "number": 1445,
+   "title": "The `observes` comment points at tests/post_call_state.rs, which has the TS, Python and Ruby tests only",
+   "url": "https://github.com/erkamyaman/rust-anything/issues/1445",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T08:05:09Z",
+   "language": "Rust",
+   "stars": 14217,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "erkamyaman/rust-anything",
+   "number": 1377,
+   "title": "Website Record and replay page leaves out `.removed`, `.effects` and the `remove` input, and still says \"six languages\"",
+   "url": "https://github.com/erkamyaman/rust-anything/issues/1377",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-03T20:19:15Z",
+   "language": "Rust",
+   "stars": 14217,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "trina-app/trina-ax",
+   "number": 468,
+   "title": "Skill packs: card news, intro deck and promo video exist only in English and Korean",
+   "url": "https://github.com/trina-app/trina-ax/issues/468",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-11-28T11:27:21Z",
+   "language": "TypeScript",
+   "stars": 518,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 802,
+   "title": "[pnpm] capture requiresBuild and hasBin attributes",
+   "url": "https://github.com/cdxgen/cdxgen/issues/802",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-11-27T04:46:32Z",
+   "language": "JavaScript",
+   "stars": 1145,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 2478,
+   "title": "[FEATURE REQUEST]Add Customizable Key Remapping to the Editor via a Config File",
+   "url": "https://github.com/stride3d/stride/issues/2478",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area-GameStudio",
+    "area-Input"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-31T01:11:43Z",
+   "language": "C#",
+   "stars": 7985,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 1726,
+   "title": "Wiki - Add the below so we know how to update contributors in Readme",
+   "url": "https://github.com/stride3d/stride/issues/1726",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "priority-Low",
+    "area-Doc"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-31T01:06:22Z",
+   "language": "C#",
+   "stars": 7985,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 257,
+   "title": "[Request] Video Tutorials ",
+   "url": "https://github.com/stride3d/stride/issues/257",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area-Doc"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-10-31T01:02:24Z",
+   "language": "C#",
+   "stars": 7985,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 1699,
+   "title": "[cli] container image-based generator",
+   "url": "https://github.com/cdxgen/cdxgen/issues/1699",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-30T16:55:35Z",
+   "language": "JavaScript",
+   "stars": 1145,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 920,
+   "title": "[formulation] formulation section is not populated without git",
+   "url": "https://github.com/cdxgen/cdxgen/issues/920",
+   "labels": [
+    "good first issue",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-30T16:53:22Z",
+   "language": "JavaScript",
+   "stars": 1145,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "organicmaps/organicmaps",
+   "number": 12106,
+   "title": "Make sure opening hours show proper schedule on selecting another POI",
+   "url": "https://github.com/organicmaps/organicmaps/issues/12106",
+   "labels": [
+    "Good first issue",
+    "Android",
+    "UI"
+   ],
+   "comments": 7,
+   "updatedAt": "2026-10-09T07:00:19Z",
+   "language": "C++",
+   "stars": 16248,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "esbmc/esbmc",
+   "number": 94,
+   "title": "Regression tests should have a \"no simplify\" mode",
+   "url": "https://github.com/esbmc/esbmc/issues/94",
+   "labels": [
+    "test",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-09-14T09:25:03Z",
+   "language": "C++",
+   "stars": 555,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "esbmc/esbmc",
+   "number": 2282,
+   "title": "False positives/false negatives in test cases due `--no-unwinding-assertions`. Improve `memcpy`",
+   "url": "https://github.com/esbmc/esbmc/issues/2282",
+   "labels": [
+    "test",
+    "good first issue",
+    "OM"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-09-11T18:03:01Z",
+   "language": "C++",
+   "stars": 555,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "esbmc/esbmc",
+   "number": 1762,
+   "title": "Cleanup comments and duplicated code in `get_decl_name`.",
+   "url": "https://github.com/esbmc/esbmc/issues/1762",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "clang-c-frontend"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-09-11T18:01:59Z",
+   "language": "C++",
+   "stars": 555,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "organicmaps/organicmaps",
+   "number": 10142,
+   "title": "Add Bluesky and Mastodon to the Edit Place screen",
+   "url": "https://github.com/organicmaps/organicmaps/issues/10142",
+   "labels": [
+    "Good first issue",
+    "Raw Idea",
+    "Editor",
+    "POI Info"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-09-09T06:31:06Z",
+   "language": "C++",
+   "stars": 16248,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "organicmaps/organicmaps",
+   "number": 10784,
+   "title": "Distance to stop in route",
+   "url": "https://github.com/organicmaps/organicmaps/issues/10784",
+   "labels": [
+    "Good first issue",
+    "UI",
+    "Route Planning"
+   ],
+   "comments": 10,
+   "updatedAt": "2026-07-30T14:56:29Z",
+   "language": "C++",
+   "stars": 16248,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "sgl-project/sglang",
+   "number": 1190,
+   "title": "[Feature] Jamba 1.5 Support PLS",
+   "url": "https://github.com/sgl-project/sglang/issues/1190",
+   "labels": [
+    "good first issue",
+    "new-model"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-03-11T17:32:06Z",
+   "language": "Python",
+   "stars": 39432,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "metasfresh/metasfresh",
+   "number": 5010,
+   "title": "Support Automatic Numbering on Purchase Requisition",
+   "url": "https://github.com/metasfresh/metasfresh/issues/5010",
+   "labels": [
+    "type:enhancement",
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-07-28T13:29:47Z",
+   "language": "Java",
+   "stars": 2477,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ggml-org/llama.cpp",
+   "number": 10747,
+   "title": "Compile bug: ios swift xcode build error when upgrade to llama : use cmake for swift build ",
+   "url": "https://github.com/ggml-org/llama.cpp/issues/10747",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "build"
+   ],
+   "comments": 41,
+   "updatedAt": "2025-03-21T15:58:29Z",
+   "language": "C++",
+   "stars": 137404,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ggml-org/llama.cpp",
+   "number": 5276,
+   "title": "MiniCPM 2b model support?",
+   "url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 26,
+   "updatedAt": "2024-04-23T08:21:55Z",
+   "language": "C++",
+   "stars": 137404,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "metasfresh/metasfresh",
+   "number": 4178,
+   "title": "Pricing Conditions Cockpit Translations in Material Cockpit",
+   "url": "https://github.com/metasfresh/metasfresh/issues/4178",
+   "labels": [
+    "type:enhancement",
+    "good first issue",
+    "bug_please_use_type:bug_instead",
+    "status:IT-failed",
+    "branch:release",
+    "topic:PricingConditions"
+   ],
+   "comments": 1,
+   "updatedAt": "2018-09-13T08:45:39Z",
+   "language": "Java",
+   "stars": 2477,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "metasfresh/metasfresh",
+   "number": 4227,
+   "title": "Translation Table for c_job",
+   "url": "https://github.com/metasfresh/metasfresh/issues/4227",
+   "labels": [
+    "type:enhancement",
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2018-06-14T05:27:26Z",
+   "language": "Java",
+   "stars": 2477,
+   "replyHours": null,
+   "replyInstant": false
+  }
+ ]
+}
