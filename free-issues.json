@@ -1,0 +1,1271 @@
+{
+ "generatedAt": "2026-12-11T19:54:28.144Z",
+ "issues": [
+  {
+   "repo": "neomjs/neo",
+   "number": 20531,
+   "title": "Author Agent Operator entry guide in learn/agentos/ routing to the one-command door (gated on #20114)",
+   "url": "https://github.com/neomjs/neo/issues/20531",
+   "labels": [
+    "documentation",
+    "enhancement",
+    "help wanted",
+    "good first issue",
+    "ai",
+    "agent-os"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-12-11T16:44:15Z",
+   "language": "JavaScript",
+   "stars": 3329,
+   "replyHours": 0.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "neomjs/neo",
+   "number": 23868,
+   "title": "Build Gravity Desk WebGL2 spacetime mesh, lensing, and N-body core",
+   "url": "https://github.com/neomjs/neo/issues/23868",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "good first issue",
+    "ai",
+    "examples"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-08T22:24:41Z",
+   "language": "JavaScript",
+   "stars": 3329,
+   "replyHours": 0.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "Asymptote-Labs/agent-beacon",
+   "number": 1671,
+   "title": "memory: evaluations run re-scores traces that already have a completed evaluation",
+   "url": "https://github.com/Asymptote-Labs/agent-beacon/issues/1671",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "go"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-10T05:46:48Z",
+   "language": "Go",
+   "stars": 4442,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "Asymptote-Labs/agent-beacon",
+   "number": 1661,
+   "title": "browser-extension: Perplexity coverage gaps (bare host, Spaces, uploads, Labs)",
+   "url": "https://github.com/Asymptote-Labs/agent-beacon/issues/1661",
+   "labels": [
+    "documentation",
+    "enhancement",
+    "good first issue",
+    "javascript",
+    "browser-extension",
+    "chat-site"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-10T05:06:20Z",
+   "language": "Go",
+   "stars": 4442,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "Asymptote-Labs/agent-beacon",
+   "number": 1655,
+   "title": "browser-extension: capture Mistral Le Chat (chat.mistral.ai) chats",
+   "url": "https://github.com/Asymptote-Labs/agent-beacon/issues/1655",
+   "labels": [
+    "documentation",
+    "enhancement",
+    "good first issue",
+    "go",
+    "javascript",
+    "browser-extension",
+    "chat-site"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-10T05:06:10Z",
+   "language": "Go",
+   "stars": 4442,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "tailscale/tailscale",
+   "number": 7436,
+   "title": "Update goupnp dependency",
+   "url": "https://github.com/tailscale/tailscale/issues/7436",
+   "labels": [
+    "good first issue",
+    "portmap"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-11-04T06:50:04Z",
+   "language": "Go",
+   "stars": 40775,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "tailscale/tailscale",
+   "number": 2424,
+   "title": "windows: Unfinished authentication flow stuck in 'connecting' state without clear way to reset",
+   "url": "https://github.com/tailscale/tailscale/issues/2424",
+   "labels": [
+    "good first issue",
+    "OS-windows",
+    "L3 Some users",
+    "P2 Aggravating",
+    "T5 Usability"
+   ],
+   "comments": 1,
+   "updatedAt": "2023-01-26T20:08:04Z",
+   "language": "Go",
+   "stars": 40775,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "tailscale/tailscale",
+   "number": 882,
+   "title": "Make Netgear ReadyNAS package",
+   "url": "https://github.com/tailscale/tailscale/issues/882",
+   "labels": [
+    "good first issue",
+    "help wanted",
+    "packaging",
+    "L1 Very few",
+    "T0 New feature",
+    "fr"
+   ],
+   "comments": 3,
+   "updatedAt": "2022-07-10T03:02:42Z",
+   "language": "Go",
+   "stars": 40775,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "horizon-rust/horizon",
+   "number": 11623,
+   "title": "Time visual bug",
+   "url": "https://github.com/horizon-rust/horizon/issues/11623",
+   "labels": [
+    "bug",
+    "good first issue",
+    "from-discord"
+   ],
+   "comments": 5,
+   "updatedAt": "2026-12-10T00:04:38Z",
+   "language": "Rust",
+   "stars": 12041,
+   "replyHours": 1.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "horizon-rust/horizon",
+   "number": 17583,
+   "title": "Launcher: sign-in blocked with child-account message although the account is an adult with no family group",
+   "url": "https://github.com/horizon-rust/horizon/issues/17583",
+   "labels": [
+    "bug",
+    "good first issue",
+    "launcher"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-24T04:48:40Z",
+   "language": "Rust",
+   "stars": 12041,
+   "replyHours": 1.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "CleverRaven/Cataclysm-DDA",
+   "number": 89316,
+   "title": "Krecks seem to do blunt/bash damage despite being described as \"biting\" you, and leave bruises with no scratches.",
+   "url": "https://github.com/CleverRaven/Cataclysm-DDA/issues/89316",
+   "labels": [
+    "Good First Issue",
+    "(S2 - Confirmed)",
+    "[JSON]"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-20T16:19:04Z",
+   "language": "C++",
+   "stars": 13649,
+   "replyHours": 1.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "CleverRaven/Cataclysm-DDA",
+   "number": 69652,
+   "title": "Custom fins don't have a crafting recipe",
+   "url": "https://github.com/CleverRaven/Cataclysm-DDA/issues/69652",
+   "labels": [
+    "Good First Issue",
+    "(S2 - Confirmed)"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-07-06T00:42:03Z",
+   "language": "C++",
+   "stars": 13649,
+   "replyHours": 1.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "CleverRaven/Cataclysm-DDA",
+   "number": 81876,
+   "title": "intermodal transport containers",
+   "url": "https://github.com/CleverRaven/Cataclysm-DDA/issues/81876",
+   "labels": [
+    "Good First Issue",
+    "<Suggestion / Discussion>",
+    "Map / Mapgen",
+    "Vehicles",
+    "Spawn"
+   ],
+   "comments": 2,
+   "updatedAt": "2025-07-18T14:11:47Z",
+   "language": "C++",
+   "stars": 13649,
+   "replyHours": 1.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1794,
+   "title": "Upload form missing a number of options",
+   "url": "https://github.com/e621ng/glutamate/issues/1794",
+   "labels": [
+    "Type: Feature",
+    "Lang: JS",
+    "Lang: HTML",
+    "Lang: CSS",
+    "Uploads",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-06-30T17:49:30Z",
+   "language": "Ruby",
+   "stars": 609,
+   "replyHours": 2.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1756,
+   "title": "Comment search should have a method of viewing results under the threshold",
+   "url": "https://github.com/e621ng/glutamate/issues/1756",
+   "labels": [
+    "Type: Feature",
+    "Lang: Ruby",
+    "Lang: JS",
+    "Lang: HTML",
+    "Lang: CSS",
+    "Comments",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-04-28T15:04:39Z",
+   "language": "Ruby",
+   "stars": 609,
+   "replyHours": 2.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1829,
+   "title": "[UI] Add data elements to indexes, tables, and partials",
+   "url": "https://github.com/e621ng/glutamate/issues/1829",
+   "labels": [
+    "Type: Project",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-04-15T15:37:32Z",
+   "language": "Ruby",
+   "stars": 609,
+   "replyHours": 2.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/maui",
+   "number": 12857,
+   "title": "Add more Media* permissions for Android",
+   "url": "https://github.com/dotnet/maui/issues/12857",
+   "labels": [
+    "t/enhancement ☀️",
+    "good first issue",
+    "proposal/open",
+    "platform/android",
+    "p/3",
+    "area-essentials"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-10-29T12:31:18Z",
+   "language": "C#",
+   "stars": 23328,
+   "replyHours": 2.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/maui",
+   "number": 10884,
+   "title": "[Enhancement] Label Autofit Font",
+   "url": "https://github.com/dotnet/maui/issues/10884",
+   "labels": [
+    "good first issue",
+    "proposal/open",
+    "area-fonts"
+   ],
+   "comments": 5,
+   "updatedAt": "2026-10-29T11:33:30Z",
+   "language": "C#",
+   "stars": 23328,
+   "replyHours": 2.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/maui",
+   "number": 8328,
+   "title": "Order of SwipeView items inconsistent across different platforms",
+   "url": "https://github.com/dotnet/maui/issues/8328",
+   "labels": [
+    "t/bug",
+    "good first issue",
+    "platform/windows",
+    "platform/android",
+    "area-controls-swipeview"
+   ],
+   "comments": 8,
+   "updatedAt": "2026-10-28T19:51:00Z",
+   "language": "C#",
+   "stars": 23328,
+   "replyHours": 2.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "DOMjudge/domjudge",
+   "number": 2768,
+   "title": "Allow exporting data (static scoreboard, clarifications, ...) via API",
+   "url": "https://github.com/DOMjudge/domjudge/issues/2768",
+   "labels": [
+    "enhancement",
+    "API",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2025-05-09T19:43:40Z",
+   "language": "PHP",
+   "stars": 930,
+   "replyHours": 3,
+   "replyInstant": false
+  },
+  {
+   "repo": "DOMjudge/domjudge",
+   "number": 2484,
+   "title": "Improve create rejudgings page",
+   "url": "https://github.com/DOMjudge/domjudge/issues/2484",
+   "labels": [
+    "enhancement",
+    "web interface",
+    "good first issue",
+    "webbackend"
+   ],
+   "comments": 0,
+   "updatedAt": "2024-11-22T09:55:53Z",
+   "language": "PHP",
+   "stars": 930,
+   "replyHours": 3,
+   "replyInstant": false
+  },
+  {
+   "repo": "DOMjudge/domjudge",
+   "number": 2276,
+   "title": "Improve visibility of \"Scaling and load testing\" information in DOMjudge documentation",
+   "url": "https://github.com/DOMjudge/domjudge/issues/2276",
+   "labels": [
+    "documentation",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-12-06T22:19:59Z",
+   "language": "PHP",
+   "stars": 930,
+   "replyHours": 3,
+   "replyInstant": false
+  },
+  {
+   "repo": "NVIDIA/cudf",
+   "number": 10908,
+   "title": "[FEA] Add support to str.normalize_spaces and str.normalize_characters in dask_cudf",
+   "url": "https://github.com/NVIDIA/cudf/issues/10908",
+   "labels": [
+    "feature request",
+    "good first issue",
+    "Python"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-09-01T20:14:07Z",
+   "language": "C++",
+   "stars": 9827,
+   "replyHours": 3.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "NVIDIA/cudf",
+   "number": 16235,
+   "title": "[FEA] Port the logic at page_data.cu:282 to use `thread_group`s and avoid the magic 32 multiples.",
+   "url": "https://github.com/NVIDIA/cudf/issues/16235",
+   "labels": [
+    "feature request",
+    "0 - Backlog",
+    "good first issue",
+    "libcudf"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-06-23T19:08:40Z",
+   "language": "C++",
+   "stars": 9827,
+   "replyHours": 3.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "NVIDIA/cudf",
+   "number": 10394,
+   "title": "[FEA] Cleanup of unneeded functions in Python aggregation types.",
+   "url": "https://github.com/NVIDIA/cudf/issues/10394",
+   "labels": [
+    "feature request",
+    "good first issue",
+    "Python"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-06-23T19:06:35Z",
+   "language": "C++",
+   "stars": 9827,
+   "replyHours": 3.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/sedona",
+   "number": 2474,
+   "title": "New Example for Sedona Java Implementation",
+   "url": "https://github.com/apache/sedona/issues/2474",
+   "labels": [
+    "java",
+    "good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-09-02T04:17:33Z",
+   "language": "Java",
+   "stars": 2438,
+   "replyHours": 4.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/beam",
+   "number": 18013,
+   "title": "Check immutability violations in DirectPipelineRunner",
+   "url": "https://github.com/apache/beam/issues/18013",
+   "labels": [
+    "stale",
+    "python",
+    "core",
+    "new feature",
+    "P3",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-07T12:50:13Z",
+   "language": "Java",
+   "stars": 8737,
+   "replyHours": 5.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/beam",
+   "number": 18005,
+   "title": "Retry failures in the DirectRunner",
+   "url": "https://github.com/apache/beam/issues/18005",
+   "labels": [
+    "stale",
+    "runners",
+    "direct",
+    "P3",
+    "improvement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-05T01:53:54Z",
+   "language": "Java",
+   "stars": 8737,
+   "replyHours": 5.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/beam",
+   "number": 17983,
+   "title": "ProtoIO",
+   "url": "https://github.com/apache/beam/issues/17983",
+   "labels": [
+    "stale",
+    "java",
+    "io",
+    "gcp",
+    "new feature",
+    "P3",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-04T17:14:00Z",
+   "language": "Java",
+   "stars": 8737,
+   "replyHours": 5.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "Pumpkin-MC/Pumpkin",
+   "number": 4256,
+   "title": "[TRACKER] Mob Vanilla Parity: Ghast",
+   "url": "https://github.com/Pumpkin-MC/Pumpkin/issues/4256",
+   "labels": [
+    "good first issue",
+    "mobai",
+    "entity"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-23T12:59:51Z",
+   "language": "Rust",
+   "stars": 13246,
+   "replyHours": 12.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "Pumpkin-MC/Pumpkin",
+   "number": 4279,
+   "title": "[TRACKER] Mob Vanilla Parity: Ender Dragon (Jean?)",
+   "url": "https://github.com/Pumpkin-MC/Pumpkin/issues/4279",
+   "labels": [
+    "good first issue",
+    "mobai",
+    "entity"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-13T20:30:04Z",
+   "language": "Rust",
+   "stars": 13246,
+   "replyHours": 12.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "Pumpkin-MC/Pumpkin",
+   "number": 4277,
+   "title": "[TRACKER] Mob Vanilla Parity: Zolign",
+   "url": "https://github.com/Pumpkin-MC/Pumpkin/issues/4277",
+   "labels": [
+    "good first issue",
+    "mobai",
+    "entity"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-13T20:30:01Z",
+   "language": "Rust",
+   "stars": 13246,
+   "replyHours": 12.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "grafana/mimir",
+   "number": 2911,
+   "title": "Docs feedback: /operators-guide/configure/reference-configuration-parameters/index.md",
+   "url": "https://github.com/grafana/mimir/issues/2911",
+   "labels": [
+    "good first issue",
+    "type/docs",
+    "hacktoberfest",
+    "keep-alive"
+   ],
+   "comments": 2,
+   "updatedAt": "2023-11-10T14:25:07Z",
+   "language": "Go",
+   "stars": 5308,
+   "replyHours": 14.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "woocommerce/woocommerce",
+   "number": 34162,
+   "title": "[Enhancement]: WooCommerce Tax Experimental Feature as a Core element",
+   "url": "https://github.com/woocommerce/woocommerce/issues/34162",
+   "labels": [
+    "Enhancement",
+    "Good First Issue",
+    "Tax",
+    "plugin: woocommerce",
+    "type: community contribution",
+    "Escargot",
+    "needs: engineering"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-06-30T19:57:44Z",
+   "language": "PHP",
+   "stars": 10629,
+   "replyHours": 15.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "Comfy-Org/ComfyUI_frontend",
+   "number": 6447,
+   "title": "Identify the node causing errors directly in error traceback",
+   "url": "https://github.com/Comfy-Org/ComfyUI_frontend/issues/6447",
+   "labels": [
+    "good first issue",
+    "area:ui",
+    "Feature"
+   ],
+   "comments": 7,
+   "updatedAt": "2026-06-27T20:41:00Z",
+   "language": "TypeScript",
+   "stars": 2157,
+   "replyHours": 66,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 12995,
+   "title": "Family merge: per-merge photo backup path and partial-copy cleanup",
+   "url": "https://github.com/ChurchCRM/CRM/issues/12995",
+   "labels": [
+    "Feature: Members",
+    "good first issue",
+    "follow-up",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-11T04:28:56Z",
+   "language": "PHP",
+   "stars": 1015,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 12569,
+   "title": "Test the CI image helper’s pull fallback and publish commands",
+   "url": "https://github.com/ChurchCRM/CRM/issues/12569",
+   "labels": [
+    "Platform: Docker",
+    "good first issue",
+    "follow-up",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-10T16:01:30Z",
+   "language": "PHP",
+   "stars": 1015,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 12589,
+   "title": "Test the CI image shadow trigger and matrix",
+   "url": "https://github.com/ChurchCRM/CRM/issues/12589",
+   "labels": [
+    "Platform: Docker",
+    "good first issue",
+    "follow-up",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-10T16:01:26Z",
+   "language": "PHP",
+   "stars": 1015,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 13196,
+   "title": "`bun -` keeps running forever",
+   "url": "https://github.com/oven-sh/bun/issues/13196",
+   "labels": [
+    "bug",
+    "good first issue",
+    "cli",
+    "confirmed bug"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-30T06:33:01Z",
+   "language": "Rust",
+   "stars": 97444,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 14498,
+   "title": "`undici.Agent` is missing `async close()` method",
+   "url": "https://github.com/oven-sh/bun/issues/14498",
+   "labels": [
+    "bug",
+    "good first issue",
+    "confirmed bug"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-08-04T23:40:40Z",
+   "language": "Rust",
+   "stars": 97444,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 3888,
+   "title": "Automatically create directories for the path passed to `new Database` ",
+   "url": "https://github.com/oven-sh/bun/issues/3888",
+   "labels": [
+    "enhancement",
+    "bun:sqlite",
+    "bun.js",
+    "good first issue"
+   ],
+   "comments": 10,
+   "updatedAt": "2025-11-25T01:47:02Z",
+   "language": "Rust",
+   "stars": 97444,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "elastic/elasticsearch",
+   "number": 7472,
+   "title": "Phrase suggester with suggest_mode: \"missing\" across multiple indexes yields suggestions when results exist in one index",
+   "url": "https://github.com/elastic/elasticsearch/issues/7472",
+   "labels": [
+    ">enhancement",
+    "good first issue",
+    "help wanted",
+    ":Search Relevance/Suggesters",
+    "Team:Search Relevance"
+   ],
+   "comments": 17,
+   "updatedAt": "2025-04-19T23:32:17Z",
+   "language": "Java",
+   "stars": 79488,
+   "replyHours": 0.1,
+   "replyInstant": true
+  },
+  {
+   "repo": "elastic/elasticsearch",
+   "number": 19395,
+   "title": "Reindex from remote support multiple nodes and failover",
+   "url": "https://github.com/elastic/elasticsearch/issues/19395",
+   "labels": [
+    ">enhancement",
+    "good first issue",
+    "help wanted",
+    ":Distributed/Reindex",
+    "Team:Distributed"
+   ],
+   "comments": 14,
+   "updatedAt": "2024-02-25T04:17:59Z",
+   "language": "Java",
+   "stars": 79488,
+   "replyHours": 0.1,
+   "replyInstant": true
+  },
+  {
+   "repo": "zitadel/zitadel",
+   "number": 4594,
+   "title": "Visualize if a user is federated or local",
+   "url": "https://github.com/zitadel/zitadel/issues/4594",
+   "labels": [
+    "good first issue",
+    "area/api",
+    "area/console"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-09T07:50:05Z",
+   "language": "Go",
+   "stars": 15784,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 1067,
+   "title": "Timestamps not displayed in user's local timezone in Observe graphs",
+   "url": "https://github.com/future-agi/future-agi/issues/1067",
+   "labels": [
+    "bug",
+    "good first issue",
+    "frontend",
+    "accepted"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-12-08T08:26:37Z",
+   "language": "Python",
+   "stars": 2433,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 1523,
+   "title": "Add validation to require at least one selection in persona Behavioural Settings",
+   "url": "https://github.com/future-agi/future-agi/issues/1523",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "frontend",
+    "accepted"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-06T05:26:52Z",
+   "language": "Python",
+   "stars": 2433,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 30,
+   "title": "Enable Running Evaluations in Agent Playground",
+   "url": "https://github.com/future-agi/future-agi/issues/30",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "agent-playground"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-04T14:39:15Z",
+   "language": "Python",
+   "stars": 2433,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "rubocop/rubocop",
+   "number": 8022,
+   "title": "Quick performance review",
+   "url": "https://github.com/rubocop/rubocop/issues/8022",
+   "labels": [
+    "enhancement",
+    "refactoring",
+    "good first issue",
+    "help wanted"
+   ],
+   "comments": 14,
+   "updatedAt": "2026-09-01T06:07:34Z",
+   "language": "Ruby",
+   "stars": 12930,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 12751,
+   "title": "add support for signed data types for TTL",
+   "url": "https://github.com/ydb-platform/ydb/issues/12751",
+   "labels": [
+    "good first issue",
+    "improvement",
+    "area/core"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-08-03T03:38:58Z",
+   "language": "C++",
+   "stars": 4795,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 2887,
+   "title": "TMemoryLimitException should be inherited from std::exception",
+   "url": "https://github.com/ydb-platform/ydb/issues/2887",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-08-02T06:55:31Z",
+   "language": "C++",
+   "stars": 4795,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "dependabot/dependabot-core",
+   "number": 9561,
+   "title": "make Job parse all Hashes into class instances immediately",
+   "url": "https://github.com/dependabot/dependabot-core/issues/9561",
+   "labels": [
+    "T: tech-debt ⚙️",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-08-01T00:20:49Z",
+   "language": "Ruby",
+   "stars": 5904,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "dependabot/dependabot-core",
+   "number": 6968,
+   "title": "PR Name Prefixer checks for the wrong email: `support@dependabot.com`",
+   "url": "https://github.com/dependabot/dependabot-core/issues/6968",
+   "labels": [
+    "core 🍏",
+    "T: tech-debt ⚙️",
+    "good first issue",
+    "Batch"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-07-31T20:35:53Z",
+   "language": "Ruby",
+   "stars": 5904,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "zitadel/zitadel",
+   "number": 4834,
+   "title": "General improvements for mobile view",
+   "url": "https://github.com/zitadel/zitadel/issues/4834",
+   "labels": [
+    "good first issue",
+    "ux",
+    "area/console",
+    "To-be-closed"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-07-30T14:15:41Z",
+   "language": "Go",
+   "stars": 15784,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "zitadel/zitadel",
+   "number": 4952,
+   "title": "Add/Change authorization behaviour in console",
+   "url": "https://github.com/zitadel/zitadel/issues/4952",
+   "labels": [
+    "good first issue",
+    "ux",
+    "area/console",
+    "To-be-closed"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-07-30T14:15:37Z",
+   "language": "Go",
+   "stars": 15784,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "Azure/azure-functions-core-tools",
+   "number": 2821,
+   "title": "How to assign func logs with a Kubernetes namespace?",
+   "url": "https://github.com/Azure/azure-functions-core-tools/issues/2821",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "Triaged",
+    "area: kubernetes"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-05-01T23:34:06Z",
+   "language": "C#",
+   "stars": 1465,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "Azure/azure-functions-core-tools",
+   "number": 3237,
+   "title": "Visual Studio template port confusion",
+   "url": "https://github.com/Azure/azure-functions-core-tools/issues/3237",
+   "labels": [
+    "good first issue",
+    "area: templates",
+    "documentation"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-05-01T23:20:27Z",
+   "language": "C#",
+   "stars": 1465,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "Azure/azure-functions-core-tools",
+   "number": 3213,
+   "title": "Promote CLI_DEBUG to local.settings.json",
+   "url": "https://github.com/Azure/azure-functions-core-tools/issues/3213",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area: cli",
+    "area: logging"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-05-01T23:16:30Z",
+   "language": "C#",
+   "stars": 1465,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "sgl-project/sglang",
+   "number": 1190,
+   "title": "[Feature] Jamba 1.5 Support PLS",
+   "url": "https://github.com/sgl-project/sglang/issues/1190",
+   "labels": [
+    "good first issue",
+    "new-model"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-03-11T17:32:06Z",
+   "language": "Python",
+   "stars": 39697,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "MetaMask/metamask-mobile",
+   "number": 6887,
+   "title": "Replace deprecated Text component with Text from @metamask/design-system-react-native",
+   "url": "https://github.com/MetaMask/metamask-mobile/issues/6887",
+   "labels": [
+    "team-design-system",
+    "good first issue",
+    "INVALID-ISSUE-TEMPLATE"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-03-10T23:47:06Z",
+   "language": "TypeScript",
+   "stars": 3094,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "MetaMask/metamask-mobile",
+   "number": 6882,
+   "title": "Replace deprecated CheckBox component with Checkbox from the component-library",
+   "url": "https://github.com/MetaMask/metamask-mobile/issues/6882",
+   "labels": [
+    "team-design-system",
+    "good first issue",
+    "INVALID-ISSUE-TEMPLATE"
+   ],
+   "comments": 5,
+   "updatedAt": "2026-03-02T15:20:28Z",
+   "language": "TypeScript",
+   "stars": 3094,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 14680,
+   "title": "Consolidate registerSerde APIs in HiveConnector to a single API",
+   "url": "https://github.com/velox-foundation/velox/issues/14680",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-12-04T21:34:05Z",
+   "language": "C++",
+   "stars": 4347,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "metasfresh/metasfresh",
+   "number": 5010,
+   "title": "Support Automatic Numbering on Purchase Requisition",
+   "url": "https://github.com/metasfresh/metasfresh/issues/5010",
+   "labels": [
+    "type:enhancement",
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-07-28T13:29:47Z",
+   "language": "Java",
+   "stars": 2479,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "MetaMask/metamask-mobile",
+   "number": 12296,
+   "title": "Remove Enzyme usage (1/5)",
+   "url": "https://github.com/MetaMask/metamask-mobile/issues/12296",
+   "labels": [
+    "good first issue",
+    "team-mobile-platform"
+   ],
+   "comments": 0,
+   "updatedAt": "2025-05-28T04:10:07Z",
+   "language": "TypeScript",
+   "stars": 3094,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "dependabot/dependabot-core",
+   "number": 6593,
+   "title": "`setup.cfg` + `pip-compile` > `requirements.txt` = Dependabot buggy PRs",
+   "url": "https://github.com/dependabot/dependabot-core/issues/6593",
+   "labels": [
+    "T: bug 🐞",
+    "good first issue",
+    "L:python:pip-compile"
+   ],
+   "comments": 6,
+   "updatedAt": "2025-05-26T13:31:38Z",
+   "language": "Ruby",
+   "stars": 5904,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 18574,
+   "title": "ydb tools restore: restore scheme objects concurrently",
+   "url": "https://github.com/ydb-platform/ydb/issues/18574",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2025-05-20T13:31:27Z",
+   "language": "C++",
+   "stars": 4795,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 2262,
+   "title": "Add Presto functions",
+   "url": "https://github.com/velox-foundation/velox/issues/2262",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 48,
+   "updatedAt": "2024-04-23T03:09:19Z",
+   "language": "C++",
+   "stars": 4347,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 7389,
+   "title": "Improve enabling/disabling Velox Warnings during build",
+   "url": "https://github.com/velox-foundation/velox/issues/7389",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 4,
+   "updatedAt": "2023-11-03T03:47:20Z",
+   "language": "C++",
+   "stars": 4347,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "pytorch/pytorch",
+   "number": 10756,
+   "title": "Unexpected Behavior when Pointwise Operations Write to Expanded Tensors",
+   "url": "https://github.com/pytorch/pytorch/issues/10756",
+   "labels": [
+    "module: internals",
+    "good first issue",
+    "triaged",
+    "module: partial aliasing"
+   ],
+   "comments": 8,
+   "updatedAt": "2023-06-07T22:36:05Z",
+   "language": "Python",
+   "stars": 105998,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "cboard-org/cboard",
+   "number": 890,
+   "title": "Feature: reordering elements in the output box",
+   "url": "https://github.com/cboard-org/cboard/issues/890",
+   "labels": [
+    "feature",
+    "good first issue",
+    "DAO"
+   ],
+   "comments": 3,
+   "updatedAt": "2022-08-30T16:12:43Z",
+   "language": "JavaScript",
+   "stars": 772,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "metasfresh/metasfresh",
+   "number": 4178,
+   "title": "Pricing Conditions Cockpit Translations in Material Cockpit",
+   "url": "https://github.com/metasfresh/metasfresh/issues/4178",
+   "labels": [
+    "type:enhancement",
+    "good first issue",
+    "bug_please_use_type:bug_instead",
+    "status:IT-failed",
+    "branch:release",
+    "topic:PricingConditions"
+   ],
+   "comments": 1,
+   "updatedAt": "2018-09-13T08:45:39Z",
+   "language": "Java",
+   "stars": 2479,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "metasfresh/metasfresh",
+   "number": 4227,
+   "title": "Translation Table for c_job",
+   "url": "https://github.com/metasfresh/metasfresh/issues/4227",
+   "labels": [
+    "type:enhancement",
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2018-06-14T05:27:26Z",
+   "language": "Java",
+   "stars": 2479,
+   "replyHours": null,
+   "replyInstant": false
+  }
+ ]
+}
