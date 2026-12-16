@@ -88,8 +88,9 @@ const UNDERWAY = [
 
 const CLAIM_PATTERNS = [
   new RegExp(String.raw`${DOUBT}\b(?:${INTENT})\b${GAP}\b(?:${ACTION})`, 'i'),
-  /\b(?:please )?assign (?:this |it )?(?:issue )?(?:to )?me\b/i,
-  /\bassign(?:ed)? to me\b/i,
+  // Require a request or a current status, not a question about a past assignment.
+  /(?:^|[.!,:]\s*|@[\w-]+\s+)\s*(?:(?:can|could|would) you )?(?:please )?assign (?:this |it )?(?:issue )?(?:to )?me\b/im,
+  /^\s*(?:(?:this(?: issue)?|it) is (?:now )?)?assigned to me(?:[.!]|$)/im,
   /^\s*\/(?:assign|take|claim)\b/im,
   // First person only: "@bob is already working on this" is news about Bob, not a claim.
   new RegExp(String.raw`(?:^|\b(?:i'?m|i am)\s+(?:already |currently |now |still )?)${WORKING_ON}`, 'im'),
@@ -170,6 +171,7 @@ function stripQuotes(text: string) {
   return text
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`\n]+`/g, ' ')
     .replace(/<!--[\s\S]*?(?:-->|$)/g, ' ')
     .replace(/<details\b[\s\S]*?(?:<\/details\s*>|$)/gi, ' ')
     .split('\n')
@@ -246,7 +248,28 @@ export function claimStatus(input: {
       note: `Assigned to ${assignees.map((a) => `@${a}`).join(', ')}. Ask in the thread before starting.`,
     };
   const claims = detectClaims(input.comments, input.isTeam);
-  const claim = claims.at(-1);
+  // An older offer with recent follow-up or an open PR still matters when a newer offer goes quiet.
+  const prAuthors = new Set(input.openPrAuthors.map((a) => a.toLowerCase()));
+  const activity = new Map<string, number>();
+  for (const c of input.comments) {
+    if (!isHuman(c.author)) continue;
+    const login = c.author.login.toLowerCase();
+    const at = Date.parse(c.at);
+    if (Number.isFinite(at)) activity.set(login, Math.max(activity.get(login) ?? at, at));
+  }
+  let claim: Claim | undefined;
+  let lastActivity = -Infinity;
+  let hasPr = false;
+  for (const offer of claims) {
+    const login = offer.login.toLowerCase();
+    const at = activity.get(login) ?? Date.parse(offer.at);
+    const linked = prAuthors.has(login);
+    if (!claim || (linked !== hasPr ? linked : at >= lastActivity)) {
+      claim = offer;
+      lastActivity = at;
+      hasPr = linked;
+    }
+  }
   const team = detectTeamClaim(input.comments, input.isTeam, now);
   const teamNote = team
     ? ` @${team.claim.login} from the project team said they are working on it ${ago(team.ageDays)}.`
@@ -258,28 +281,19 @@ export function claimStatus(input: {
       ...(team ? { team } : {}),
       note: team ? `No claim from outside contributors.${teamNote}` : 'No public claim found in the comments.',
     };
-  const claimant = claim.login.toLowerCase();
-  const prAuthors = new Set(input.openPrAuthors.map((a) => a.toLowerCase()));
-  const lastActivity = Math.max(
-    Date.parse(claim.at),
-    ...input.comments
-      .filter((c) => c.author?.login.toLowerCase() === claimant)
-      .map((c) => Date.parse(c.at))
-      .filter(Number.isFinite),
-  );
-  const ageDays = Math.floor((now - lastActivity) / DAY);
+  const ageDays = Math.max(0, Math.floor((now - lastActivity) / DAY));
+  const offered = ago(Math.max(0, Math.floor((now - Date.parse(claim.at)) / DAY)));
   const shared = { claim, assignees, ageDays, ...(team ? { team } : {}) };
-  if (prAuthors.has(claimant))
-    return { state: 'claimed', ...shared, note: `@${claim.login} has an open pull request for this.` };
+  if (hasPr) return { state: 'claimed', ...shared, note: `@${claim.login} has an open pull request for this.` };
   if (ageDays > STALE_AFTER_DAYS)
     return {
       state: 'stale',
       ...shared,
-      note: `@${claim.login} offered to work on this ${ageDays} days ago with no linked pull request since. It may be free — ask politely in the thread first.${teamNote}`,
+      note: `@${claim.login} offered to work on this ${offered} with no linked pull request since. It may be free — ask politely in the thread first.${teamNote}`,
     };
   return {
     state: 'claimed',
     ...shared,
-    note: `@${claim.login} offered to work on this ${ago(ageDays)}.`,
+    note: `@${claim.login} offered to work on this ${offered}.`,
   };
 }

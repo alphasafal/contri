@@ -26,6 +26,8 @@ describe('claim text', () => {
     "Hi! I'd like to work on this.",
     'Can I take this issue?',
     'Please assign this to me',
+    'Could you please assign this to me?',
+    'This issue is now assigned to me.',
     '/assign',
     "I'm working on a fix now",
     'Working on it!',
@@ -44,6 +46,11 @@ describe('claim text', () => {
     'Is anyone working on this?',
     'I will take a look at the logs later',
     'Thanks for the report!',
+    "Please don't assign this to me.",
+    'Please do not assign me.',
+    'This was never assigned to me.',
+    'Why was this assigned to me?',
+    'Example: `/assign` or `please assign this to me`.',
     '> I would like to work on this\nSame bug here on Windows.',
     '```\nI will fix this\n```',
     "I can't take this one, sorry",
@@ -280,6 +287,31 @@ describe('claim status', () => {
     });
     expect(status.state).toBe('claimed');
     expect(status.note).toMatch(/open pull request/);
+  });
+
+  it('keeps an active earlier claimant visible and dates the actual offer', () => {
+    const status = claimStatus({
+      comments: [
+        comment('Alex', 'I can take this.', 50),
+        comment('Sam', 'I can take this.', 35),
+        comment('alex', 'Progress update.', 1),
+      ],
+      isTeam,
+      assignees: [],
+      openPrAuthors: [],
+    });
+    expect(status.state).toBe('claimed');
+    expect(status.claim?.login).toBe('Alex');
+    expect(status.ageDays).toBe(1);
+    expect(status.note).toContain('50 days ago');
+  });
+
+  it('prefers the claimant with an open PR and falls back after a release', () => {
+    const comments = [comment('alex', 'I can take this.', 40), comment('sam', 'I can take this.', 2)];
+    const input = { comments, isTeam, assignees: [], openPrAuthors: ['Alex'] };
+    expect(claimStatus(input).claim?.login).toBe('alex');
+    comments.push(comment('alex', 'I am no longer working on this.', 1));
+    expect(claimStatus(input).claim?.login).toBe('sam');
   });
 
   it('puts assignment first', () => {
