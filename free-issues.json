@@ -1,0 +1,1403 @@
+{
+ "generatedAt": "2026-12-19T09:28:56.974Z",
+ "issues": [
+  {
+   "repo": "akto-api-security/akto",
+   "number": 92,
+   "title": "⛏️Write a test to Brute force GraphQL API",
+   "url": "https://github.com/akto-api-security/akto/issues/92",
+   "labels": [
+    "good first issue",
+    "feature request",
+    "yaml",
+    "test"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-10-11T15:59:31Z",
+   "language": "Java",
+   "stars": 1561,
+   "replyHours": 0.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "akto-api-security/akto",
+   "number": 98,
+   "title": "⛏️ Write test to exploit recursive query vulnerability in GraphQL APIs",
+   "url": "https://github.com/akto-api-security/akto/issues/98",
+   "labels": [
+    "good first issue",
+    "feature request",
+    "test"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-10-11T15:59:24Z",
+   "language": "Java",
+   "stars": 1561,
+   "replyHours": 0.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "akto-api-security/akto",
+   "number": 115,
+   "title": "⛏️  Write test to detect mass assignment on GraphQL APIs",
+   "url": "https://github.com/akto-api-security/akto/issues/115",
+   "labels": [
+    "good first issue",
+    "feature request",
+    "test"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-10-11T15:57:07Z",
+   "language": "Java",
+   "stars": 1561,
+   "replyHours": 0.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 2478,
+   "title": "[FEATURE REQUEST]Add Customizable Key Remapping to the Editor via a Config File",
+   "url": "https://github.com/stride3d/stride/issues/2478",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area-GameStudio",
+    "area-Input"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-31T01:11:43Z",
+   "language": "C#",
+   "stars": 8012,
+   "replyHours": 2.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 1726,
+   "title": "Wiki - Add the below so we know how to update contributors in Readme",
+   "url": "https://github.com/stride3d/stride/issues/1726",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "priority-Low",
+    "area-Doc"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-31T01:06:22Z",
+   "language": "C#",
+   "stars": 8012,
+   "replyHours": 2.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 257,
+   "title": "[Request] Video Tutorials ",
+   "url": "https://github.com/stride3d/stride/issues/257",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area-Doc"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-10-31T01:02:24Z",
+   "language": "C#",
+   "stars": 8012,
+   "replyHours": 2.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/runtime",
+   "number": 6610,
+   "title": "Perf Test Coverage: Port Xamarin benchmarks to xunit",
+   "url": "https://github.com/dotnet/runtime/issues/6610",
+   "labels": [
+    "enhancement",
+    "Hackathon",
+    "good first issue",
+    "tenet-performance",
+    "help wanted",
+    "area-CodeGen-coreclr"
+   ],
+   "comments": 2,
+   "updatedAt": "2024-09-21T09:28:35Z",
+   "language": "C#",
+   "stars": 18514,
+   "replyHours": 2.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/runtime",
+   "number": 7575,
+   "title": "RyuJIT/x86: REGMASK_BITS should be 16 for x86, not 32",
+   "url": "https://github.com/dotnet/runtime/issues/7575",
+   "labels": [
+    "enhancement",
+    "Hackathon",
+    "arch-x86",
+    "good first issue",
+    "tenet-performance",
+    "JitThroughput",
+    "area-CodeGen-coreclr"
+   ],
+   "comments": 10,
+   "updatedAt": "2023-11-01T21:47:27Z",
+   "language": "C#",
+   "stars": 18514,
+   "replyHours": 2.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/runtime",
+   "number": 32889,
+   "title": "[mono] MonoImage->references reads should be atomic",
+   "url": "https://github.com/dotnet/runtime/issues/32889",
+   "labels": [
+    "good first issue",
+    "area-VM-meta-mono",
+    "runtime-mono"
+   ],
+   "comments": 1,
+   "updatedAt": "2022-09-23T18:13:30Z",
+   "language": "C#",
+   "stars": 18514,
+   "replyHours": 2.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/seatunnel",
+   "number": 10425,
+   "title": "[Umbrella][Feature][Connector] Need help for supporting multi-table source feature",
+   "url": "https://github.com/apache/seatunnel/issues/10425",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "feature"
+   ],
+   "comments": 32,
+   "updatedAt": "2026-10-08T03:01:39Z",
+   "language": "Java",
+   "stars": 9888,
+   "replyHours": 2.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/seatunnel",
+   "number": 10357,
+   "title": "[Feature][Connector] Add Azure CosmosDB Source Connector",
+   "url": "https://github.com/apache/seatunnel/issues/10357",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-01-29T08:51:43Z",
+   "language": "Java",
+   "stars": 9888,
+   "replyHours": 2.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/seatunnel",
+   "number": 9713,
+   "title": "[Feature] Connector prepare for RAG",
+   "url": "https://github.com/apache/seatunnel/issues/9713",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "feature",
+    "llm"
+   ],
+   "comments": 3,
+   "updatedAt": "2025-12-04T02:24:00Z",
+   "language": "Java",
+   "stars": 9888,
+   "replyHours": 2.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "mxsm/rocketmq-rust",
+   "number": 15115,
+   "title": "[Doc📝] Describe incomplete cleanup in MappedFileQueue::destroy",
+   "url": "https://github.com/mxsm/rocketmq-rust/issues/15115",
+   "labels": [
+    "documentation📝",
+    "help wanted",
+    "good first issue",
+    "rust",
+    "Difficulty level/Easy",
+    "rocketmq-store crate"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-19T09:02:20Z",
+   "language": "Rust",
+   "stars": 1585,
+   "replyHours": 2.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "mxsm/rocketmq-rust",
+   "number": 15111,
+   "title": "[Doc📝] Describe the shared fields of AttributeBase and where validation lives",
+   "url": "https://github.com/mxsm/rocketmq-rust/issues/15111",
+   "labels": [
+    "documentation📝",
+    "help wanted",
+    "good first issue",
+    "rust",
+    "Difficulty level/Easy"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-19T07:36:00Z",
+   "language": "Rust",
+   "stars": 1585,
+   "replyHours": 2.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "mxsm/rocketmq-rust",
+   "number": 15162,
+   "title": "[Enhancement✨] Update serde from 1.0.229 to 1.0.230 (cargo: repository root)",
+   "url": "https://github.com/mxsm/rocketmq-rust/issues/15162",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "dependencies",
+    "rust",
+    "Difficulty level/Easy",
+    "enhancement✨"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-19T05:15:39Z",
+   "language": "Rust",
+   "stars": 1585,
+   "replyHours": 2.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 13799,
+   "title": "Pass the dev stack database port through to Cypress in the host PR check",
+   "url": "https://github.com/ChurchCRM/CRM/issues/13799",
+   "labels": [
+    "good first issue",
+    "follow-up",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-18T22:27:37Z",
+   "language": "PHP",
+   "stars": 1023,
+   "replyHours": 4.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 13798,
+   "title": "Add TaxSignatures/ to the PaaS migration Step 1 backup list",
+   "url": "https://github.com/ChurchCRM/CRM/issues/13798",
+   "labels": [
+    "good first issue",
+    "follow-up",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-18T22:26:14Z",
+   "language": "PHP",
+   "stars": 1023,
+   "replyHours": 4.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 12720,
+   "title": "Clarify overlapping person matches in group import preview",
+   "url": "https://github.com/ChurchCRM/CRM/issues/12720",
+   "labels": [
+    "good first issue",
+    "follow-up",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-18T19:45:11Z",
+   "language": "PHP",
+   "stars": 1023,
+   "replyHours": 4.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "repowise-dev/repowise",
+   "number": 7657,
+   "title": "[Bug] A C# .Result read on a value that was already awaited is flagged as blocking in async",
+   "url": "https://github.com/repowise-dev/repowise/issues/7657",
+   "labels": [
+    "bug",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-18T10:34:34Z",
+   "language": "Python",
+   "stars": 8639,
+   "replyHours": 4.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "embeddings-benchmark/mteb",
+   "number": 614,
+   "title": "More code search benchmarks",
+   "url": "https://github.com/embeddings-benchmark/mteb/issues/614",
+   "labels": [
+    "good first issue",
+    "new dataset"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-10-16T11:55:51Z",
+   "language": "Python",
+   "stars": 3549,
+   "replyHours": 4.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "embeddings-benchmark/mteb",
+   "number": 95,
+   "title": "Add Prompt Retrieval",
+   "url": "https://github.com/embeddings-benchmark/mteb/issues/95",
+   "labels": [
+    "good first issue",
+    "new dataset"
+   ],
+   "comments": 8,
+   "updatedAt": "2026-10-15T15:28:18Z",
+   "language": "Python",
+   "stars": 3549,
+   "replyHours": 4.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "embeddings-benchmark/mteb",
+   "number": 2907,
+   "title": "Can not reproduce Qwen3-Embedding results",
+   "url": "https://github.com/embeddings-benchmark/mteb/issues/2907",
+   "labels": [
+    "good first issue",
+    "help wanted",
+    "repro"
+   ],
+   "comments": 8,
+   "updatedAt": "2026-09-12T05:43:47Z",
+   "language": "Python",
+   "stars": 3549,
+   "replyHours": 4.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "quarkusio/quarkus",
+   "number": 6983,
+   "title": "Document and expose documentation of BuildItems in an automated fashion",
+   "url": "https://github.com/quarkusio/quarkus/issues/6983",
+   "labels": [
+    "kind/enhancement",
+    "good first issue"
+   ],
+   "comments": 8,
+   "updatedAt": "2020-03-24T19:51:39Z",
+   "language": "Java",
+   "stars": 16040,
+   "replyHours": 4.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "GreptimeTeam/greptimedb",
+   "number": 5905,
+   "title": "[Tracking Issue] Integration with big data ecosystem",
+   "url": "https://github.com/GreptimeTeam/greptimedb/issues/5905",
+   "labels": [
+    "C-enhancement",
+    "good first issue",
+    "tracking-issue",
+    "C-feature",
+    "C-user-experience"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-10-15T17:08:58Z",
+   "language": "Rust",
+   "stars": 6905,
+   "replyHours": 6.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "GreptimeTeam/greptimedb",
+   "number": 6621,
+   "title": "Add config option to host on subpath",
+   "url": "https://github.com/GreptimeTeam/greptimedb/issues/6621",
+   "labels": [
+    "good first issue",
+    "C-feature"
+   ],
+   "comments": 6,
+   "updatedAt": "2025-09-22T09:31:30Z",
+   "language": "Rust",
+   "stars": 6905,
+   "replyHours": 6.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "GreptimeTeam/greptimedb",
+   "number": 6546,
+   "title": "Unable to list tables in GreptimeDB using the database client in VSCode",
+   "url": "https://github.com/GreptimeTeam/greptimedb/issues/6546",
+   "labels": [
+    "C-enhancement",
+    "good first issue"
+   ],
+   "comments": 5,
+   "updatedAt": "2025-07-24T03:45:23Z",
+   "language": "Rust",
+   "stars": 6905,
+   "replyHours": 6.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1794,
+   "title": "Upload form missing a number of options",
+   "url": "https://github.com/e621ng/glutamate/issues/1794",
+   "labels": [
+    "Type: Feature",
+    "Lang: JS",
+    "Lang: HTML",
+    "Lang: CSS",
+    "Uploads",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-06-30T17:49:30Z",
+   "language": "Ruby",
+   "stars": 613,
+   "replyHours": 6.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1829,
+   "title": "[UI] Add data elements to indexes, tables, and partials",
+   "url": "https://github.com/e621ng/glutamate/issues/1829",
+   "labels": [
+    "Type: Project",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-04-15T15:37:32Z",
+   "language": "Ruby",
+   "stars": 613,
+   "replyHours": 6.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1779,
+   "title": "Post UI Navigation should show sets to maintainers, not just owners",
+   "url": "https://github.com/e621ng/glutamate/issues/1779",
+   "labels": [
+    "Type: Feature",
+    "Posts",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-04-08T23:43:08Z",
+   "language": "Ruby",
+   "stars": 613,
+   "replyHours": 6.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "stdlib-js/stdlib",
+   "number": 3429,
+   "title": "[RFC]: Add C implementation for `@stdlib/stats/base/dists/beta/median`",
+   "url": "https://github.com/stdlib-js/stdlib/issues/3429",
+   "labels": [
+    "RFC",
+    "Feature",
+    "Statistics",
+    "Accepted",
+    "Good First Issue",
+    "priority: Normal",
+    "C",
+    "difficulty: 2"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-08-22T21:23:45Z",
+   "language": "JavaScript",
+   "stars": 6055,
+   "replyHours": 7.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "stdlib-js/stdlib",
+   "number": 3508,
+   "title": "[RFC]: Add C implementation for `@stdlib/stats/base/dists/chisquare/pdf`",
+   "url": "https://github.com/stdlib-js/stdlib/issues/3508",
+   "labels": [
+    "RFC",
+    "Feature",
+    "Statistics",
+    "Accepted",
+    "Good First Issue",
+    "priority: Normal",
+    "C",
+    "difficulty: 2"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-08-22T14:22:05Z",
+   "language": "JavaScript",
+   "stars": 6055,
+   "replyHours": 7.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "woocommerce/woocommerce",
+   "number": 34162,
+   "title": "[Enhancement]: WooCommerce Tax Experimental Feature as a Core element",
+   "url": "https://github.com/woocommerce/woocommerce/issues/34162",
+   "labels": [
+    "Enhancement",
+    "Good First Issue",
+    "Tax",
+    "plugin: woocommerce",
+    "type: community contribution",
+    "Escargot",
+    "needs: engineering"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-06-30T19:57:44Z",
+   "language": "PHP",
+   "stars": 10641,
+   "replyHours": 7.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "rubocop/rubocop",
+   "number": 8022,
+   "title": "Quick performance review",
+   "url": "https://github.com/rubocop/rubocop/issues/8022",
+   "labels": [
+    "enhancement",
+    "refactoring",
+    "good first issue",
+    "help wanted"
+   ],
+   "comments": 14,
+   "updatedAt": "2026-09-01T06:07:34Z",
+   "language": "Ruby",
+   "stars": 12933,
+   "replyHours": 10.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "RaspAP/raspap-webgui",
+   "number": 2108,
+   "title": "Use an external LED as a status led",
+   "url": "https://github.com/RaspAP/raspap-webgui/issues/2108",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-06-23T14:29:31Z",
+   "language": "PHP",
+   "stars": 5242,
+   "replyHours": 16.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "RaspAP/raspap-webgui",
+   "number": 2056,
+   "title": "Feature Request: Multiple LAN Interfaces",
+   "url": "https://github.com/RaspAP/raspap-webgui/issues/2056",
+   "labels": [
+    "good first issue",
+    "feature request"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-02-12T21:34:59Z",
+   "language": "PHP",
+   "stars": 5242,
+   "replyHours": 16.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "RaspAP/raspap-webgui",
+   "number": 2028,
+   "title": "ProtonVPN support",
+   "url": "https://github.com/RaspAP/raspap-webgui/issues/2028",
+   "labels": [
+    "good first issue",
+    "feature request"
+   ],
+   "comments": 0,
+   "updatedAt": "2025-12-13T07:53:37Z",
+   "language": "PHP",
+   "stars": 5242,
+   "replyHours": 16.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "stackql/stackql",
+   "number": 237,
+   "title": "Unit testing for package `iqlerror`",
+   "url": "https://github.com/stackql/stackql/issues/237",
+   "labels": [
+    "good first issue",
+    "hacktoberfest",
+    "tests"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-01T01:23:42Z",
+   "language": "Go",
+   "stars": 1288,
+   "replyHours": 18.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "stackql/stackql",
+   "number": 259,
+   "title": "Unit testing for package `psqlwire`",
+   "url": "https://github.com/stackql/stackql/issues/259",
+   "labels": [
+    "good first issue",
+    "hacktoberfest",
+    "tests"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-10-03T21:18:28Z",
+   "language": "Go",
+   "stars": 1288,
+   "replyHours": 18.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "stackql/stackql",
+   "number": 255,
+   "title": "Unit testing for package `primitivegraph`",
+   "url": "https://github.com/stackql/stackql/issues/255",
+   "labels": [
+    "good first issue",
+    "hacktoberfest",
+    "tests"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-10-03T21:18:24Z",
+   "language": "Go",
+   "stars": 1288,
+   "replyHours": 18.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 3125,
+   "title": "MudTable: Allow changing sort direction on mobile",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/3125",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "device: mobile",
+    "stale"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-11-13T06:13:16Z",
+   "language": "C#",
+   "stars": 10686,
+   "replyHours": 32.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 9979,
+   "title": "MudProgressLinear bar inside a MudToolTip does not display",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/9979",
+   "labels": [
+    "bug",
+    "good first issue",
+    "has workaround",
+    "stale"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-11-10T06:16:35Z",
+   "language": "C#",
+   "stars": 10686,
+   "replyHours": 32.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 8025,
+   "title": "Add MinTime and MaxTime properties to MudTimePicker",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/8025",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-10-22T03:41:24Z",
+   "language": "C#",
+   "stars": 10686,
+   "replyHours": 32.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "warewulf/warewulf",
+   "number": 2038,
+   "title": "WARN logs during wwctl upgrade should go to stderr",
+   "url": "https://github.com/warewulf/warewulf/issues/2038",
+   "labels": [
+    "good first issue",
+    "config",
+    "logging",
+    "papercut"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-04T22:43:56Z",
+   "language": "Go",
+   "stars": 677,
+   "replyHours": 76.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "warewulf/warewulf",
+   "number": 1035,
+   "title": "Importing files into overlay should not change the overlay if the import fails",
+   "url": "https://github.com/warewulf/warewulf/issues/1035",
+   "labels": [
+    "good first issue",
+    "overlay"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-04T22:43:52Z",
+   "language": "Go",
+   "stars": 677,
+   "replyHours": 76.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "warewulf/warewulf",
+   "number": 2251,
+   "title": "NetworkManager overlay renders an invalid keyfile when ipaddr6 is set without prefixlen6",
+   "url": "https://github.com/warewulf/warewulf/issues/2251",
+   "labels": [
+    "good first issue",
+    "overlay",
+    "network"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-04T22:32:06Z",
+   "language": "Go",
+   "stars": 677,
+   "replyHours": 76.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "SemanticMediaWiki/SemanticMediaWiki",
+   "number": 1218,
+   "title": "Docker support for SemanticMediaWiki",
+   "url": "https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/1218",
+   "labels": [
+    "infrastructure",
+    "good first issue"
+   ],
+   "comments": 16,
+   "updatedAt": "2026-05-29T18:41:18Z",
+   "language": "PHP",
+   "stars": 634,
+   "replyHours": 192,
+   "replyInstant": false
+  },
+  {
+   "repo": "SemanticMediaWiki/SemanticMediaWiki",
+   "number": 4184,
+   "title": "Ask UX",
+   "url": "https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/4184",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "UX"
+   ],
+   "comments": 1,
+   "updatedAt": "2023-03-24T17:46:32Z",
+   "language": "PHP",
+   "stars": 634,
+   "replyHours": 192,
+   "replyInstant": false
+  },
+  {
+   "repo": "SemanticMediaWiki/SemanticMediaWiki",
+   "number": 4835,
+   "title": "New results format in order to edit the results of the smw query",
+   "url": "https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/4835",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 11,
+   "updatedAt": "2020-09-09T19:29:29Z",
+   "language": "PHP",
+   "stars": 634,
+   "replyHours": 192,
+   "replyInstant": false
+  },
+  {
+   "repo": "solongate/agent-security",
+   "number": 348,
+   "title": "sandbox: DefaultRuntimeRead and DefaultBoxRuntime have already diverged on default read paths",
+   "url": "https://github.com/solongate/agent-security/issues/348",
+   "labels": [
+    "bug",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-23T10:52:23Z",
+   "language": "Go",
+   "stars": 693,
+   "replyHours": 213,
+   "replyInstant": false
+  },
+  {
+   "repo": "solongate/agent-security",
+   "number": 345,
+   "title": "policy: fuzz coverage covers MatchGlob but skips MatchPathGlob and ListGlobToRegex",
+   "url": "https://github.com/solongate/agent-security/issues/345",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-22T23:09:42Z",
+   "language": "Go",
+   "stars": 693,
+   "replyHours": 213,
+   "replyInstant": false
+  },
+  {
+   "repo": "solongate/agent-security",
+   "number": 357,
+   "title": "tui: nextToken()/tokens counter duplicated identically in live, audit, and panels packages",
+   "url": "https://github.com/solongate/agent-security/issues/357",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-22T22:46:49Z",
+   "language": "Go",
+   "stars": 693,
+   "replyHours": 213,
+   "replyInstant": false
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 8939,
+   "title": "implement completions for powershell",
+   "url": "https://github.com/oven-sh/bun/issues/8939",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "windows",
+    "cli"
+   ],
+   "comments": 7,
+   "updatedAt": "2026-12-12T08:19:09Z",
+   "language": "Rust",
+   "stars": 97386,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 13196,
+   "title": "`bun -` keeps running forever",
+   "url": "https://github.com/oven-sh/bun/issues/13196",
+   "labels": [
+    "bug",
+    "good first issue",
+    "cli",
+    "confirmed bug"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-11-30T06:33:01Z",
+   "language": "Rust",
+   "stars": 97386,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 3888,
+   "title": "Automatically create directories for the path passed to `new Database` ",
+   "url": "https://github.com/oven-sh/bun/issues/3888",
+   "labels": [
+    "enhancement",
+    "bun:sqlite",
+    "bun.js",
+    "good first issue"
+   ],
+   "comments": 10,
+   "updatedAt": "2025-11-25T01:47:02Z",
+   "language": "Rust",
+   "stars": 97386,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "mirabase/mirabase",
+   "number": 150,
+   "title": "migrate: print the usage when run with no arguments, and add --version",
+   "url": "https://github.com/mirabase/mirabase/issues/150",
+   "labels": [
+    "good first issue",
+    "area/integrations",
+    "claimed",
+    "type/bug",
+    "area/migrate"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-18T16:26:17Z",
+   "language": "TypeScript",
+   "stars": 861,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "mirabase/mirabase",
+   "number": 149,
+   "title": "migrate: read Graphiti server responses as their own source",
+   "url": "https://github.com/mirabase/mirabase/issues/149",
+   "labels": [
+    "good first issue",
+    "area/integrations",
+    "type/feature",
+    "area/migrate"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-18T15:38:50Z",
+   "language": "TypeScript",
+   "stars": 861,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "mirabase/mirabase",
+   "number": 148,
+   "title": "migrate: import Claude Code memory (CLAUDE.md, rules and auto memory)",
+   "url": "https://github.com/mirabase/mirabase/issues/148",
+   "labels": [
+    "good first issue",
+    "help wanted",
+    "area/integrations",
+    "type/feature",
+    "area/migrate"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-18T15:38:43Z",
+   "language": "TypeScript",
+   "stars": 861,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 1067,
+   "title": "Timestamps not displayed in user's local timezone in Observe graphs",
+   "url": "https://github.com/future-agi/future-agi/issues/1067",
+   "labels": [
+    "bug",
+    "good first issue",
+    "frontend",
+    "accepted"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-12-08T08:26:37Z",
+   "language": "Python",
+   "stars": 3128,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 931,
+   "title": "Drag-to-reorder is broken in the image-array dataset cell editor (sortable items keyed by array index)",
+   "url": "https://github.com/future-agi/future-agi/issues/931",
+   "labels": [
+    "bug",
+    "good first issue",
+    "datasets",
+    "frontend",
+    "accepted"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-12-07T00:51:41Z",
+   "language": "Python",
+   "stars": 3128,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "future-agi/future-agi",
+   "number": 1523,
+   "title": "Add validation to require at least one selection in persona Behavioural Settings",
+   "url": "https://github.com/future-agi/future-agi/issues/1523",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "frontend",
+    "accepted"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-06T05:26:52Z",
+   "language": "Python",
+   "stars": 3128,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "tursodatabase/turso",
+   "number": 220,
+   "title": "Preparing a statement is slower than with SQLite",
+   "url": "https://github.com/tursodatabase/turso/issues/220",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "good first issue",
+    "performance",
+    "triage: classified",
+    "triage: bug"
+   ],
+   "comments": 7,
+   "updatedAt": "2026-12-02T20:09:55Z",
+   "language": "Rust",
+   "stars": 25617,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "tursodatabase/turso",
+   "number": 2335,
+   "title": ".net/c# provider",
+   "url": "https://github.com/tursodatabase/turso/issues/2335",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "good first issue",
+    "triage: classified",
+    "triage: feature"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-02T19:04:57Z",
+   "language": "Rust",
+   "stars": 25617,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "tursodatabase/turso",
+   "number": 5852,
+   "title": "Support `VACUUM INTO` to create an encrypted db",
+   "url": "https://github.com/tursodatabase/turso/issues/5852",
+   "labels": [
+    "good first issue",
+    "encryption",
+    "triage: classified",
+    "triage: feature"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-02T16:53:46Z",
+   "language": "Rust",
+   "stars": 25617,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "AlaSQL/alasql",
+   "number": 1747,
+   "title": "4.1.2 > 4.1.3 break indexedDB queries",
+   "url": "https://github.com/AlaSQL/alasql/issues/1747",
+   "labels": [
+    "Help wanted",
+    "Bug: Code provided to reproduced",
+    "Was previously working",
+    "Good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-10-21T02:16:05Z",
+   "language": "JavaScript",
+   "stars": 7300,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/fluss",
+   "number": 3179,
+   "title": "Add documentation for FIP (Flink Improvement Proposal) contribution guide",
+   "url": "https://github.com/apache/fluss/issues/3179",
+   "labels": [
+    "good first issue",
+    "component=website"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-09-27T08:51:25Z",
+   "language": "Java",
+   "stars": 2289,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "esbmc/esbmc",
+   "number": 94,
+   "title": "Regression tests should have a \"no simplify\" mode",
+   "url": "https://github.com/esbmc/esbmc/issues/94",
+   "labels": [
+    "test",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-09-14T09:25:03Z",
+   "language": "C++",
+   "stars": 565,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "esbmc/esbmc",
+   "number": 1018,
+   "title": "Options do not support default values",
+   "url": "https://github.com/esbmc/esbmc/issues/1018",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-09-11T18:00:25Z",
+   "language": "C++",
+   "stars": 565,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "esbmc/esbmc",
+   "number": 561,
+   "title": "Clang-Tidy reported issues",
+   "url": "https://github.com/esbmc/esbmc/issues/561",
+   "labels": [
+    "bug",
+    "good first issue",
+    "solver"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-09-11T17:59:09Z",
+   "language": "C++",
+   "stars": 565,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 12751,
+   "title": "add support for signed data types for TTL",
+   "url": "https://github.com/ydb-platform/ydb/issues/12751",
+   "labels": [
+    "good first issue",
+    "improvement",
+    "area/core"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-08-03T03:38:58Z",
+   "language": "C++",
+   "stars": 4793,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 2887,
+   "title": "TMemoryLimitException should be inherited from std::exception",
+   "url": "https://github.com/ydb-platform/ydb/issues/2887",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-08-02T06:55:31Z",
+   "language": "C++",
+   "stars": 4793,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "NVIDIA/cudf",
+   "number": 16235,
+   "title": "[FEA] Port the logic at page_data.cu:282 to use `thread_group`s and avoid the magic 32 multiples.",
+   "url": "https://github.com/NVIDIA/cudf/issues/16235",
+   "labels": [
+    "feature request",
+    "0 - Backlog",
+    "good first issue",
+    "libcudf"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-06-23T19:08:40Z",
+   "language": "C++",
+   "stars": 9834,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "NVIDIA/cudf",
+   "number": 10394,
+   "title": "[FEA] Cleanup of unneeded functions in Python aggregation types.",
+   "url": "https://github.com/NVIDIA/cudf/issues/10394",
+   "labels": [
+    "feature request",
+    "good first issue",
+    "Python"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-06-23T19:06:35Z",
+   "language": "C++",
+   "stars": 9834,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "NVIDIA/cudf",
+   "number": 6241,
+   "title": "[FEA] Improve readability of thread id based branching",
+   "url": "https://github.com/NVIDIA/cudf/issues/6241",
+   "labels": [
+    "feature request",
+    "good first issue",
+    "libcudf",
+    "cuIO"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-06-23T19:06:26Z",
+   "language": "C++",
+   "stars": 9834,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/fluss",
+   "number": 2031,
+   "title": "Use Apache Download Mirrors for Fluss binary downloads",
+   "url": "https://github.com/apache/fluss/issues/2031",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-01-11T13:12:11Z",
+   "language": "Java",
+   "stars": 2289,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "AlaSQL/alasql",
+   "number": 1058,
+   "title": "indexedDB engine not throw onerror on IOS 9.3.5 mobile safari",
+   "url": "https://github.com/AlaSQL/alasql/issues/1058",
+   "labels": [
+    "Help wanted",
+    "Bug: Code provided to reproduced",
+    "Good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-05-31T09:48:21Z",
+   "language": "JavaScript",
+   "stars": 7300,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "AlaSQL/alasql",
+   "number": 1841,
+   "title": "can not select use where in  json file",
+   "url": "https://github.com/AlaSQL/alasql/issues/1841",
+   "labels": [
+    "Help wanted",
+    "Theme: Code quality",
+    "Bug: Code provided to reproduced",
+    "Good first issue"
+   ],
+   "comments": 8,
+   "updatedAt": "2025-05-27T08:34:29Z",
+   "language": "JavaScript",
+   "stars": 7300,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 18574,
+   "title": "ydb tools restore: restore scheme objects concurrently",
+   "url": "https://github.com/ydb-platform/ydb/issues/18574",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2025-05-20T13:31:27Z",
+   "language": "C++",
+   "stars": 4793,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ggml-org/llama.cpp",
+   "number": 10747,
+   "title": "Compile bug: ios swift xcode build error when upgrade to llama : use cmake for swift build ",
+   "url": "https://github.com/ggml-org/llama.cpp/issues/10747",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "build"
+   ],
+   "comments": 41,
+   "updatedAt": "2025-03-21T15:58:29Z",
+   "language": "C++",
+   "stars": 139813,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "TarteelAI/quranic-universal-library",
+   "number": 143,
+   "title": "Generate page images with v4 script ",
+   "url": "https://github.com/TarteelAI/quranic-universal-library/issues/143",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2024-10-24T10:49:19Z",
+   "language": "Ruby",
+   "stars": 1211,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ggml-org/llama.cpp",
+   "number": 5276,
+   "title": "MiniCPM 2b model support?",
+   "url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 26,
+   "updatedAt": "2024-04-23T08:21:55Z",
+   "language": "C++",
+   "stars": 139813,
+   "replyHours": null,
+   "replyInstant": false
+  }
+ ]
+}
