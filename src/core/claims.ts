@@ -123,6 +123,34 @@ const CLAIM_PATTERNS = [
 ];
 
 /**
+ * The same offers in other languages. English is matched by structure (intent, action, target);
+ * these are whole phrases only, kept to wording that means "I will do this" and nothing else, so a
+ * language CONTRI does not know stays "no claim" instead of a guess. `\b` only works next to
+ * ASCII letters, so the Chinese, Japanese and Russian patterns do without it.
+ */
+const OTHER_LANGUAGES = [
+  // Spanish: "me gustaría trabajar en esto", "¿puedo tomar este issue?", "yo me encargo"
+  /\b(?:me gustar[ií]a|quisiera|quiero|puedo|podr[ií]a) (?:trabajar en|tomar|encargarme de|resolver|arreglar|solucionar|hacer) (?:esto|est[ea]|el|la)\b/i,
+  /\b(?:yo )?me encargo\b|\bas[ií]gn[ae](?:n)?me(?:lo|la)?\b/i,
+  // Portuguese: "gostaria de trabalhar nisso", "posso pegar essa issue?", "vou resolver isso"
+  /\b(?:gostaria de|quero|posso|poderia|vou) (?:trabalhar (?:nisso|nisto|ness[ea]|nest[ea])|pegar (?:isso|ess[ea]|est[ea])|resolver (?:isso|ess[ea]|est[ea])|corrigir (?:isso|ess[ea]|est[ea]))/i,
+  /\bpode(?:m)? (?:me )?atribuir (?:isso |essa issue |esta issue )?(?:a|para) mim\b/i,
+  // French: "j'aimerais travailler dessus", "je m'en occupe", "je peux m'en charger"
+  /\bj(?:e voudrais|'aimerais|e souhaite|e peux|e vais) (?:bien )?(?:travailler (?:dessus|sur (?:ce|cette|ça|cela))|m'en (?:occuper|charger)|(?:le |la )?(?:prendre|corriger|r[ée]soudre))\b/i,
+  /\bje m'en (?:occupe|charge)\b/i,
+  // German: "ich würde das gerne übernehmen", "kann ich das übernehmen?", "ich kümmere mich darum"
+  /\b(?:ich (?:w[üu]rde|m[öo]chte|kann|werde|will)|kann ich|darf ich)\b[^.?!\n]{0,30}?(?:[üu]bernehmen|daran arbeiten|beheben|fixen)\b/i,
+  /\bich k[üu]mmere mich (?:darum|drum)\b/i,
+  // Chinese: "我来修复这个", "我想认领这个 issue", "可以分配给我吗", "请把这个 issue 分配给我"
+  /我(?:想要?|可以|能不能|能|来|会|愿意|要)(?:试着|尝试)?(?:认领|接手|负责|处理|解决|修复|修|做)(?:一下)?(?:这个|这|此|该|它|吧|$)/m,
+  /(?:分配|指派|assign)\s*给我/i,
+  // Japanese: "私がやります", "担当します", "対応させてください"
+  /(?:私が|僕が|自分が)?(?:担当|対応|修正)(?:します|させてください|したいです)|(?:私が|僕が)やります/,
+  // Russian: "я займусь этим", "можно я возьму?", "возьму в работу"
+  /(?:^|[^а-яё])(?:я (?:займусь|возьмусь|возьму|исправлю|сделаю)|можно(?:,)? я (?:возьму|займусь|сделаю)|возьму (?:в работу|на себя|это)|беру (?:в работу|на себя|это))/i,
+];
+
+/**
  * A maintainer who writes "I can take a look" or "can I help?" is triaging, not taking the
  * issue. Only statements that the work is theirs or under way count for the project team:
  * "I'll fix this", "I'm working on it", "I have a PR for this".
@@ -186,7 +214,7 @@ export function isClaimText(text: string, author?: string): boolean {
       new RegExp(String.raw`^(\s*\/(?:assign|take|claim))\s+@${escapeRegExp(author)}(?![\w-])`, 'gim'),
       '$1',
     );
-  return CLAIM_PATTERNS.some((p) => p.test(body));
+  return CLAIM_PATTERNS.some((p) => p.test(body)) || OTHER_LANGUAGES.some((p) => p.test(body));
 }
 
 export const isReleaseText = (text: string) => RELEASE_PATTERNS.some((p) => p.test(stripQuotes(text)));
