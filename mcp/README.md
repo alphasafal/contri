@@ -8,15 +8,15 @@
 
 ## Tools
 
-| Tool                  | Answers                                                                                       | Requests (signed in / anonymous) |
-| --------------------- | --------------------------------------------------------------------------------------------- | -------------------------------- |
-| `check_issue`         | Can I take this issue? Looks free, Claimed by @x, Claim went quiet, Open PR #n, Assigned…     | 1–2 / ~4                         |
-| `check_issues`        | The same for up to 10 issues in one call: verdicts only by default, so a shortlist is cheap   | per issue, as above              |
-| `repo_health`         | Is it alive? PRs merged in 90 days (bots excluded), human authors, time to merge, release     | 2 / ~7                           |
-| `team_responsiveness` | Will someone reply? First team reply to outside PRs and issues, who is waiting, maintainers   | 2–3 / ~35                        |
-| `find_issues`         | Beginner issues without an assignee; signed in, also whether an open PR already references it | 3 / 2                            |
-| `discover_projects`   | Active projects for a language or topic, ranked by recent human merges and good first issues  | 1 / ~7                           |
-| `contribution_brief`  | A source-linked brief plus the README, contributing guide, code of conduct and templates      | 2–3 / ~5                         |
+| Tool                  | Answers                                                                                                                             | Requests (signed in / anonymous) |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `check_issue`         | Can I take this issue? Looks free, Claimed by @x, Claim went quiet, Open PR #n, Assigned…                                           | 1–2 / ~4                         |
+| `check_issues`        | The same for up to 10 issues in one call: verdicts only by default, so a shortlist is cheap                                         | per issue, as above              |
+| `repo_health`         | Is it alive? PRs merged in 90 days (bots excluded), human authors, time to merge, release                                           | 2 / ~7                           |
+| `team_responsiveness` | Will someone reply? First team reply to outside PRs and issues, who is waiting, maintainers                                         | 2–3 / ~35                        |
+| `find_issues`         | Beginner issues without an assignee (`label: "any"` for every open issue); signed in, also whether an open PR already references it | 3 / 2                            |
+| `discover_projects`   | Active projects for a language or topic, ranked by recent human merges and good first issues                                        | 1 / ~7                           |
+| `contribution_brief`  | A source-linked brief plus the README, contributing guide, code of conduct and templates                                            | 2–3 / ~5                         |
 
 Prompts: `find_first_issue` (find an active project and an issue nobody is working on) and `can_i_take_this` (check one issue and say whether to start, ask first or pick another).
 
