@@ -2,7 +2,18 @@
 
 ## Unreleased
 
+**Fixed**
+
+- **A pull request merged without a comment was “still waiting”.** Team reply times counted only comments and reviews, so a maintainer who simply merged an outside pull request looked like one who never answered (in this repository, a pull request merged in 58 minutes was listed as waiting for two months). A merge now counts as the team's first reply, unless the author merged it themselves. Items closed without a team reply are shown as “closed without a team reply”, not as waiting, and `contri-mcp` leaves them out of `stillWaiting`. This also corrects the medians behind [Who answers newcomers?](https://contri-two.vercel.app/repos) and the README badges from the next daily build.
+- **Issues in an archived repository were “Looks free”.** Archiving leaves issues open, unassigned and without pull requests, but nothing can be contributed. The verdict is now **Archived project**, on the issue page, on issue lists and in `contri-mcp` (`"archived": true`). No extra request.
+- **A locked conversation was told to “say hello in the thread”.** The “Looks free” detail now says the thread is locked, and `contri-mcp` returns `issue.locked`.
+- Claim detection recognizes more everyday wording: “Kindly assign this issue to me”, “I'm taking this”, “Taking this one”, “I'm picking this up”, “Can I pick this?”, a bare `take` or `.take` (the bot command several large projects use), “we'd like to take this”, “I got this”, “Let me try this one”, “I can help fix this”, “I'd like to help with this issue”, “I'll add support for this”, “I'll update the docs”, “I'm new here and would like to take this as my first issue”.
+- Claim detection no longer reads these as claims: “I can fix this by downgrading to v2” (a workaround), “I thought I could fix this but I can't”, “I wish I could take this”, “I'd like to contribute to this project, where do I start?” and `/assign @someone-else` (it is a claim only when it names the commenter).
+- Claims in other languages: a few whole phrases that mean “I will do this” in Spanish, Portuguese, French, German, Chinese, Japanese and Russian. Everything else outside English stays “no claim”.
+
 **New**
+
+- `contri-mcp`: `find_issues` takes `label: "any"` to list every open issue; until now each search carried one of five label filters. Repositories can be given as an SSH remote (`git@github.com:owner/name.git`), which is what an agent finds in a working copy.
 
 - **CONTRI as a Claude plugin** (`plugin/`). `/plugin install contri --marketplace alphasafal/contri` in Claude Code adds two skills and the `contri-mcp` server: `/contri:can-i-take-this` checks one issue and says whether to start, ask in the thread first or pick another, and `/contri:find-first-issue` finds an active project with an issue nobody is working on. The plugin folder is skills only, which is what Claude's plugin directory lists (it accepts a server that runs on the user's computer only from Verified organizations); the repository's marketplace entry adds the server, at an exact `contri-mcp` version with `npx`. In chat, where a local server does not run, the skills tell the agent how to make the same check by hand and to say what it could not verify. See [plugin/README.md](plugin/README.md).
 - **`contri-mcp` in more agents.** A Gemini CLI extension (`gemini extensions install https://github.com/alphasafal/contri`), a Cursor plugin manifest, an [llms-install.md](llms-install.md) that agents such as Cline follow to set the server up, and install lines for Codex, which reads this repository's plugin marketplace as it is. All start the same pinned `contri-mcp`.
