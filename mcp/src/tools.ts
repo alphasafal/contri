@@ -109,7 +109,7 @@ const toRoster = (entries?: RosterEntries): Roster | undefined =>
 
 const waitingOf = (samples: Sample[]) =>
   samples
-    .filter((s) => s.hours === null && !s.partial)
+    .filter((s) => s.hours === null && !s.partial && !s.closed)
     .slice(0, 10)
     .map(({ number, title, url, author, createdAt }) => ({ number, title, url, author, createdAt }));
 

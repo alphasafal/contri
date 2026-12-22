@@ -28,6 +28,11 @@ export type Thread = {
   replies: Reply[];
   /** True when every reply was loaded (no pagination cap was hit). */
   complete: boolean;
+  /** Closed or merged: nobody is waiting for an answer any more. */
+  closed?: boolean;
+  /** Pull requests only: when it was merged, and by whom when GitHub says so. */
+  mergedAt?: string | null;
+  mergedBy?: string | null;
 };
 
 export type Merge = { mergedAt: string; createdAt: string; author: Actor; url: string; mergedBy?: string | null };
@@ -116,8 +121,15 @@ export type TeamCheck = (login: string, association: string) => boolean;
 /**
  * Hours from creation until the first human reply by the project team (never the
  * author, never a bot). `reply` is undefined when no qualifying reply was observed.
+ *
+ * Merging an outside contributor's pull request takes write access, so a merge is the
+ * team's answer even when nobody commented or reviewed first: `merged` is then true and
+ * the hours run to the merge. A pull request merged by its own author does not count.
  */
-export function firstTeamReply(thread: Thread, isTeam: TeamCheck): { hours: number | null; reply?: Reply } {
+export function firstTeamReply(
+  thread: Thread,
+  isTeam: TeamCheck,
+): { hours: number | null; reply?: Reply; merged?: boolean } {
   const created = Date.parse(thread.createdAt);
   const author = thread.author?.login.toLowerCase();
   const first = thread.replies
@@ -133,6 +145,16 @@ export function firstTeamReply(thread: Thread, isTeam: TeamCheck): { hours: numb
       );
     })
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
+  const mergedAt = thread.kind === 'pr' && thread.mergedAt ? Date.parse(thread.mergedAt) : NaN;
+  const selfMerged = Boolean(author && thread.mergedBy?.toLowerCase() === author);
+  if (
+    Number.isFinite(mergedAt) &&
+    mergedAt >= created &&
+    mergedAt <= Date.now() &&
+    !selfMerged &&
+    (!first || mergedAt < Date.parse(first.at))
+  )
+    return { hours: (mergedAt - created) / 3_600_000, merged: true };
   return first ? { hours: (Date.parse(first.at) - created) / 3_600_000, reply: first } : { hours: null };
 }
 

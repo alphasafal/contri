@@ -410,6 +410,120 @@ describe('team', () => {
     expect(byNumber[3].partial).toBe(false);
     expect(report.summary.pr).toMatchObject({ sampled: 2, answered: 1, unanswered: 1 });
   });
+
+  // alphasafal/contri#14 was merged within the hour without a comment and was listed as
+  // "no team reply yet · waiting 64d". A merge is the answer; a closed item is not waiting.
+  it('anonymous: a silent merge is the team’s reply, and closed items are not still waiting', async () => {
+    const created = isoAgo(10);
+    const plus = (h: number) => new Date(Date.parse(created) + h * 3_600_000).toISOString();
+    const item = (number: number, extra: Record<string, unknown>) => ({
+      number,
+      title: `#${number}`,
+      html_url: `https://github.com/acme/widgets/pull/${number}`,
+      created_at: created,
+      user: { login: `user${number}` },
+      author_association: 'NONE',
+      state: 'open',
+      ...extra,
+    });
+    const { fetcher } = fakeGitHub([
+      repoRoute,
+      (u) => (u.pathname === `${REPO}/issues/events` ? json([]) : undefined),
+      (u) => (u.pathname === `${REPO}/contents/.github/CODEOWNERS` ? json({}, 404) : undefined),
+      (u) => {
+        if (u.pathname !== '/search/issues') return undefined;
+        return json({
+          incomplete_results: false,
+          items: u.searchParams.get('q')!.includes('is:pr')
+            ? [
+                item(1, { state: 'closed', pull_request: { merged_at: plus(1) } }),
+                item(2, { state: 'closed', pull_request: { merged_at: null } }),
+                item(3, { pull_request: { merged_at: null } }),
+              ]
+            : [item(4, { state: 'closed' }), item(5, {})],
+        });
+      },
+      (u) => (/\/issues\/\d+\/comments$/.test(u.pathname) ? json([]) : undefined),
+      (u) => (/\/pulls\/\d+\/reviews$/.test(u.pathname) ? json([]) : undefined),
+    ]);
+    setTransport(fetcher);
+    const report = await team(createCtx(false), 'acme/widgets');
+    const pr = Object.fromEntries(report.groups.pr.map((s) => [s.number, s]));
+    expect(pr[1]).toMatchObject({ hours: 1, merged: true, closed: true, partial: false });
+    expect(pr[1].response).toBeUndefined(); // search results do not say who merged
+    expect(pr[2]).toMatchObject({ hours: null, closed: true });
+    expect(pr[2].merged).toBeUndefined();
+    expect(pr[3].hours).toBeNull();
+    expect(pr[3].closed).toBeUndefined();
+    expect(report.summary.pr).toMatchObject({ sampled: 3, answered: 1, unanswered: 2 });
+    const issue = Object.fromEntries(report.groups.issue.map((s) => [s.number, s]));
+    expect(issue[4]).toMatchObject({ hours: null, closed: true });
+    expect(issue[5].closed).toBeUndefined();
+  });
+
+  it('signed in: a silent merge is the team’s reply, by the person who merged', async () => {
+    const created = isoAgo(5);
+    const plus = (h: number) => new Date(Date.parse(created) + h * 3_600_000).toISOString();
+    const node = (n: number, extra: Record<string, unknown>) => ({
+      number: n,
+      title: `#${n}`,
+      url: `https://github.com/acme/widgets/pull/${n}`,
+      createdAt: created,
+      isDraft: false,
+      closed: false,
+      mergedAt: null,
+      mergedBy: null,
+      authorAssociation: 'NONE',
+      author: { login: `user${n}`, __typename: 'User' },
+      comments: { totalCount: 0, nodes: [] },
+      reviews: { totalCount: 0, nodes: [] },
+      ...extra,
+    });
+    let query = '';
+    const { fetcher } = fakeGitHub([
+      repoRoute,
+      (u) => (u.pathname === `${REPO}/issues/events` ? json([]) : undefined),
+      gql((q) => {
+        query = q;
+        return {
+          data: {
+            repository: {
+              isPrivate: false,
+              owner: { login: 'acme', __typename: 'Organization' },
+              merged: { nodes: [{ mergedBy: { login: 'maint' } }] },
+              co1: null,
+              co2: null,
+              co3: null,
+            },
+            prs: {
+              nodes: [
+                node(1, { closed: true, mergedAt: plus(2), mergedBy: { login: 'maint' } }),
+                // 300 comments, 0 loaded: a reply before the merge may be hidden, so timing stays unknown.
+                node(2, {
+                  closed: true,
+                  mergedAt: plus(2),
+                  mergedBy: { login: 'maint' },
+                  comments: { totalCount: 300, nodes: [] },
+                }),
+                node(3, { closed: true }),
+              ],
+            },
+            issues: { nodes: [] },
+          },
+        };
+      }),
+    ]);
+    setTransport(fetcher);
+    const report = await team(createCtx(true), 'acme/widgets');
+    expect(query).toMatch(/closed mergedAt mergedBy \{ login \}/);
+    const pr = Object.fromEntries(report.groups.pr.map((s) => [s.number, s]));
+    expect(pr[1]).toMatchObject({ hours: 2, merged: true, closed: true });
+    expect(pr[1].response).toMatchObject({ kind: 'Merge', login: 'maint', at: plus(2) });
+    expect(pr[2]).toMatchObject({ hours: null, partial: true });
+    expect(pr[2].merged).toBeUndefined();
+    expect(pr[3]).toMatchObject({ hours: null, partial: false, closed: true });
+    expect(report.summary.pr).toMatchObject({ sampled: 2, answered: 1, unanswered: 1 });
+  });
 });
 
 describe('issue insight', () => {
