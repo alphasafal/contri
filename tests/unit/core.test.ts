@@ -198,6 +198,35 @@ describe('first team reply', () => {
     const result = firstTeamReply(thread([reply('hidden-member', 'CONTRIBUTOR', 4)]), teamCheck(roster));
     expect(result.hours).toBe(4);
   });
+  const mergedAfter = (h: number) => new Date(Date.parse(created) + h * 3_600_000).toISOString();
+  it('counts a merge as the team’s answer when nobody commented or reviewed first', () => {
+    const isTeam = teamCheck(buildRoster({}));
+    // Merged in silence: before the fix this pull request was "still waiting".
+    expect(firstTeamReply({ ...thread([]), mergedAt: mergedAfter(3) }, isTeam)).toEqual({ hours: 3, merged: true });
+    // A bot comment does not answer; the merge does.
+    expect(
+      firstTeamReply({ ...thread([reply('ci[bot]', 'MEMBER', 1)]), mergedAt: mergedAfter(3) }, isTeam),
+    ).toMatchObject({ hours: 3, merged: true });
+    // A review before the merge is still the first reply.
+    const reviewed = firstTeamReply(
+      { ...thread([reply('maint', 'MEMBER', 2, 'review')]), mergedAt: mergedAfter(3) },
+      isTeam,
+    );
+    expect(reviewed.hours).toBe(2);
+    expect(reviewed.merged).toBeUndefined();
+    // A thank-you after the merge does not hide that the merge came first.
+    expect(
+      firstTeamReply({ ...thread([reply('maint', 'MEMBER', 9)]), mergedAt: mergedAfter(3) }, isTeam),
+    ).toMatchObject({ hours: 3, merged: true });
+  });
+  it('does not count a merge by the author, on an issue, or with an impossible date', () => {
+    const isTeam = teamCheck(buildRoster({}));
+    expect(firstTeamReply({ ...thread([]), mergedAt: mergedAfter(3), mergedBy: 'Newbie' }, isTeam).hours).toBeNull();
+    expect(firstTeamReply({ ...thread([]), kind: 'issue', mergedAt: mergedAfter(3) }, isTeam).hours).toBeNull();
+    expect(firstTeamReply({ ...thread([]), mergedAt: mergedAfter(-1) }, isTeam).hours).toBeNull();
+    expect(firstTeamReply({ ...thread([]), mergedAt: 'not a date' }, isTeam).hours).toBeNull();
+    expect(firstTeamReply({ ...thread([]), mergedAt: null }, isTeam).hours).toBeNull();
+  });
 });
 
 describe('maintainer roster', () => {

@@ -47,6 +47,10 @@ export type Sample = {
   response?: Event;
   /** History was capped before any team reply was found, so timing is unknown. */
   partial: boolean;
+  /** The team's first answer was merging the pull request, with no comment or review before it. */
+  merged?: boolean;
+  /** Closed or merged: with no team reply it was closed unanswered, not "still waiting". */
+  closed?: boolean;
 };
 
 export type Member = { login: string; basis: RosterBasis[]; responses: number; reviews: number; latest?: Event };
@@ -82,7 +86,9 @@ export function summarizeTeam(
 
   for (const thread of threads) {
     const first = firstTeamReply(thread, isTeam);
-    const partial = !thread.complete && first.hours === null;
+    // A capped history can hide a reply that came before the merge, so a merge only
+    // answers the question when the whole history was read.
+    const partial = !thread.complete && !first.reply;
     const toEvent = (r: Thread['replies'][number]): Event => ({
       at: r.at,
       url: r.url,
@@ -97,8 +103,14 @@ export function summarizeTeam(
       author: thread.author?.login ?? 'ghost',
       createdAt: thread.createdAt,
       hours: partial ? null : first.hours,
-      response: first.reply ? toEvent(first.reply) : undefined,
+      response: first.reply
+        ? toEvent(first.reply)
+        : first.merged && !partial && thread.mergedBy
+          ? { at: thread.mergedAt!, url: thread.url, kind: 'Merge', login: thread.mergedBy }
+          : undefined,
       partial,
+      ...(first.merged && !partial ? { merged: true } : {}),
+      ...(thread.closed ? { closed: true } : {}),
     });
     for (const reply of thread.replies) {
       if (!isHuman(reply.author) || Date.parse(reply.at) > Date.now()) continue;
@@ -175,6 +187,8 @@ type RestItem = {
   user: { login: string; type?: string } | null;
   author_association?: string;
   draft?: boolean;
+  state?: string;
+  pull_request?: { merged_at?: string | null } | null;
 };
 
 async function viaRest(ctx: Ctx, repo: string): Promise<TeamReport> {
@@ -226,6 +240,9 @@ async function viaRest(ctx: Ctx, repo: string): Promise<TeamReport> {
           association: item.author_association ?? 'NONE',
           replies: [...comments.map(restComment), ...reviews.map(restReview)],
           complete: comments.length < 100 && reviews.length < 100,
+          closed: item.state === 'closed',
+          // Search results say when a pull request was merged, not by whom.
+          mergedAt: item.pull_request?.merged_at ?? null,
         });
       } catch (error) {
         if (ctx.signal?.aborted) throw error;
@@ -255,7 +272,7 @@ query Team($owner: String!, $name: String!, $prs: String!, $issues: String!) {
   prs: search(query: $prs, type: ISSUE, first: 40) {
     nodes {
       ... on PullRequest {
-        number title url createdAt isDraft authorAssociation ${AUTHOR}
+        number title url createdAt isDraft closed mergedAt mergedBy { login } authorAssociation ${AUTHOR}
         comments(first: 30) { totalCount nodes { ${COMMENT_FIELDS} } }
         reviews(first: 30) { totalCount nodes { ${COMMENT_FIELDS} submittedAt } }
       }
@@ -264,7 +281,7 @@ query Team($owner: String!, $name: String!, $prs: String!, $issues: String!) {
   issues: search(query: $issues, type: ISSUE, first: 40) {
     nodes {
       ... on Issue {
-        number title url createdAt authorAssociation ${AUTHOR}
+        number title url createdAt closed authorAssociation ${AUTHOR}
         comments(first: 30) { totalCount nodes { ${COMMENT_FIELDS} } }
       }
     }
@@ -278,6 +295,9 @@ type GqlItem = {
   url: string;
   createdAt: string;
   isDraft?: boolean;
+  closed?: boolean;
+  mergedAt?: string | null;
+  mergedBy?: { login: string } | null;
   authorAssociation: string;
   author: { login: string; __typename?: string } | null;
   comments: Conn<GqlComment>;
@@ -333,6 +353,9 @@ async function viaGraphql(ctx: Ctx, repo: string): Promise<TeamReport> {
         complete:
           n.comments.totalCount <= n.comments.nodes.length &&
           (!n.reviews || n.reviews.totalCount <= n.reviews.nodes.length),
+        closed: Boolean(n.closed),
+        mergedAt: n.mergedAt ?? null,
+        mergedBy: n.mergedBy?.login ?? null,
       }));
   const threads = [...pick(data.prs.nodes, 'pr'), ...pick(data.issues.nodes, 'issue')];
   return summarizeTeam(threads, { owner, events, codeowners, mergedBy }, 'graphql', warnings);

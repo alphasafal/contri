@@ -28,9 +28,9 @@ Signed-in reports use GitHub's GraphQL API; anonymous reports use the REST API. 
 | CODEOWNERS               | individual `@user` entries in `.github/CODEOWNERS` (signed in also checks `CODEOWNERS`, `docs/CODEOWNERS`)                                                                                |
 | Repository owner         | the owner of a user-owned repository                                                                                                                                                      |
 
-**First team reply.** The earliest comment or review by a human roster member who is not the author, at or after creation. Signed-in histories load the first 30 comments and reviews per item; anonymous histories load up to 100 of each.
+**First team reply.** The earliest comment or review by a human roster member who is not the author, at or after creation. Merging a pull request also counts: it takes write access, so a pull request merged without a word was answered at the moment it was merged (unless its own author merged it). Signed-in histories load the first 30 comments and reviews per item; anonymous histories load up to 100 of each.
 
-**Timings.** Median and average use answered items only. Items without a team reply are listed with how long they have been waiting. If a history was capped before any team reply appeared, the item is marked “timing unknown” and excluded. Fewer than three answered items → “not enough evidence”. PR and issue figures stay separate.
+**Timings.** Median and average use answered items only. Open items without a team reply are listed with how long they have been waiting; closed ones are listed as “closed without a team reply” and still count as unanswered. If a history was capped before any team reply appeared, the item is marked “timing unknown” and excluded. Fewer than three answered items → “not enough evidence”. PR and issue figures stay separate.
 
 ## Can I work on this issue?
 

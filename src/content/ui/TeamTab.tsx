@@ -25,7 +25,7 @@ function Responses({ data, kind }: { data: TeamReport; kind: 'pr' | 'issue' }) {
       </div>
       <p className="cc-caption">
         {s.sufficient
-          ? 'Unanswered items are listed below and excluded from the timings.'
+          ? `${kind === 'pr' ? 'A merge counts as a reply. ' : ''}Unanswered items are listed below and excluded from the timings.`
           : 'Not enough evidence yet: timings need at least 3 answered items.'}{' '}
         {s.unanswered} without a team reply.
       </p>
@@ -42,8 +42,10 @@ function Responses({ data, kind }: { data: TeamReport; kind: 'pr' | 'issue' }) {
                 {item.partial
                   ? 'long discussion; timing unknown'
                   : item.hours === null
-                    ? `no team reply yet · waiting ${hours((checked - Date.parse(item.createdAt)) / 3_600_000)}`
-                    : `first team reply in ${hours(item.hours)}${item.response ? ` by @${item.response.login}` : ''}`}
+                    ? item.closed
+                      ? 'closed without a team reply'
+                      : `no team reply yet · waiting ${hours((checked - Date.parse(item.createdAt)) / 3_600_000)}`
+                    : `${item.merged ? 'merged' : 'first team reply'} in ${hours(item.hours)}${item.response ? ` by @${item.response.login}` : ''}`}
               </small>
             </div>
           ))}
