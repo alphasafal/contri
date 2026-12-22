@@ -51,12 +51,16 @@ const RESERVED_OWNERS = new Set([
 const OWNER = /^[a-z\d](?:[a-z\d-]{0,38})$/i;
 const NAME = /^[a-z\d_.-]{1,100}$/i;
 
+/** `git@github.com:owner/name.git` and `ssh://git@github.com/owner/name.git`: what `git remote -v` prints. */
+const SSH_REMOTE = /^(?:ssh:\/\/)?git@github\.com[:/]+(?=[^/])/i;
+
 /**
- * Normalizes `owner/name`, `github.com/owner/name` or a full GitHub URL to `owner/name`.
+ * Normalizes `owner/name`, `github.com/owner/name`, a full GitHub URL or a git remote
+ * (HTTPS or SSH) to `owner/name`.
  * Returns null for anything that is not a plausible public repository path.
  */
 export function parseRepo(input: string): string | null {
-  let value = input.trim().replace(/\/+$/, '');
+  let value = input.trim().replace(/\/+$/, '').replace(SSH_REMOTE, '');
   if (/^https?:\/\//i.test(value)) {
     try {
       const url = new URL(value);

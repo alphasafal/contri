@@ -38,7 +38,14 @@ export type Options = {
 
 export type Call = { signal?: AbortSignal; force?: boolean };
 
-export const ISSUE_LABELS = LABELS.filter(Boolean) as [string, ...string[]];
+/**
+ * The extension's "any label" filter is the empty string, which an agent cannot pick from
+ * a list. Here it is spelled "any", so find_issues can also list issues without a beginner
+ * label: most repositories label only a few of the issues an outsider could take.
+ */
+export const ANY_LABEL = 'any';
+const [FIRST_LABEL, ...OTHER_LABELS] = LABELS.filter(Boolean);
+export const ISSUE_LABELS: [string, ...string[]] = [FIRST_LABEL, ...OTHER_LABELS, ANY_LABEL];
 export const BRIEF_TASKS = ['plan', 'explain', 'review'] as const satisfies readonly BriefTask[];
 
 export function repoOf(input: string): string {
@@ -176,7 +183,8 @@ export function createContri({ auth = anonymousAuth, cache, remaining }: Options
       ...(closed.length ? { closedWithoutMerge: closed } : {}),
       ...(elsewhere ? { otherRepositories: elsewhere } : {}),
     };
-    const { url: _url, ...issue } = report.issue;
+    // "locked": false on every result is tokens nobody reads: the field is sent when it is true.
+    const { url: _url, locked, ...issue } = report.issue;
     return {
       verdict: verdict({
         repo: canonical,
@@ -185,9 +193,12 @@ export function createContri({ auth = anonymousAuth, cache, remaining }: Options
         claim: report.claim,
         discussion: report.discussion,
         comments: report.issue.comments,
+        archived: report.archived,
+        locked: report.issue.locked,
       }),
       url: report.issue.url,
-      issue,
+      issue: locked ? { ...issue, locked } : issue,
+      ...(report.archived ? { archived: true } : {}),
       claim: report.claim,
       ...(Object.keys(linked).length ? { linkedPullRequests: linked } : {}),
       linkCheck: report.link.state === 'clear' ? 'clear' : { state: report.link.state, note: report.link.note },
@@ -342,15 +353,16 @@ export function createContri({ auth = anonymousAuth, cache, remaining }: Options
     ) {
       skipMemo(call);
       const limit = Math.min(Math.max(Math.trunc(input.limit ?? 10), 1), 30);
+      const label = input.label ?? 'beginner';
+      if (!ISSUE_LABELS.includes(label)) throw new Error(`Label must be one of: ${ISSUE_LABELS.join(', ')}.`);
       const query = {
         repo: repoOf(input.repo),
-        label: input.label ?? 'beginner',
+        label: label === ANY_LABEL ? '' : label,
         query: (input.query ?? '').slice(0, 100),
         unassigned: input.unassigned ?? true,
         sort: input.sort ?? 'updated',
         page: input.page ?? 1,
       };
-      if (!LABELS.includes(query.label)) throw new Error(`Label must be one of: ${ISSUE_LABELS.join(', ')}.`);
       const report = await cache.get(
         'issues',
         query,
