@@ -27,6 +27,11 @@ describe('repository parsing', () => {
     expect(parseRepo('pallets/flask')).toBe('pallets/flask');
     expect(parseRepo('https://github.com/pallets/flask/issues/12')).toBe('pallets/flask');
     expect(parseRepo('github.com/pallets/flask.git')).toBe('pallets/flask');
+    expect(parseRepo('git@github.com:pallets/flask.git')).toBe('pallets/flask');
+    expect(parseRepo('ssh://git@github.com/pallets/flask')).toBe('pallets/flask');
+    expect(parseRepo('git@github.com:')).toBeNull();
+    expect(parseRepo('git@evil.example:pallets/flask.git')).toBeNull();
+    expect(parseRepo('git@github.com.evil.example:pallets/flask.git')).toBeNull();
     expect(parseRepo('https://gitlab.com/a/b')).toBeNull();
     expect(parseRepo('settings/profile')).toBeNull();
     expect(parseRepo('orgs/acme')).toBeNull();

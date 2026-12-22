@@ -57,6 +57,10 @@ describe('input parsing', () => {
   });
   it('normalizes repositories and keeps qualifiers out', () => {
     expect(repoOf('https://github.com/acme/widgets.git')).toBe('acme/widgets');
+    // What `git remote -v` prints in an agent's working copy.
+    expect(repoOf('git@github.com:acme/widgets.git')).toBe('acme/widgets');
+    expect(repoOf('ssh://git@github.com/acme/widgets.git')).toBe('acme/widgets');
+    expect(() => repoOf('git@gitlab.com:acme/widgets.git')).toThrow(/not a public GitHub repository/);
     expect(() => repoOf('acme/widgets repo:evil/x')).toThrow(/not a public GitHub repository/);
   });
 });
@@ -507,6 +511,103 @@ describe('tools', () => {
 
   it('find_issues: rejects unknown labels', async () => {
     await expect(anonymous().findIssues({ repo: 'acme/widgets', label: 'wontfix' })).rejects.toThrow(/Label must be/);
+    // The extension's internal "any label" value is not a label an agent can send.
+    await expect(anonymous().findIssues({ repo: 'acme/widgets', label: '' })).rejects.toThrow(/Label must be/);
+  });
+
+  // Before: every search carried a label filter, so issues without a beginner label could not be listed.
+  it('find_issues: label "any" searches without a label filter', async () => {
+    const { fetcher, calls } = fakeGitHub([
+      repoRoute,
+      (u) =>
+        u.pathname === '/search/issues'
+          ? json({
+              total_count: 1,
+              incomplete_results: false,
+              items: [{ ...issueJson(8), updated_at: isoAgo(1), labels: [] }],
+            })
+          : undefined,
+    ]);
+    setTransport(fetcher);
+    const result = await anonymous().findIssues({ repo: 'acme/widgets', label: 'any', unassigned: false });
+    const search = decodeURIComponent(calls.find((c) => c.includes('/search/issues'))!).replace(/\+/g, ' ');
+    expect(search).toContain('repo:acme/widgets is:issue is:open');
+    expect(search).not.toContain('label:');
+    expect(search).not.toContain('no:assignee');
+    expect(result.items.map((i) => i.number)).toEqual([8]);
+  });
+
+  it('check_issue: an archived repository is not free, and the result says why', async () => {
+    const routes = issueRoutes(5);
+    routes[0] = (u: URL) => (u.pathname === REPO ? json(repoJson('acme/widgets', { archived: true })) : undefined);
+    setTransport(fakeGitHub(routes).fetcher);
+    const result = await anonymous().checkIssue({ issue: 'acme/widgets#5' });
+    expect(result.verdict).toMatchObject({ tone: 'busy', label: 'Archived project' });
+    expect(result.archived).toBe(true);
+    // Fields that are false are left out: they are tokens nobody reads.
+    expect(result.issue).not.toHaveProperty('locked');
+    const brief = await anonymous().checkIssue({ issue: 'acme/widgets#5', detail: 'brief' });
+    expect(brief.verdict.label).toBe('Archived project');
+  });
+
+  it('check_issue: a locked conversation is reported, and an ordinary issue carries neither field', async () => {
+    setTransport(
+      fakeGitHub([
+        repoRoute,
+        (u: URL) => (u.pathname === `${REPO}/issues/5` ? json(issueJson(5, { locked: true })) : undefined),
+        (u: URL) => (u.pathname === `${REPO}/issues/5/timeline` ? json([]) : undefined),
+      ]).fetcher,
+    );
+    const locked = await anonymous().checkIssue({ issue: 'acme/widgets#5' });
+    expect(locked.issue).toMatchObject({ locked: true });
+    expect(locked.verdict.detail).toMatch(/conversation is locked/);
+    clearMemory();
+    setTransport(fakeGitHub(issueRoutes(6)).fetcher);
+    const plain = await anonymous().checkIssue({ issue: 'acme/widgets#6' });
+    expect(plain).not.toHaveProperty('archived');
+    expect(plain.issue).not.toHaveProperty('locked');
+  });
+
+  it('team_responsiveness: a silently merged pull request is answered, and closed items are not "still waiting"', async () => {
+    const created = isoAgo(10);
+    const item = (number: number, extra: Record<string, unknown>) => ({
+      number,
+      title: `#${number}`,
+      html_url: `https://github.com/acme/widgets/pull/${number}`,
+      created_at: created,
+      user: { login: `user${number}` },
+      author_association: 'NONE',
+      state: 'open',
+      ...extra,
+    });
+    setTransport(
+      fakeGitHub([
+        repoRoute,
+        (u) => (u.pathname === `${REPO}/issues/events` ? json([]) : undefined),
+        (u) => (u.pathname === `${REPO}/contents/.github/CODEOWNERS` ? json({}, 404) : undefined),
+        (u) =>
+          u.pathname === '/search/issues'
+            ? json({
+                incomplete_results: false,
+                items: u.searchParams.get('q')!.includes('is:pr')
+                  ? [
+                      item(1, {
+                        state: 'closed',
+                        pull_request: { merged_at: new Date(Date.parse(created) + 3_600_000).toISOString() },
+                      }),
+                      item(2, { state: 'closed', pull_request: { merged_at: null } }),
+                      item(3, { pull_request: { merged_at: null } }),
+                    ]
+                  : [],
+              })
+            : undefined,
+        (u) => (/\/issues\/\d+\/comments$/.test(u.pathname) ? json([]) : undefined),
+        (u) => (/\/pulls\/\d+\/reviews$/.test(u.pathname) ? json([]) : undefined),
+      ]).fetcher,
+    );
+    const result = await anonymous().teamResponsiveness({ repo: 'acme/widgets' });
+    expect(result.replyTimes.pr).toMatchObject({ sampled: 3, answered: 1, unanswered: 2 });
+    expect(result.stillWaiting.pullRequests.map((p) => p.number)).toEqual([3]);
   });
 
   it('contribution_brief: links the project documents and includes the evidence', async () => {

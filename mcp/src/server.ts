@@ -55,7 +55,7 @@ export function createServer(contri: Contri, auth?: Auth) {
     {
       title: 'Can I take this issue?',
       description:
-        'Is this issue free to take? One verdict (Looks free, Claimed by @x, Claim went quiet, Open PR #n, Assigned, Closed, Partly checked) from assignees, claim comments and referencing PRs, with evidence links. 1–2 requests signed in, ~4 anonymous.',
+        'Is this issue free to take? One verdict (Looks free, Claimed by @x, Claim went quiet, Open PR #n, Assigned, Closed, Archived project, Partly checked) from assignees, claim comments and referencing PRs, with evidence links. 1–2 requests signed in, ~4 anonymous.',
       inputSchema: z.object({
         issue: issueRef,
         detail,
@@ -120,7 +120,10 @@ export function createServer(contri: Contri, auth?: Auth) {
         'Open issues in one repository, newest activity first; defaults to beginner labels without an assignee. Comment claims are not checked: confirm with check_issue(s). 3 requests signed in, 2 anonymous.',
       inputSchema: z.object({
         repo: repoRef,
-        label: z.enum(ISSUE_LABELS).optional().describe('default beginner = good first issue or help wanted'),
+        label: z
+          .enum(ISSUE_LABELS)
+          .optional()
+          .describe('default beginner = good first issue or help wanted; any = no label filter'),
         query: z.string().max(100).optional().describe('Search words (no qualifiers)'),
         unassigned: z.boolean().optional().describe('default true'),
         sort: z.enum(['updated', 'created']).optional(),
