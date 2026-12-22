@@ -34,9 +34,15 @@ export const STALE_AFTER_DAYS = 21;
  */
 
 const INTENT = [
-  String.raw`i(?:'?d| would)(?: really| also| still| definitely)? (?:like|love|be (?:happy|glad|willing|keen|able|interested))`,
-  String.raw`i(?:'?m| am)(?: really| also| still| definitely)? (?:happy|glad|willing|keen|going|planning|trying|ready|interested|gonna|able)`,
-  String.raw`i (?:want|wanna|wish|plan|intend|hope)`,
+  // "We" counts for wishes and plans only ("we'd like to take this" from a student team).
+  // "Can we fix this?" and "we could fix this by…" ask the project to do it, so the
+  // modal forms below stay first person singular.
+  String.raw`(?:i|we)(?:'?d| would)(?: really| also| still| definitely)? (?:like|love|be (?:happy|glad|willing|keen|able|interested))`,
+  String.raw`(?:i(?:'?m| am)|we(?:'?re| are))(?: really| also| still| definitely)? (?:happy|glad|willing|keen|going|planning|trying|ready|interested|gonna|able)`,
+  // "I wish to take this" offers; "I wish I could take this" does not.
+  String.raw`(?:i|we) (?:want|wanna|wish to|plan|intend|hope)`,
+  // "I'm new here and would like to take this": the wish follows an earlier first-person clause.
+  String.raw`(?:i|we)\b[^.?!\n]{0,60}?\band (?:(?:would|'d) (?:like|love)|want|wanna|plan|hope|intend)`,
   String.raw`i(?:'?ll| will| shall| can| could)`,
   String.raw`let me`,
   String.raw`(?:can|could|may|might) i`,
@@ -44,8 +50,8 @@ const INTENT = [
   String.raw`(?:happy|glad|willing|would love|love) to`,
 ].join('|');
 
-/** "I don't think I can fix this" and "not sure I can take it" are doubts, not offers. */
-const DOUBT = String.raw`(?<!\b(?:do(?:n'?t| not) (?:think|believe)|not sure|unsure|doubt)\s+(?:that\s+|if\s+|whether\s+)?)`;
+/** "I don't think I can fix this", "not sure I can take it" and "I thought I could fix this" are doubts, not offers. */
+const DOUBT = String.raw`(?<!\b(?:do(?:n'?t| not) (?:think|believe)|not sure|unsure|doubt|thought|wish(?:ed)?)\s+(?:that\s+|if\s+|whether\s+)?)`;
 
 /**
  * Words allowed between the intent and the action ("I'd like to *try to* fix this").
@@ -57,12 +63,13 @@ const GAP = String.raw`(?:(?!'t\b|n't\b|\b(?:not|never|unable|cannot|no longer|y
 const THING = String.raw`(?:issues?|bugs?|problem|task|ticket|feature|fix|part|one|typo|error|crash|docs?|documentation|tests?|work|piece|side|change|request|item)`;
 /**
  * What is being taken: "this", "it", "the backend fix", "#123". "Take this opportunity",
- * "take that into account" and "fix this in my app" (a workaround) are not about the issue.
+ * "take that into account", "contribute to this project" and "fix this in my app" (a
+ * workaround) are not about the issue. "Take this as my first issue" is.
  */
-const NOT_THE_ISSUE = String.raw`(?! (?:opportunity|chance|way|approach|workaround|offline|into|as|seriously|personally|locally|(?:in|on|for) (?:my|our) (?:own |local )?(?:app|project|code|codebase|repo|fork|setup|case|end|side|machine|env|environment|build))\b)`;
+const NOT_THE_ISSUE = String.raw`(?! (?:opportunity|chance|way|approach|workaround|offline|into|as\b(?! (?:my|a|an) (?:very )?(?:first|starter|beginner))|seriously|personally|locally|project|repo|repository|library|package|codebase|community|organi[sz]ation|discussion|conversation|thread|(?:in|on|for) (?:my|our) (?:own |local )?(?:app|project|code|codebase|repo|fork|setup|case|end|side|machine|env|environment|build))\b)`;
 const TARGET = String.raw`(?:(?:this|it|that|these|those)\b${NOT_THE_ISSUE}|(?:the|a|an) (?:[\w-]+ ){0,2}${THING}\b|#\d+)`;
 
-const VERB = String.raw`(?:work(?:ing)? on|contribut(?:e|ing) to|tak(?:e|ing)(?: up| on| over| care of)?|pick(?:ing)? up|grab(?:bing)?|claim(?:ing)?|handl(?:e|ing)|tackl(?:e|ing)|fix(?:ing)?|solv(?:e|ing)|resolv(?:e|ing)|address(?:ing)?|implement(?:ing)?|look(?:ing)? into|investigat(?:e|ing)|debug(?:ging)?|patch(?:ing)?|(?:get(?:ting)? )?start(?:ed|ing)? on)`;
+const VERB = String.raw`(?:work(?:ing)? on|contribut(?:e|ing) to|tak(?:e|ing)(?: up| on| over| care of)?|pick(?:ing)?(?: up)?|grab(?:bing)?|claim(?:ing)?|handl(?:e|ing)|tackl(?:e|ing)|fix(?:ing)?|solv(?:e|ing)|resolv(?:e|ing)|address(?:ing)?|implement(?:ing)?|look(?:ing)? into|investigat(?:e|ing)|debug(?:ging)?|patch(?:ing)?|(?:get(?:ting)? )?start(?:ed|ing)? on)`;
 const PR_NOUN = String.raw`(?:a|an|the|my) (?:[\w-]+ ){0,2}(?:prs?|pull requests?|merge requests?|patch|fix)\b`;
 const SEND_PR = String.raw`(?:open(?:ing)?|submit(?:ting)?|send(?:ing)?|rais(?:e|ing)|creat(?:e|ing)|mak(?:e|ing)|put(?:ting)? up|fil(?:e|ing)|push(?:ing)?|prepar(?:e|ing)|draft(?:ing)?|writ(?:e|ing)|post(?:ing)?|contribut(?:e|ing)|provid(?:e|ing)) (?:up )?${PR_NOUN}`;
 
@@ -73,10 +80,20 @@ const ACTION = [
   String.raw`giv(?:e|ing) (?:this|it|that)(?: one)? a (?:try|shot|go|stab|crack|whirl)\b`,
   String.raw`(?:tak(?:e|ing)|hav(?:e|ing)) a (?:stab|shot|crack|swing|go|whack) at\b`,
   String.raw`(?:be|get) assigned\b`,
-  String.raw`get (?:this|it|that) assigned\b`,
+  String.raw`get (?:this|it|that)(?: issue| one)? assigned\b`,
+  // "Let me try this one", "can I try this?". A bare "I'll try this" is someone testing a suggestion.
+  String.raw`(?:try|attempt)(?:ing)? (?:(?:this|that) (?:one|issue|task|bug)\b|(?:this|it)(?: one| out)?\s*\?)`,
+  String.raw`do(?:ing)? (?:this|that) (?:one|issue|task)\b`,
+  // Help counts when it names the work: "help fix this", "help with this issue". "I can help with this" may be an offer of logs.
+  String.raw`help(?:ing)? (?:out )?(?:(?:to )?(?:fix|solve|resolve|implement|tackle) ${TARGET}|(?:with|on) (?:this|that|the) (?:issue|bug|task|ticket|one)\b)`,
+  String.raw`add(?:ing)? (?:support for (?:this|it|that)\b|(?:this|that|the) (?:[\w-]+ ){0,2}(?:feature|functionality|option|flag|command|endpoint|check|validation)\b)`,
+  String.raw`(?:(?:updat|improv|writ)(?:e|ing)|add(?:ing)?) (?:the |some |a )?(?:[\w-]+ )?(?:docs?|documentation|readme|tests?) for (?:this|it|that)\b`,
+  String.raw`(?:updat|improv)(?:e|ing) the (?:docs?|documentation|readme)\b`,
 ].join('|');
 
 const WORKING_ON = String.raw`working on (?:this|it|that|a fix|the fix|a patch|a pr|the pr)\b`;
+/** "I'm taking this", "I am fixing it". Without "I'm", "Fixing this would break the API" is an opinion. */
+const DOING = String.raw`\b(?:i'?m|i am)\s+(?:already |currently |now |still |just )?(?:(?:taking|picking up|grabbing|claiming|fixing|tackling|handling|implementing|addressing|solving) ${TARGET}|picking (?:this|it|that)(?: one)? up\b)`;
 /** Things only someone already doing the work says: "I've started on this", "I opened a PR", "I have a fix". */
 const UNDERWAY = [
   String.raw`\bi(?:'?m| am) on (?:it|this)\b`,
@@ -89,9 +106,15 @@ const UNDERWAY = [
 const CLAIM_PATTERNS = [
   new RegExp(String.raw`${DOUBT}\b(?:${INTENT})\b${GAP}\b(?:${ACTION})`, 'i'),
   // Require a request or a current status, not a question about a past assignment.
-  /(?:^|[.!,:]\s*|@[\w-]+\s+)\s*(?:(?:can|could|would) you )?(?:please )?assign (?:this |it )?(?:issue )?(?:to )?me\b/im,
+  /(?:^|[.!,:]\s*|@[\w-]+\s+)\s*(?:(?:can|could|would) (?:you|someone|anyone|a maintainer) )?(?:(?:please|kindly|pls|plz) )?assign (?:this |it )?(?:issue |one )?(?:to )?me\b/im,
   /^\s*(?:(?:this(?: issue)?|it) is (?:now )?)?assigned to me(?:[.!]|$)/im,
-  /^\s*\/(?:assign|take|claim)\b/im,
+  // Bot commands: "/assign" (Prow), ".take" and a bare "take" (pandas, scikit-learn), "!claim".
+  // "/assign @someone" hands the issue to someone else; isClaimText() removes a self-mention first.
+  /^\s*\/(?:assign|take|claim)\b(?!\s+@)/im,
+  /^\s*(?:[.!](?:take|claim|assign)|take|claim|assign me)\s*[.!]?\s*$/im,
+  new RegExp(DOING, 'i'),
+  /^\s*(?:taking|claiming|grabbing|picking up) (?:this|it|that)(?: one| issue)?(?: up)?\s*(?:[.!,:;)]|$)/im,
+  /^\s*i(?:'ve)? got (?:this|it)(?: one)?\s*[.!]*\s*$/im,
   // First person only: "@bob is already working on this" is news about Bob, not a claim.
   new RegExp(String.raw`(?:^|\b(?:i'?m|i am)\s+(?:already |currently |now |still )?)${WORKING_ON}`, 'im'),
   /^\s*on it\b/im,
@@ -110,6 +133,7 @@ const TEAM_PATTERNS = [
     'i',
   ),
   new RegExp(String.raw`(?:^|\b(?:i'?m|i am)\s+(?:already |currently |now |still )?)${WORKING_ON}`, 'im'),
+  new RegExp(DOING, 'i'),
   /^\s*on it\b/im,
   ...UNDERWAY.map((p) => new RegExp(p, 'im')),
 ];
@@ -142,8 +166,26 @@ const RELEASE_PATTERNS = [
 const QUESTION_ABOUT_OTHERS =
   /^[^.?!\n]*\b(?:is |has )?(?:anyone|someone|somebody|anybody)\b[^.?!\n]*\bworking on\b[^.?!\n]*[?.!]?/gim;
 
-export function isClaimText(text: string): boolean {
-  const body = stripQuotes(text).replace(QUESTION_ABOUT_OTHERS, ' ');
+/**
+ * "I can fix this by downgrading to v2" and "I was able to solve it using the old flag" report
+ * a workaround; nobody is offering a patch. "I'll fix this by Friday" is still a claim.
+ */
+const WORKAROUND =
+  /\bi (?:can|could|was able to|am able to|'?m able to|managed to)\b[^.?!\n]{0,30}?\b(?:fix|solve|resolve|avoid|work around|get around) (?:this|it|that)(?: issue| problem| error| bug)? (?:by \w+ing|using)\b[^.?!\n]*/gi;
+
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * `author` is the commenter's login, when known: "/assign @me-myself" is then read as
+ * "/assign", while "/assign @someone-else" stays what it is, giving the issue to another person.
+ */
+export function isClaimText(text: string, author?: string): boolean {
+  let body = stripQuotes(text).replace(QUESTION_ABOUT_OTHERS, ' ').replace(WORKAROUND, ' ');
+  if (author)
+    body = body.replace(
+      new RegExp(String.raw`^(\s*\/(?:assign|take|claim))\s+@${escapeRegExp(author)}(?![\w-])`, 'gim'),
+      '$1',
+    );
   return CLAIM_PATTERNS.some((p) => p.test(body));
 }
 
@@ -186,7 +228,7 @@ export function detectClaims(comments: Reply[], isTeam: TeamCheck): Claim[] {
   for (const c of ordered) {
     if (!isHuman(c.author) || !c.body || isTeam(c.author.login, c.association)) continue;
     const login = c.author.login;
-    if (isClaimText(c.body)) {
+    if (isClaimText(c.body, login)) {
       claims.push({ login, at: c.at, url: c.url, text: summarize(c.body) });
     } else if (isReleaseText(c.body)) {
       released.set(login.toLowerCase(), Date.parse(c.at));
