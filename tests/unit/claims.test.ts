@@ -137,6 +137,83 @@ describe('claim text', () => {
     "I'd like to work on this in my free time",
   ])('recognizes more ways of taking an issue: %s', (text) => expect(isClaimText(text)).toBe(true));
 
+  // Phrasings seen on good-first-issue threads that used to leave the issue as "Looks free".
+  it.each([
+    'Kindly assign this issue to me',
+    'pls assign this to me',
+    'Could someone assign this to me?',
+    'assign me',
+    'take',
+    '.take',
+    '!claim',
+    "I'm taking this",
+    'I am fixing this now',
+    "I'm picking this up",
+    'Taking this one',
+    'Claiming this.',
+    'Can I pick this?',
+    "I'd like to pick this issue",
+    'Could I please get this issue assigned to me',
+    'We would like to work on this issue as part of our class project',
+    "we'd like to take this",
+    'I got this',
+    "I've got this one!",
+    'Let me try this one',
+    'Can I try this?',
+    "I'd like to do this one",
+    'I can help fix this',
+    "I'd like to help with this issue",
+    'I would like to add this feature',
+    "I'll add support for this",
+    'I can write the tests for this',
+    "I'll update the docs",
+    "I'm new to open source and would like to take this as my first issue",
+    "Hello, I'm a student and want to fix this bug.",
+    "I'll fix this by Friday",
+  ])('recognizes a claim in everyday wording: %s', (text) => expect(isClaimText(text)).toBe(true));
+
+  it.each([
+    // A workaround, a doubt and a wish are not offers.
+    'I can fix this by downgrading to v2',
+    'I was able to solve this using the legacy flag',
+    "I thought I could fix this but I can't",
+    'I wish I could take this',
+    // The project, not the issue.
+    "I'd like to contribute to this project, where do I start?",
+    // "We" asking the project to act, or reporting.
+    "We'd love to see this fixed",
+    'We can reproduce this on our CI as well',
+    'We want this feature badly',
+    // Trying a suggestion, adding information, answering a request.
+    "I'll try this tomorrow and report back",
+    'Can I try this on Windows?',
+    "I'll add a repro shortly",
+    "I'll update this thread when I know more",
+    'I can do that, one sec',
+    'I can help with testing',
+    // Words that only look like commands or claims.
+    'take a look at #45',
+    'I got this error too',
+    "I'm taking this seriously",
+    "I'm fixing this locally by patching node_modules",
+    'Fixing this would require a breaking change',
+    'Taking this further, we could also support YAML',
+    "I'd pick this approach over the other",
+    'Please assign someone to this',
+    'I hit this and would like to know the status',
+  ])('does not read everyday wording as a claim: %s', (text) => expect(isClaimText(text)).toBe(false));
+
+  it('reads "/assign @someone" as a claim only when it names the commenter', () => {
+    expect(isClaimText('/assign @bob')).toBe(false);
+    expect(isClaimText('/assign @bob', 'alice')).toBe(false);
+    expect(isClaimText('/assign @alice', 'Alice')).toBe(true);
+    // A login is matched whole: @alice-bot is somebody else.
+    expect(isClaimText('/assign @alice-bot', 'alice')).toBe(false);
+    const hands = (login: string) => detectClaims([comment(login, '/assign @alice', 1)], isTeam).map((c) => c.login);
+    expect(hands('alice')).toEqual(['alice']);
+    expect(hands('bob')).toEqual([]);
+  });
+
   it('ignores a release hidden in an HTML comment but reads the visible text', () => {
     expect(isReleaseText('<!-- feel free to take it --> Still on it')).toBe(false);
     expect(isClaimText('<!-- not a claim -->\nI would like to work on this')).toBe(true);
@@ -198,6 +275,9 @@ describe('claim status', () => {
     expect(isTeamClaimText('I can take a look')).toBe(false);
     expect(isTeamClaimText('Can I help with this?')).toBe(false);
     expect(isTeamClaimText('Happy to review a PR that fixes this')).toBe(false);
+    expect(isTeamClaimText("I'm fixing this now")).toBe(true);
+    expect(isTeamClaimText("I'm picking this up")).toBe(true);
+    expect(isTeamClaimText("I'm taking this seriously")).toBe(false);
     expect(isTeamClaimText("I'm working on a fix")).toBe(true);
     expect(isTeamClaimText('I have a PR for this, will push tonight')).toBe(true);
     // Outside contributors are not "the team".
