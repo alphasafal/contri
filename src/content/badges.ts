@@ -142,6 +142,8 @@ function issueBadge(repo: string, number: number, settings: Settings, state: Map
       claim: report.claim,
       discussion: report.discussion,
       comments: report.issue.comments,
+      archived: report.archived,
+      locked: report.issue.locked,
     });
     render(badge.button, { tone: v.tone, label: v.label, detail: 'Open details', title: v.detail });
     badge.button.onclick = openWidget;

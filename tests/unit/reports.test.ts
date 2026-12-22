@@ -788,6 +788,99 @@ describe('issue insight', () => {
     expect(report.issue.state).toBe('open');
   });
 
+  // An archived repository keeps its issues open and unassigned: everything "Looks free" needs.
+  it('anonymous and signed in: reports an archived repository and a locked conversation', async () => {
+    const archivedRepo = (u: URL) =>
+      u.pathname === REPO ? json(repoJson('acme/widgets', { archived: true })) : undefined;
+    const rest = fakeGitHub([
+      archivedRepo,
+      (u) =>
+        u.pathname === `${REPO}/issues/7`
+          ? json({
+              number: 7,
+              title: 'Old bug',
+              html_url: 'https://github.com/acme/widgets/issues/7',
+              state: 'open',
+              created_at: isoAgo(400),
+              body: '',
+              user: { login: 'rep' },
+              assignees: [],
+              labels: [],
+              comments: 0,
+              locked: true,
+            })
+          : undefined,
+      (u) => (u.pathname === `${REPO}/issues/7/timeline` ? json([]) : undefined),
+    ]);
+    setTransport(rest.fetcher);
+    const anonymous = await insight(createCtx(false), 'acme/widgets', 7);
+    expect(anonymous).toMatchObject({ source: 'rest', archived: true, issue: { locked: true } });
+    // No request beyond the three an open issue without comments already costs.
+    expect(rest.calls).toHaveLength(3);
+
+    clearMemory();
+    let query = '';
+    const graphql = fakeGitHub([
+      archivedRepo,
+      gql((q) => {
+        query = q;
+        return {
+          data: {
+            repository: {
+              isPrivate: false,
+              issue: {
+                number: 7,
+                title: 'Old bug',
+                url: 'https://github.com/acme/widgets/issues/7',
+                state: 'OPEN',
+                createdAt: isoAgo(400),
+                body: '',
+                locked: true,
+                author: { login: 'rep' },
+                assignees: { nodes: [] },
+                labels: { nodes: [] },
+                closedByPullRequestsReferences: { nodes: [] },
+                timelineItems: { totalCount: 0, nodes: [] },
+                comments: { totalCount: 0, nodes: [] },
+              },
+            },
+          },
+        };
+      }),
+    ]);
+    setTransport(graphql.fetcher);
+    const signedIn = await insight(createCtx(true), 'acme/widgets', 7);
+    expect(query).toMatch(/createdAt body locked/);
+    expect(signedIn).toMatchObject({ source: 'graphql', archived: true, issue: { locked: true } });
+    expect(graphql.calls).toHaveLength(2);
+  });
+
+  it('an ordinary repository is not archived and its issue not locked', async () => {
+    const { fetcher } = fakeGitHub([
+      repoRoute,
+      (u) =>
+        u.pathname === `${REPO}/issues/7`
+          ? json({
+              number: 7,
+              title: 'Bug',
+              html_url: 'https://github.com/acme/widgets/issues/7',
+              state: 'open',
+              created_at: isoAgo(4),
+              body: '',
+              user: { login: 'rep' },
+              assignees: [],
+              labels: [],
+              comments: 0,
+            })
+          : undefined,
+      (u) => (u.pathname === `${REPO}/issues/7/timeline` ? json([]) : undefined),
+    ]);
+    setTransport(fetcher);
+    const report = await insight(createCtx(false), 'acme/widgets', 7);
+    expect(report.archived).toBe(false);
+    expect(report.issue.locked).toBe(false);
+  });
+
   it('keeps the issue and the newest comments within the transcript limit', () => {
     const replies = Array.from({ length: 40 }, (_, i) => ({
       author: { login: `u${i}`, bot: false },
@@ -907,6 +1000,33 @@ describe('issue list verdicts', () => {
       6: 'Maintainer @maint is on it',
     });
     expect(report.items.find((i) => i.number === 1)?.tone).toBe('good');
+  });
+
+  it('signed in: every issue of an archived repository is "Archived project", and a locked one says so', async () => {
+    let query = '';
+    const archived = fakeGitHub([
+      (u) => (u.pathname === REPO ? json(repoJson('acme/widgets', { archived: true })) : undefined),
+      gql(() => ({ data: { repository: { isPrivate: false, i1: row(1), i2: row(2, { state: 'CLOSED' }) } } })),
+    ]);
+    setTransport(archived.fetcher);
+    const old = await bulkInsight(createCtx(true), 'acme/widgets', [1, 2]);
+    expect(old.items.map((i) => i.label)).toEqual(['Archived project', 'Closed']);
+    expect(old.items[0].tone).toBe('busy');
+
+    clearMemory();
+    const live = fakeGitHub([
+      repoRoute,
+      gql((q) => {
+        query = q;
+        return { data: { repository: { isPrivate: false, i1: row(1, { locked: true }), i2: row(2) } } };
+      }),
+    ]);
+    setTransport(live.fetcher);
+    const report = await bulkInsight(createCtx(true), 'acme/widgets', [1, 2]);
+    expect(query).toMatch(/number state locked/);
+    expect(report.items.map((i) => i.label)).toEqual(['Looks free', 'Looks free']);
+    expect(report.items[0].detail).toMatch(/conversation is locked/);
+    expect(report.items[1].detail).toMatch(/Say hello/);
   });
 
   it('signed in: says "partly checked" when an issue has more references than were read', async () => {

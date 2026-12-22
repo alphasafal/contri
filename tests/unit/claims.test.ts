@@ -421,6 +421,23 @@ describe('verdict', () => {
     expect(free).toMatchObject({ tone: 'good', label: 'Looks free' });
     expect(free.detail).not.toMatch(/latest comments/);
   });
+  it('an archived repository is never free: nothing can be contributed to it', () => {
+    const link = { state: 'clear' as const, prs: [] };
+    const archived = verdict({ issueState: 'open', link, claim: none, archived: true });
+    expect(archived).toMatchObject({ tone: 'busy', label: 'Archived project' });
+    expect(archived.detail).toMatch(/read-only/);
+    // Closed still comes first, and an unarchived repository is unaffected.
+    expect(verdict({ issueState: 'closed', link, claim: none, archived: true }).label).toBe('Closed');
+    expect(verdict({ issueState: 'open', link, claim: none, archived: false }).label).toBe('Looks free');
+  });
+  it('a locked conversation is not told to "say hello in the thread"', () => {
+    const link = { state: 'clear' as const, prs: [] };
+    const locked = verdict({ issueState: 'open', link, claim: none, locked: true });
+    expect(locked).toMatchObject({ tone: 'good', label: 'Looks free' });
+    expect(locked.detail).toMatch(/conversation is locked/);
+    expect(locked.detail).not.toMatch(/Say hello/);
+    expect(verdict({ issueState: 'open', link, claim: none }).detail).toMatch(/Say hello in the thread/);
+  });
   it('an open pull request in another repository does not make the issue busy', () => {
     const result = verdict({
       issueState: 'open',

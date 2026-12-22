@@ -30,6 +30,8 @@ export function IssueInsight({
     claim: report.claim,
     discussion: report.discussion,
     comments: report.issue.comments,
+    archived: report.archived,
+    locked: report.issue.locked,
   });
   const { issue, link, claim, discussion } = report;
   return (

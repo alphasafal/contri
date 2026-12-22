@@ -37,14 +37,15 @@ Signed-in reports use GitHub's GraphQL API; anonymous reports use the REST API. 
 The verdict picks the first that applies:
 
 1. **Closed** — the issue is closed.
-2. **Open PR #n** — an open pull request references the issue.
-3. **Assigned** — the issue has assignees.
-4. **Claimed by `@user`** — a non-team commenter offered to work on it within the last 21 days, or has an open PR.
-5. **Maintainer `@user` is on it** — someone on the project team said the work is theirs (“I'll fix this”, “I'm working on it”, “I have a PR for this”) within the last 21 days, and nobody on the team has handed it to contributors since.
-6. **Claim went quiet** — the latest claim is older than 21 days with no later comment or open PR from that person.
-7. **Maybe fixed by #n** — a merged pull request was linked as closing the issue (Development panel or a closing keyword; visible when signed in), yet the issue is still open.
-8. **Partly checked** — references could not be checked completely.
-9. **Looks free** — none of the above. An older maintainer statement (more than 21 days, nothing since) is mentioned in the detail: ask whether it is still planned. The detail says when only part of a long discussion was checked for claims, lists merged pull requests that only mention the issue, and lists pull requests that were closed without merging (“read why before trying again”), since repeated closed attempts usually mean the fix is harder than it looks or was misunderstood. References from other repositories are left out of these notes.
+2. **Archived project** — the repository is archived. Archiving leaves issues open and unassigned, but the repository is read-only and no pull request can be opened.
+3. **Open PR #n** — an open pull request references the issue.
+4. **Assigned** — the issue has assignees.
+5. **Claimed by `@user`** — a non-team commenter offered to work on it within the last 21 days, or has an open PR.
+6. **Maintainer `@user` is on it** — someone on the project team said the work is theirs (“I'll fix this”, “I'm working on it”, “I have a PR for this”) within the last 21 days, and nobody on the team has handed it to contributors since.
+7. **Claim went quiet** — the latest claim is older than 21 days with no later comment or open PR from that person.
+8. **Maybe fixed by #n** — a merged pull request was linked as closing the issue (Development panel or a closing keyword; visible when signed in), yet the issue is still open.
+9. **Partly checked** — references could not be checked completely.
+10. **Looks free** — none of the above. When the conversation is locked, the detail says that you cannot ask in the thread. An older maintainer statement (more than 21 days, nothing since) is mentioned in the detail: ask whether it is still planned. The detail says when only part of a long discussion was checked for claims, lists merged pull requests that only mention the issue, and lists pull requests that were closed without merging (“read why before trying again”), since repeated closed attempts usually mean the fix is harder than it looks or was misunderstood. References from other repositories are left out of these notes.
 
 **Linked pull requests.** Signed in: GitHub's Development panel and closing keywords (`closedByPullRequestsReferences`) plus the latest 50 timeline cross-references. Anonymous: up to 300 timeline cross-references (Development-panel links are not visible anonymously; CONTRI warns when one exists). Private repositories are filtered out. A cross-reference may be unrelated.
 
