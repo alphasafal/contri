@@ -238,17 +238,18 @@ var gqlComment = (c) => ({
 });
 var COMMENT_FIELDS = `author { login __typename } authorAssociation createdAt url`;
 var INTENT = [
-	String.raw`i(?:'?d| would)(?: really| also| still| definitely)? (?:like|love|be (?:happy|glad|willing|keen|able|interested))`,
-	String.raw`i(?:'?m| am)(?: really| also| still| definitely)? (?:happy|glad|willing|keen|going|planning|trying|ready|interested|gonna|able)`,
-	String.raw`i (?:want|wanna|wish|plan|intend|hope)`,
+	String.raw`(?:i|we)(?:'?d| would)(?: really| also| still| definitely)? (?:like|love|be (?:happy|glad|willing|keen|able|interested))`,
+	String.raw`(?:i(?:'?m| am)|we(?:'?re| are))(?: really| also| still| definitely)? (?:happy|glad|willing|keen|going|planning|trying|ready|interested|gonna|able)`,
+	String.raw`(?:i|we) (?:want|wanna|wish to|plan|intend|hope)`,
+	String.raw`(?:i|we)\b[^.?!\n]{0,60}?\band (?:(?:would|'d) (?:like|love)|want|wanna|plan|hope|intend)`,
 	String.raw`i(?:'?ll| will| shall| can| could)`,
 	String.raw`let me`,
 	String.raw`(?:can|could|may|might) i`,
 	String.raw`(?:mind|ok|okay|alright|fine|cool) if i`,
 	String.raw`(?:happy|glad|willing|would love|love) to`
 ].join("|");
-/** "I don't think I can fix this" and "not sure I can take it" are doubts, not offers. */
-var DOUBT = String.raw`(?<!\b(?:do(?:n'?t| not) (?:think|believe)|not sure|unsure|doubt)\s+(?:that\s+|if\s+|whether\s+)?)`;
+/** "I don't think I can fix this", "not sure I can take it" and "I thought I could fix this" are doubts, not offers. */
+var DOUBT = String.raw`(?<!\b(?:do(?:n'?t| not) (?:think|believe)|not sure|unsure|doubt|thought|wish(?:ed)?)\s+(?:that\s+|if\s+|whether\s+)?)`;
 /**
 * Words allowed between the intent and the action ("I'd like to *try to* fix this").
 * A refusal, or a clause about somebody else ("let me know if *you* fix it",
@@ -258,11 +259,12 @@ var GAP = String.raw`(?:(?!'t\b|n't\b|\b(?:not|never|unable|cannot|no longer|you
 var THING = String.raw`(?:issues?|bugs?|problem|task|ticket|feature|fix|part|one|typo|error|crash|docs?|documentation|tests?|work|piece|side|change|request|item)`;
 /**
 * What is being taken: "this", "it", "the backend fix", "#123". "Take this opportunity",
-* "take that into account" and "fix this in my app" (a workaround) are not about the issue.
+* "take that into account", "contribute to this project" and "fix this in my app" (a
+* workaround) are not about the issue. "Take this as my first issue" is.
 */
-var NOT_THE_ISSUE = String.raw`(?! (?:opportunity|chance|way|approach|workaround|offline|into|as|seriously|personally|locally|(?:in|on|for) (?:my|our) (?:own |local )?(?:app|project|code|codebase|repo|fork|setup|case|end|side|machine|env|environment|build))\b)`;
+var NOT_THE_ISSUE = String.raw`(?! (?:opportunity|chance|way|approach|workaround|offline|into|as\b(?! (?:my|a|an) (?:very )?(?:first|starter|beginner))|seriously|personally|locally|project|repo|repository|library|package|codebase|community|organi[sz]ation|discussion|conversation|thread|(?:in|on|for) (?:my|our) (?:own |local )?(?:app|project|code|codebase|repo|fork|setup|case|end|side|machine|env|environment|build))\b)`;
 var TARGET = String.raw`(?:(?:this|it|that|these|those)\b${NOT_THE_ISSUE}|(?:the|a|an) (?:[\w-]+ ){0,2}${THING}\b|#\d+)`;
-var VERB = String.raw`(?:work(?:ing)? on|contribut(?:e|ing) to|tak(?:e|ing)(?: up| on| over| care of)?|pick(?:ing)? up|grab(?:bing)?|claim(?:ing)?|handl(?:e|ing)|tackl(?:e|ing)|fix(?:ing)?|solv(?:e|ing)|resolv(?:e|ing)|address(?:ing)?|implement(?:ing)?|look(?:ing)? into|investigat(?:e|ing)|debug(?:ging)?|patch(?:ing)?|(?:get(?:ting)? )?start(?:ed|ing)? on)`;
+var VERB = String.raw`(?:work(?:ing)? on|contribut(?:e|ing) to|tak(?:e|ing)(?: up| on| over| care of)?|pick(?:ing)?(?: up)?|grab(?:bing)?|claim(?:ing)?|handl(?:e|ing)|tackl(?:e|ing)|fix(?:ing)?|solv(?:e|ing)|resolv(?:e|ing)|address(?:ing)?|implement(?:ing)?|look(?:ing)? into|investigat(?:e|ing)|debug(?:ging)?|patch(?:ing)?|(?:get(?:ting)? )?start(?:ed|ing)? on)`;
 var PR_NOUN = String.raw`(?:a|an|the|my) (?:[\w-]+ ){0,2}(?:prs?|pull requests?|merge requests?|patch|fix)\b`;
 var SEND_PR = String.raw`(?:open(?:ing)?|submit(?:ting)?|send(?:ing)?|rais(?:e|ing)|creat(?:e|ing)|mak(?:e|ing)|put(?:ting)? up|fil(?:e|ing)|push(?:ing)?|prepar(?:e|ing)|draft(?:ing)?|writ(?:e|ing)|post(?:ing)?|contribut(?:e|ing)|provid(?:e|ing)) (?:up )?${PR_NOUN}`;
 var ACTION = [
@@ -272,9 +274,17 @@ var ACTION = [
 	String.raw`giv(?:e|ing) (?:this|it|that)(?: one)? a (?:try|shot|go|stab|crack|whirl)\b`,
 	String.raw`(?:tak(?:e|ing)|hav(?:e|ing)) a (?:stab|shot|crack|swing|go|whack) at\b`,
 	String.raw`(?:be|get) assigned\b`,
-	String.raw`get (?:this|it|that) assigned\b`
+	String.raw`get (?:this|it|that)(?: issue| one)? assigned\b`,
+	String.raw`(?:try|attempt)(?:ing)? (?:(?:this|that) (?:one|issue|task|bug)\b|(?:this|it)(?: one| out)?\s*\?)`,
+	String.raw`do(?:ing)? (?:this|that) (?:one|issue|task)\b`,
+	String.raw`help(?:ing)? (?:out )?(?:(?:to )?(?:fix|solve|resolve|implement|tackle) ${TARGET}|(?:with|on) (?:this|that|the) (?:issue|bug|task|ticket|one)\b)`,
+	String.raw`add(?:ing)? (?:support for (?:this|it|that)\b|(?:this|that|the) (?:[\w-]+ ){0,2}(?:feature|functionality|option|flag|command|endpoint|check|validation)\b)`,
+	String.raw`(?:(?:updat|improv|writ)(?:e|ing)|add(?:ing)?) (?:the |some |a )?(?:[\w-]+ )?(?:docs?|documentation|readme|tests?) for (?:this|it|that)\b`,
+	String.raw`(?:updat|improv)(?:e|ing) the (?:docs?|documentation|readme)\b`
 ].join("|");
 var WORKING_ON = String.raw`working on (?:this|it|that|a fix|the fix|a patch|a pr|the pr)\b`;
+/** "I'm taking this", "I am fixing it". Without "I'm", "Fixing this would break the API" is an opinion. */
+var DOING = String.raw`\b(?:i'?m|i am)\s+(?:already |currently |now |still |just )?(?:(?:taking|picking up|grabbing|claiming|fixing|tackling|handling|implementing|addressing|solving) ${TARGET}|picking (?:this|it|that)(?: one)? up\b)`;
 /** Things only someone already doing the work says: "I've started on this", "I opened a PR", "I have a fix". */
 var UNDERWAY = [
 	String.raw`\bi(?:'?m| am) on (?:it|this)\b`,
@@ -285,13 +295,37 @@ var UNDERWAY = [
 ];
 var CLAIM_PATTERNS = [
 	new RegExp(String.raw`${DOUBT}\b(?:${INTENT})\b${GAP}\b(?:${ACTION})`, "i"),
-	/(?:^|[.!,:]\s*|@[\w-]+\s+)\s*(?:(?:can|could|would) you )?(?:please )?assign (?:this |it )?(?:issue )?(?:to )?me\b/im,
+	/(?:^|[.!,:]\s*|@[\w-]+\s+)\s*(?:(?:can|could|would) (?:you|someone|anyone|a maintainer) )?(?:(?:please|kindly|pls|plz) )?assign (?:this |it )?(?:issue |one )?(?:to )?me\b/im,
 	/^\s*(?:(?:this(?: issue)?|it) is (?:now )?)?assigned to me(?:[.!]|$)/im,
-	/^\s*\/(?:assign|take|claim)\b/im,
+	/^\s*\/(?:assign|take|claim)\b(?!\s+@)/im,
+	/^\s*(?:[.!](?:take|claim|assign)|take|claim|assign me)\s*[.!]?\s*$/im,
+	new RegExp(DOING, "i"),
+	/^\s*(?:taking|claiming|grabbing|picking up) (?:this|it|that)(?: one| issue)?(?: up)?\s*(?:[.!,:;)]|$)/im,
+	/^\s*i(?:'ve)? got (?:this|it)(?: one)?\s*[.!]*\s*$/im,
 	new RegExp(String.raw`(?:^|\b(?:i'?m|i am)\s+(?:already |currently |now |still )?)${WORKING_ON}`, "im"),
 	/^\s*on it\b/im,
 	/(?:^\s*|\bi call(?:ing)? )dibs\b/im,
 	...UNDERWAY.map((p) => new RegExp(p, "im"))
+];
+/**
+* The same offers in other languages. English is matched by structure (intent, action, target);
+* these are whole phrases only, kept to wording that means "I will do this" and nothing else, so a
+* language CONTRI does not know stays "no claim" instead of a guess. `\b` only works next to
+* ASCII letters, so the Chinese, Japanese and Russian patterns do without it.
+*/
+var OTHER_LANGUAGES = [
+	/\b(?:me gustar[ií]a|quisiera|quiero|puedo|podr[ií]a) (?:trabajar en|tomar|encargarme de|resolver|arreglar|solucionar|hacer) (?:esto|est[ea]|el|la)\b/i,
+	/\b(?:yo )?me encargo\b|\bas[ií]gn[ae](?:n)?me(?:lo|la)?\b/i,
+	/\b(?:gostaria de|quero|posso|poderia|vou) (?:trabalhar (?:nisso|nisto|ness[ea]|nest[ea])|pegar (?:isso|ess[ea]|est[ea])|resolver (?:isso|ess[ea]|est[ea])|corrigir (?:isso|ess[ea]|est[ea]))/i,
+	/\bpode(?:m)? (?:me )?atribuir (?:isso |essa issue |esta issue )?(?:a|para) mim\b/i,
+	/\bj(?:e voudrais|'aimerais|e souhaite|e peux|e vais) (?:bien )?(?:travailler (?:dessus|sur (?:ce|cette|ça|cela))|m'en (?:occuper|charger)|(?:le |la )?(?:prendre|corriger|r[ée]soudre))\b/i,
+	/\bje m'en (?:occupe|charge)\b/i,
+	/\b(?:ich (?:w[üu]rde|m[öo]chte|kann|werde|will)|kann ich|darf ich)\b[^.?!\n]{0,30}?(?:[üu]bernehmen|daran arbeiten|beheben|fixen)\b/i,
+	/\bich k[üu]mmere mich (?:darum|drum)\b/i,
+	/我(?:想要?|可以|能不能|能|来|会|愿意|要)(?:试着|尝试)?(?:认领|接手|负责|处理|解决|修复|修|做)(?:一下)?(?:这个|这|此|该|它|吧|$)/m,
+	/(?:分配|指派|assign)\s*给我/i,
+	/(?:私が|僕が|自分が)?(?:担当|対応|修正)(?:します|させてください|したいです)|(?:私が|僕が)やります/,
+	/(?:^|[^а-яё])(?:я (?:займусь|возьмусь|возьму|исправлю|сделаю)|можно(?:,)? я (?:возьму|займусь|сделаю)|возьму (?:в работу|на себя|это)|беру (?:в работу|на себя|это))/i
 ];
 /**
 * A maintainer who writes "I can take a look" or "can I help?" is triaging, not taking the
@@ -301,6 +335,7 @@ var CLAIM_PATTERNS = [
 var TEAM_PATTERNS = [
 	new RegExp(String.raw`${DOUBT}\bi(?:'?ll| will|'?m going to| am going to|'?m gonna)\b${GAP}\b(?:(?:fix|handle|tackle|take care of|take|pick up|implement|address|patch|work on|sort) ${TARGET}|${SEND_PR})`, "i"),
 	new RegExp(String.raw`(?:^|\b(?:i'?m|i am)\s+(?:already |currently |now |still )?)${WORKING_ON}`, "im"),
+	new RegExp(DOING, "i"),
 	/^\s*on it\b/im,
 	...UNDERWAY.map((p) => new RegExp(p, "im"))
 ];
@@ -327,9 +362,20 @@ var RELEASE_PATTERNS = [
 * is ("if not, I'd like to take it"). The question is dropped and the rest is judged.
 */
 var QUESTION_ABOUT_OTHERS = /^[^.?!\n]*\b(?:is |has )?(?:anyone|someone|somebody|anybody)\b[^.?!\n]*\bworking on\b[^.?!\n]*[?.!]?/gim;
-function isClaimText(text) {
-	const body = stripQuotes(text).replace(QUESTION_ABOUT_OTHERS, " ");
-	return CLAIM_PATTERNS.some((p) => p.test(body));
+/**
+* "I can fix this by downgrading to v2" and "I was able to solve it using the old flag" report
+* a workaround; nobody is offering a patch. "I'll fix this by Friday" is still a claim.
+*/
+var WORKAROUND = /\bi (?:can|could|was able to|am able to|'?m able to|managed to)\b[^.?!\n]{0,30}?\b(?:fix|solve|resolve|avoid|work around|get around) (?:this|it|that)(?: issue| problem| error| bug)? (?:by \w+ing|using)\b[^.?!\n]*/gi;
+var escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/**
+* `author` is the commenter's login, when known: "/assign @me-myself" is then read as
+* "/assign", while "/assign @someone-else" stays what it is, giving the issue to another person.
+*/
+function isClaimText(text, author) {
+	let body = stripQuotes(text).replace(QUESTION_ABOUT_OTHERS, " ").replace(WORKAROUND, " ");
+	if (author) body = body.replace(new RegExp(String.raw`^(\s*\/(?:assign|take|claim))\s+@${escapeRegExp(author)}(?![\w-])`, "gim"), "$1");
+	return CLAIM_PATTERNS.some((p) => p.test(body)) || OTHER_LANGUAGES.some((p) => p.test(body));
 }
 var isReleaseText = (text) => RELEASE_PATTERNS.some((p) => p.test(stripQuotes(text)));
 /** A project-team statement that the work is theirs or already under way. */
@@ -358,7 +404,7 @@ function detectClaims(comments, isTeam) {
 	for (const c of ordered) {
 		if (!isHuman(c.author) || !c.body || isTeam(c.author.login, c.association)) continue;
 		const login = c.author.login;
-		if (isClaimText(c.body)) claims.push({
+		if (isClaimText(c.body, login)) claims.push({
 			login,
 			at: c.at,
 			url: c.url,
@@ -522,12 +568,15 @@ var RESERVED_OWNERS = /* @__PURE__ */ new Set([
 ]);
 var OWNER = /^[a-z\d](?:[a-z\d-]{0,38})$/i;
 var NAME = /^[a-z\d_.-]{1,100}$/i;
+/** `git@github.com:owner/name.git` and `ssh://git@github.com/owner/name.git`: what `git remote -v` prints. */
+var SSH_REMOTE = /^(?:ssh:\/\/)?git@github\.com[:/]+(?=[^/])/i;
 /**
-* Normalizes `owner/name`, `github.com/owner/name` or a full GitHub URL to `owner/name`.
+* Normalizes `owner/name`, `github.com/owner/name`, a full GitHub URL or a git remote
+* (HTTPS or SSH) to `owner/name`.
 * Returns null for anything that is not a plausible public repository path.
 */
 function parseRepo(input) {
-	let value = input.trim().replace(/\/+$/, "");
+	let value = input.trim().replace(/\/+$/, "").replace(SSH_REMOTE, "");
 	if (/^https?:\/\//i.test(value)) try {
 		const url = new URL(value);
 		if (!["github.com", "www.github.com"].includes(url.hostname.toLowerCase())) return null;
@@ -606,13 +655,14 @@ function threadText(issue, replies, isTeam) {
 		truncated
 	};
 }
-function finish(source, issue, prs, complete, replies, repliesComplete, roster, warnings, note) {
+function finish(source, issue, prs, complete, replies, repliesComplete, roster, warnings, note, archived) {
 	const isTeam = roster ? teamCheck(roster) : (_, association) => isTeamAssociation(association);
 	const openPrAuthors = prs.filter((p) => p.state === "open" && p.author).map((p) => p.author);
 	const { body, ...rest } = issue;
 	return {
 		source,
 		issue: rest,
+		archived,
 		link: {
 			state: linkState(prs, complete),
 			prs,
@@ -660,7 +710,7 @@ async function newestComments(ctx, path, total) {
 	};
 }
 async function viaRest(ctx, repo, number, roster) {
-	await publicRepo(ctx, repo);
+	const meta = await publicRepo(ctx, repo);
 	const base = repoPath(repo);
 	const warnings = [];
 	const issue = await ctx.client.rest(`${base}/issues/${number}`);
@@ -716,8 +766,9 @@ async function viaRest(ctx, repo, number, roster) {
 		assignees: (issue.assignees ?? []).map((a) => a.login),
 		labels: issue.labels.map((l) => typeof l === "string" ? l : l.name),
 		comments: issue.comments,
+		locked: Boolean(issue.locked),
 		body: issue.body ?? ""
-	}, [...prs.values()], complete, replies, repliesComplete, roster, warnings, complete ? "Public timeline references checked. A reference may be unrelated, and unlinked work can exist." : "Timeline references could not be checked completely.");
+	}, [...prs.values()], complete, replies, repliesComplete, roster, warnings, complete ? "Public timeline references checked. A reference may be unrelated, and unlinked work can exist." : "Timeline references could not be checked completely.", meta.archived);
 }
 var PR_FIELDS = "number title url state isDraft merged author { login } repository { nameWithOwner isPrivate }";
 var INSIGHT_QUERY = `
@@ -725,7 +776,7 @@ query Insight($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     isPrivate
     issue(number: $number) {
-      number title url state createdAt body
+      number title url state createdAt body locked
       author { login }
       assignees(first: 10) { nodes { login } }
       labels(first: 10) { nodes { name } }
@@ -762,7 +813,7 @@ function linkedFromGql(issue) {
 	};
 }
 async function viaGraphql(ctx, repo, number, roster) {
-	await publicRepo(ctx, repo);
+	const meta = await publicRepo(ctx, repo);
 	const { data, errors } = await ctx.client.graphql(INSIGHT_QUERY, {
 		...splitRepo(repo),
 		number
@@ -782,8 +833,9 @@ async function viaGraphql(ctx, repo, number, roster) {
 		assignees: issue.assignees.nodes.map((a) => a.login),
 		labels: issue.labels.nodes.map((l) => l.name),
 		comments: issue.comments.totalCount,
+		locked: Boolean(issue.locked),
 		body: issue.body ?? ""
-	}, prs, complete, issue.comments.nodes.map(gqlComment), issue.comments.totalCount <= issue.comments.nodes.length, roster, errors.map((e) => `Partial data from GitHub: ${e}`), complete ? "Development links, closing keywords and timeline references checked. Unlinked work can still exist." : "Over 50 timeline references; only the latest 50 were checked.");
+	}, prs, complete, issue.comments.nodes.map(gqlComment), issue.comments.totalCount <= issue.comments.nodes.length, roster, errors.map((e) => `Partial data from GitHub: ${e}`), complete ? "Development links, closing keywords and timeline references checked. Unlinked work can still exist." : "Over 50 timeline references; only the latest 50 were checked.", meta.archived);
 }
 var insight = (ctx, repo, number, roster) => preferGraphql(ctx, () => viaGraphql(ctx, repo, number, roster), () => viaRest(ctx, repo, number, roster));
 `${PR_FIELDS}${PR_FIELDS}${COMMENT_FIELDS}`;
