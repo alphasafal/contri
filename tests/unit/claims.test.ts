@@ -203,6 +203,47 @@ describe('claim text', () => {
     'I hit this and would like to know the status',
   ])('does not read everyday wording as a claim: %s', (text) => expect(isClaimText(text)).toBe(false));
 
+  it.each([
+    'Me gustaría trabajar en esto',
+    '¿Puedo tomar este issue?',
+    'Yo me encargo',
+    'Gostaria de trabalhar nisso',
+    'Posso pegar essa issue?',
+    'Vou resolver isso hoje',
+    "J'aimerais travailler dessus",
+    "Je m'en occupe",
+    'Ich würde das gerne übernehmen',
+    'Kann ich das übernehmen?',
+    'Ich kümmere mich darum',
+    '我来修复这个',
+    '我想认领这个 issue',
+    '可以分配给我吗？',
+    '私が担当します',
+    '対応させてください',
+    'Я займусь этим',
+    'Можно я возьму?',
+  ])('recognizes a claim in another language: %s', (text) => expect(isClaimText(text)).toBe(true));
+
+  it.each([
+    'Tengo el mismo problema',
+    '¿Alguien puede arreglar esto?',
+    'Também tenho esse problema',
+    'Alguém pode resolver isso?',
+    "J'ai le même problème",
+    'Quelqu’un peut corriger ça ?',
+    'Ich habe das gleiche Problem',
+    'Kann das jemand beheben?',
+    '我也遇到了这个问题',
+    '这个问题解决了吗？',
+    '有人在处理这个吗？',
+    '同じ問題が発生しています',
+    '対応ありがとうございます',
+    'У меня та же проблема',
+    'Кто-нибудь это исправит?',
+  ])('does not read a report or a question in another language as a claim: %s', (text) =>
+    expect(isClaimText(text)).toBe(false),
+  );
+
   it('reads "/assign @someone" as a claim only when it names the commenter', () => {
     expect(isClaimText('/assign @bob')).toBe(false);
     expect(isClaimText('/assign @bob', 'alice')).toBe(false);
