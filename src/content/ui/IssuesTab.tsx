@@ -70,6 +70,8 @@ function IssueCard({
             claim: report.claim,
             discussion: report.discussion,
             comments: report.issue.comments,
+            archived: report.archived,
+            locked: report.issue.locked,
           })}
           compact
         />
@@ -143,6 +145,8 @@ export function IssuesTab({
           claim: r.claim,
           discussion: r.discussion,
           comments: r.issue.comments,
+          archived: r.archived,
+          locked: r.issue.locked,
         }).tone === 'good'
       );
     return bulk ? i.linkedOpen === 0 && !i.assignees.length : false;

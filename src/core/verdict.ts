@@ -20,7 +20,7 @@ const refs = (prs: LinkedPR[]) => {
 
 /**
  * One honest headline for "can I work on this?", in priority order:
- * closed → open PR → assigned → active claim → a maintainer on it → quiet claim →
+ * closed → archived repository → open PR → assigned → active claim → a maintainer on it → quiet claim →
  * merged PR (maybe fixed) → incomplete check → looks free. A merged PR changes the headline only when it was linked
  * as closing the issue; mentions and PRs closed without merging are noted in the detail.
  */
@@ -34,6 +34,10 @@ export function verdict(input: {
   discussion?: { complete: boolean; inspected: number };
   /** Total comments on the issue. */
   comments?: number;
+  /** The repository is archived: read-only, so nothing can be contributed to it. */
+  archived?: boolean;
+  /** The conversation is locked: only the project team can comment. */
+  locked?: boolean;
 }): Verdict {
   const { issueState, link, claim, discussion, comments = 0, repo } = input;
   const own = link.prs.filter((p) => !repo || !p.repo || p.repo.toLowerCase() === repo.toLowerCase());
@@ -49,6 +53,15 @@ export function verdict(input: {
       : '');
   const commentsComplete = discussion?.complete ?? true;
   if (issueState.toLowerCase() !== 'open') return { tone: 'busy', label: 'Closed', detail: 'This issue is closed.' };
+  // Archiving leaves issues open, with nobody assigned and no pull request: everything that
+  // makes an issue look free. But the repository is read-only and a pull request cannot be opened.
+  if (input.archived)
+    return {
+      tone: 'busy',
+      label: 'Archived project',
+      detail:
+        'This repository is archived and read-only: pull requests cannot be opened or merged. Look for an active fork or a successor project.',
+    };
   // A pull request in a fork or another repository that mentions this issue is a
   // detail, not the headline; only this repository's open PRs make it "busy".
   const open = own.find((p) => p.state === 'open');
@@ -100,6 +113,10 @@ export function verdict(input: {
       claim.team
         ? ` @${claim.team.claim.login} from the project team said they would work on it ${claim.team.ageDays} days ago, with nothing since: ask whether it is still planned.`
         : ''
-    }${notes} Say hello in the thread before you start.`,
+    }${notes} ${
+      input.locked
+        ? 'The conversation is locked, so you cannot ask in the thread: read the contributing guide before you start.'
+        : 'Say hello in the thread before you start.'
+    }`,
   };
 }

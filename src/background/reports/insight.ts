@@ -39,7 +39,11 @@ export type InsightReport = {
     assignees: string[];
     labels: string[];
     comments: number;
+    /** The conversation is locked: only the project team can comment. */
+    locked?: boolean;
   };
+  /** The repository is archived (read-only). Absent in reports cached by 0.6.1 and earlier. */
+  archived?: boolean;
   link: { state: LinkState; prs: LinkedPR[]; note: string };
   claim: ClaimStatus;
   discussion: ReturnType<typeof discussionSummary>;
@@ -96,6 +100,7 @@ function finish(
   roster: Roster | undefined,
   warnings: string[],
   note: string,
+  archived: boolean,
 ): InsightReport {
   const isTeam = roster ? teamCheck(roster) : (_: string, association: string) => isTeamAssociation(association);
   const openPrAuthors = prs.filter((p) => p.state === 'open' && p.author).map((p) => p.author!);
@@ -103,6 +108,7 @@ function finish(
   return {
     source,
     issue: rest,
+    archived,
     link: { state: linkState(prs, complete), prs, note },
     claim: claimStatus({ comments: replies, isTeam, assignees: issue.assignees, openPrAuthors }),
     discussion: discussionSummary(replies, repliesComplete, isTeam),
@@ -123,6 +129,7 @@ type RestIssue = {
   assignees?: Array<{ login: string }>;
   labels: Array<{ name: string } | string>;
   comments: number;
+  locked?: boolean;
   pull_request?: unknown;
 };
 type RestTimeline = {
@@ -167,7 +174,7 @@ async function newestComments(
 }
 
 async function viaRest(ctx: Ctx, repo: string, number: number, roster?: Roster): Promise<InsightReport> {
-  await publicRepo(ctx, repo);
+  const meta = await publicRepo(ctx, repo);
   const base = repoPath(repo);
   const warnings: string[] = [];
   const issue = await ctx.client.rest<RestIssue>(`${base}/issues/${number}`);
@@ -226,6 +233,7 @@ async function viaRest(ctx: Ctx, repo: string, number: number, roster?: Roster):
       assignees: (issue.assignees ?? []).map((a) => a.login),
       labels: issue.labels.map((l) => (typeof l === 'string' ? l : l.name)),
       comments: issue.comments,
+      locked: Boolean(issue.locked),
       body: issue.body ?? '',
     },
     [...prs.values()],
@@ -237,6 +245,7 @@ async function viaRest(ctx: Ctx, repo: string, number: number, roster?: Roster):
     complete
       ? 'Public timeline references checked. A reference may be unrelated, and unlinked work can exist.'
       : 'Timeline references could not be checked completely.',
+    meta.archived,
   );
 }
 
@@ -246,7 +255,7 @@ query Insight($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     isPrivate
     issue(number: $number) {
-      number title url state createdAt body
+      number title url state createdAt body locked
       author { login }
       assignees(first: 10) { nodes { login } }
       labels(first: 10) { nodes { name } }
@@ -280,6 +289,7 @@ type InsightData = {
       state: string;
       createdAt: string;
       body: string;
+      locked?: boolean;
       author: { login: string } | null;
       assignees: { nodes: Array<{ login: string }> };
       labels: { nodes: Array<{ name: string }> };
@@ -319,7 +329,7 @@ function linkedFromGql(issue: GqlLinks): { prs: LinkedPR[]; complete: boolean } 
 }
 
 async function viaGraphql(ctx: Ctx, repo: string, number: number, roster?: Roster): Promise<InsightReport> {
-  await publicRepo(ctx, repo);
+  const meta = await publicRepo(ctx, repo);
   const { data, errors } = await ctx.client.graphql<InsightData>(INSIGHT_QUERY, { ...splitRepo(repo), number });
   const r = data.repository;
   if (!r || r.isPrivate) throw new Error('Only public repositories are supported.');
@@ -338,6 +348,7 @@ async function viaGraphql(ctx: Ctx, repo: string, number: number, roster?: Roste
       assignees: issue.assignees.nodes.map((a) => a.login),
       labels: issue.labels.nodes.map((l) => l.name),
       comments: issue.comments.totalCount,
+      locked: Boolean(issue.locked),
       body: issue.body ?? '',
     },
     prs,
@@ -349,6 +360,7 @@ async function viaGraphql(ctx: Ctx, repo: string, number: number, roster?: Roste
     complete
       ? 'Development links, closing keywords and timeline references checked. Unlinked work can still exist.'
       : 'Over 50 timeline references; only the latest 50 were checked.',
+    meta.archived,
   );
 }
 
@@ -379,7 +391,7 @@ const BULK_COMMENTS = 20;
 const BULK_REFERENCES = 20;
 
 const BULK_FIELDS = `
-  number state
+  number state locked
   assignees(first: 5) { nodes { login } }
   closedByPullRequestsReferences(first: 5, includeClosedPrs: true) { nodes { ${PR_FIELDS} } }
   timelineItems(itemTypes: [CROSS_REFERENCED_EVENT], last: ${BULK_REFERENCES}) {
@@ -391,6 +403,7 @@ const BULK_FIELDS = `
 type BulkIssue = GqlLinks & {
   number: number;
   state: string;
+  locked?: boolean;
   assignees: { nodes: Array<{ login: string }> };
   comments: { totalCount: number; nodes: GqlComment[] };
 };
@@ -411,7 +424,7 @@ export async function bulkInsight(
   if (!ctx.authed) return { signedIn: false, items: [], warnings: [], checkedAt };
   const wanted = [...new Set(numbers)].slice(0, BULK_LIMIT);
   if (!wanted.length) return { signedIn: true, items: [], warnings: [], checkedAt };
-  await publicRepo(ctx, repo);
+  const meta = await publicRepo(ctx, repo);
   const fields = wanted.map((n) => `i${n}: issue(number: ${n}) { ...ListIssue }`).join('\n');
   const { data, errors } = await ctx.client.graphql<{
     repository: ({ isPrivate: boolean } & Record<string, BulkIssue | null>) | null;
@@ -445,6 +458,8 @@ fragment ListIssue on Issue { ${BULK_FIELDS} }`,
         claim,
         discussion: discussionSummary(replies, issue.comments.totalCount <= replies.length, isTeam),
         comments: issue.comments.totalCount,
+        archived: meta.archived,
+        locked: Boolean(issue.locked),
       }),
     });
   }
