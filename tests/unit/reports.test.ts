@@ -788,6 +788,76 @@ describe('issue insight', () => {
     expect(report.issue.state).toBe('open');
   });
 
+  // Issue forms ask "Are you willing to submit a PR?". A yes used to be invisible: no comment said it.
+  it('anonymous and signed in: an author who offered a pull request in the issue body has claimed it', async () => {
+    const body = '### What happened?\n\nIt crashes.\n\n### Are you willing to submit a PR?\n\nYes';
+    const restIssue = (association: string) => ({
+      number: 7,
+      title: 'Crash on empty input',
+      html_url: 'https://github.com/acme/widgets/issues/7',
+      state: 'open',
+      created_at: isoAgo(2),
+      body,
+      user: { login: 'rep' },
+      author_association: association,
+      assignees: [],
+      labels: [],
+      comments: 0,
+    });
+    const viaRest = async (association: string) => {
+      clearMemory();
+      const { fetcher, calls } = fakeGitHub([
+        repoRoute,
+        (u) => (u.pathname === `${REPO}/issues/7` ? json(restIssue(association)) : undefined),
+        (u) => (u.pathname === `${REPO}/issues/7/timeline` ? json([]) : undefined),
+      ]);
+      setTransport(fetcher);
+      return { report: await insight(createCtx(false), 'acme/widgets', 7), calls };
+    };
+    const anonymous = await viaRest('NONE');
+    expect(anonymous.report.claim).toMatchObject({ state: 'claimed', claim: { login: 'rep' } });
+    expect(anonymous.report.claim.claim!.url).toBe('https://github.com/acme/widgets/issues/7');
+    expect(anonymous.calls).toHaveLength(3); // no extra request
+    // A maintainer's own issue is theirs to plan: not an outside claim.
+    expect((await viaRest('MEMBER')).report.claim.state).toBe('none');
+
+    clearMemory();
+    let query = '';
+    const gqlIssue = (association: string) => ({
+      number: 7,
+      title: 'Crash on empty input',
+      url: 'https://github.com/acme/widgets/issues/7',
+      state: 'OPEN',
+      createdAt: isoAgo(2),
+      body,
+      locked: false,
+      authorAssociation: association,
+      author: { login: 'rep' },
+      assignees: { nodes: [] },
+      labels: { nodes: [] },
+      closedByPullRequestsReferences: { nodes: [] },
+      timelineItems: { totalCount: 0, nodes: [] },
+      comments: { totalCount: 0, nodes: [] },
+    });
+    const viaGraphql = async (association: string) => {
+      clearMemory();
+      setTransport(
+        fakeGitHub([
+          repoRoute,
+          gql((q) => {
+            query = q;
+            return { data: { repository: { isPrivate: false, issue: gqlIssue(association) } } };
+          }),
+        ]).fetcher,
+      );
+      return insight(createCtx(true), 'acme/widgets', 7);
+    };
+    const signedIn = await viaGraphql('NONE');
+    expect(query).toMatch(/locked authorAssociation/);
+    expect(signedIn.claim).toMatchObject({ state: 'claimed', claim: { login: 'rep' } });
+    expect((await viaGraphql('OWNER')).claim.state).toBe('none');
+  });
+
   // An archived repository keeps its issues open and unassigned: everything "Looks free" needs.
   it('anonymous and signed in: reports an archived repository and a locked conversation', async () => {
     const archivedRepo = (u: URL) =>

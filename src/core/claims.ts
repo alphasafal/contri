@@ -249,9 +249,71 @@ function stripQuotes(text: string) {
     .join('\n');
 }
 
-export function detectClaims(comments: Reply[], isTeam: TeamCheck): Claim[] {
+/** The issue as it was opened, so an offer its author made in the body is seen. */
+export type Opening = { login: string | null; association: string; body: string; at: string; url: string };
+
+/*
+ * Many issue forms ask "Are you willing to submit a PR?". An author who ticks that box, answers
+ * yes, or writes "I can open a pull request for this" has claimed the issue before the first
+ * comment exists, and projects usually wait for them. A body is long and full of "I tried to fix
+ * this by…", so it is not read like a comment: only a ticked box, an answered form question and a
+ * plain offer of a pull request count.
+ */
+const OFFERED_WORK = String.raw`(?:(?:submit|open|send|create|raise|make|provide|contribut|implement|writ)\w*\s+(?:a |an |the )?(?:pr|pull request|merge request|patch|fix)\b|(?:work(?:ing)? on|implement(?:ing)?|fix(?:ing)?|tackl(?:e|ing))\s+(?:this|it|the (?:issue|fix|feature|bug))\b|contribut(?:e|ing) (?:to )?(?:this|a fix|the fix|a patch|an implementation)\b)`;
+const OFFER_IN_BOX = new RegExp(OFFERED_WORK, 'i');
+const OFFER_QUESTION = new RegExp(
+  String.raw`${OFFERED_WORK}|\bwilling(?:ness)? to (?:contribute|help|submit|work)\b`,
+  'i',
+);
+const SAYS_YES = /^(?:[-*]\s*\[x\]\s*)?(?:yes|yep|yeah|sure|of course|i (?:am|will|can|would)|i'(?:m|d|ll))\b/i;
+const SAYS_NO = /\b(?:no|not|cannot|unable|can'?t|won'?t|don'?t|isn'?t)\b/i;
+const UNSURE = String.raw`(?<!\b(?:not sure|unsure|do(?:n'?t| not) (?:think|know)|doubt)\s+(?:that\s+|if\s+|whether\s+)?)`;
+const OFFER_SENTENCES = [
+  new RegExp(
+    String.raw`${UNSURE}\bi(?:'?m| am| would be|'?d be|'?ll be) (?:happy|willing|glad|keen|open) to (?:submit|open|send|create|raise|make|provide|contribute|write|implement|work on)\b[^.?!\n]{0,40}?\b(?:pr|pull request|patch|fix)\b`,
+    'i',
+  ),
+  new RegExp(
+    String.raw`${UNSURE}\b(?:i (?:can|could|will|would like to|plan to|want to|intend to)|i'(?:ll|d like to|d love to)) (?:submit|open|send|create|raise|make|provide|contribute|write) (?:a |an |the )?(?:pr|pull request|patch)\b`,
+    'i',
+  ),
+];
+
+/** The words in an issue body where its author offers to do the work, or null. */
+export function authorOffer(body: string): string | null {
+  const text = stripQuotes(body);
+  const lines = text.split('\n').map((line) => line.trim());
+  for (let i = 0; i < lines.length; i++) {
+    const box = /^[-*]\s*\[x\]\s*(.+)$/i.exec(lines[i]);
+    if (box && OFFER_IN_BOX.test(box[1]) && !SAYS_NO.test(box[1])) return box[1];
+    // "### Are you willing to submit a PR?", answered on the next line that has text.
+    const heading = /^#{1,6}\s+(.+)$/.exec(lines[i]);
+    if (heading && OFFER_QUESTION.test(heading[1])) {
+      const answer = lines.slice(i + 1).find(Boolean) ?? '';
+      if (SAYS_YES.test(answer) && !SAYS_NO.test(answer))
+        return `${heading[1]} ${answer.replace(/^[-*]\s*\[x\]\s*/i, '')}`;
+    }
+  }
+  // Checkboxes were judged above: an unticked "[ ] I'm willing to submit a PR" is a no, not a sentence.
+  const prose = lines.filter((line) => !/^[-*]\s*\[[ x]?\]/i.test(line));
+  for (const pattern of OFFER_SENTENCES) {
+    const line = prose.find((candidate) => pattern.test(candidate));
+    if (line) return line;
+  }
+  return null;
+}
+
+export function detectClaims(comments: Reply[], isTeam: TeamCheck, opening?: Opening): Claim[] {
   const released = new Map<string, number>();
   const claims: Claim[] = [];
+  if (
+    opening?.login &&
+    isHuman({ login: opening.login, bot: /\[bot\]$/i.test(opening.login) }) &&
+    !isTeam(opening.login, opening.association)
+  ) {
+    const offer = authorOffer(opening.body);
+    if (offer) claims.push({ login: opening.login, at: opening.at, url: opening.url, text: summarize(offer) });
+  }
   const ordered = [...comments].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   for (const c of ordered) {
     if (!isHuman(c.author) || !c.body || isTeam(c.author.login, c.association)) continue;
@@ -307,6 +369,8 @@ export function claimStatus(input: {
   assignees: string[];
   /** Authors of open pull requests that reference the issue. */
   openPrAuthors: string[];
+  /** The issue body and its author. Without it only comments are read. */
+  opening?: Opening;
   now?: number;
 }): ClaimStatus {
   const now = input.now ?? Date.now();
@@ -317,7 +381,7 @@ export function claimStatus(input: {
       assignees,
       note: `Assigned to ${assignees.map((a) => `@${a}`).join(', ')}. Ask in the thread before starting.`,
     };
-  const claims = detectClaims(input.comments, input.isTeam);
+  const claims = detectClaims(input.comments, input.isTeam, input.opening);
   // An older offer with recent follow-up or an open PR still matters when a newer offer goes quiet.
   const prAuthors = new Set(input.openPrAuthors.map((a) => a.toLowerCase()));
   const activity = new Map<string, number>();
