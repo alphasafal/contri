@@ -325,6 +325,17 @@ describe('duration format', () => {
 });
 
 describe('issue list badges', () => {
+  it('the contribute page, one label and one milestone are issue lists too', () => {
+    expect(isIssueListPath('/acme/widgets/contribute')).toBe(true);
+    expect(isIssueListPath('/acme/widgets/labels/good%20first%20issue')).toBe(true);
+    expect(isIssueListPath('/acme/widgets/milestone/3')).toBe(true);
+    // The index of all labels and of all milestones lists no issues.
+    expect(isIssueListPath('/acme/widgets/labels')).toBe(false);
+    expect(isIssueListPath('/acme/widgets/milestones')).toBe(false);
+    expect(isIssueListPath('/acme/widgets/milestone/new')).toBe(false);
+    expect(isIssueListPath('/acme/widgets/contribute/extra')).toBe(false);
+    expect(isIssueListPath('/acme/contribute')).toBe(false);
+  });
   it('only the issue list itself counts as a list page', () => {
     expect(isIssueListPath('/acme/widgets/issues')).toBe(true);
     expect(isIssueListPath('/acme/widgets/issues/')).toBe(true);
