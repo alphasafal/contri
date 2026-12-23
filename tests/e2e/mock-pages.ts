@@ -88,21 +88,26 @@ const LIST = [
 ] as const;
 
 /**
- * The issue list in the three shapes CONTRI's list badges handle: GitHub's current list
- * (`data-testid="issue-pr-title-link"`), the older one (`id="issue_7_link"`), and a layout
- * with neither marker, where only the link target identifies a title.
+ * The issue list in the shapes CONTRI's list badges handle: GitHub's current list
+ * (`data-testid="issue-listitem-title-link"`, with a pinned issue's card above the rows), the
+ * one before it (`data-testid="issue-pr-title-link"`), the older one (`id="issue_7_link"`), and
+ * a layout with no marker, where only the link target identifies a title.
  */
-export const issuesListPage = (layout: 'current' | 'legacy' | 'plain' = 'current') => {
+export const issuesListPage = (layout: 'current' | 'previous' | 'legacy' | 'plain' = 'current') => {
   const title = (n: number, text: string) =>
-    layout === 'current'
-      ? `<h3 style="margin:0;font-size:16px"><a data-testid="issue-pr-title-link" href="/acme/widgets/issues/${n}">${text}</a></h3>`
+    layout === 'current' || layout === 'previous'
+      ? `<h3 style="margin:0;font-size:16px"><a data-testid="${layout === 'current' ? 'issue-listitem-title-link' : 'issue-pr-title-link'}" href="/acme/widgets/issues/${n}">${text}</a></h3>`
       : layout === 'legacy'
         ? `<a id="issue_${n}_link" class="js-navigation-open" data-hovercard-type="issue" href="/acme/widgets/issues/${n}" style="font-size:16px;font-weight:600">${text}</a>`
         : `<strong><a href="/acme/widgets/issues/${n}">${text}</a></strong>`;
   return shell(
     'Issues · acme/widgets',
     tabs('issues'),
-    `<div class="wrap"><main class="main"><div class="box"><div class="box-head">3 Open · 9 Closed</div>
+    `<div class="wrap"><main class="main">${
+      layout === 'current'
+        ? `<div class="box pinned" style="margin-bottom:12px"><div class="row" style="display:block"><a href="/acme/widgets/issues/${LIST[0][0]}">Pinned: ${LIST[0][1]}</a></div></div>`
+        : ''
+    }<div class="box"><div class="box-head">3 Open · 9 Closed</div>
       ${LIST.map(
         ([n, text, author, when]) =>
           `<div class="row" data-issue="${n}" style="display:block">${title(n, text)}<span>#${n} · ${author} opened ${when}</span>

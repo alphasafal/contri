@@ -58,11 +58,12 @@ export function issueNumberOf(href: string, repo: string): number | null {
 }
 
 /**
- * Title links in GitHub's issue list. GitHub has shipped two list layouts; both are tried by
- * their own markers first. If neither matches (a layout change), any link in the page's main
+ * Title links in GitHub's issue list. GitHub has shipped several list layouts; each is tried by
+ * its own marker first, so that a pinned issue's card above the list is not taken for a row. If neither matches (a layout change), any link in the page's main
  * area that points at an issue and has visible text is used, first one per issue.
  */
 const TITLE_SELECTORS = [
+  'a[data-testid="issue-listitem-title-link"]',
   'a[data-testid="issue-pr-title-link"]',
   'a[id^="issue_"][id$="_link"]',
   'a.js-navigation-open[data-hovercard-type="issue"]',
