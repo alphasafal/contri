@@ -302,6 +302,17 @@ for (const layout of ['legacy', 'plain'] as const)
     await expect(page.locator('[data-contri="list-badge"]')).toHaveCount(3);
   });
 
+for (const path of ['contribute', 'labels/good%20first%20issue', 'milestone/3'])
+  test(`issue list: badges also appear on /${path}`, async ({ context, extensionId, mock }) => {
+    await signIn(context, extensionId);
+    const page = await context.newPage();
+    await page.goto(`https://github.com/acme/widgets/${path}`);
+    await expect(listPill(page, 8)).toContainText('Looks free');
+    await expect(listPill(page, 9)).toContainText('Claimed by @lena');
+    await expect(page.locator('[data-contri="list-badge"]')).toHaveCount(3);
+    expect(mock.requests.filter((r) => r.includes('POST /graphql'))).toHaveLength(1);
+  });
+
 test('issue list: "only when I click" and "off" never check a list on their own', async ({
   context,
   extensionId,

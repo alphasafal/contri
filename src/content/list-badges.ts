@@ -4,7 +4,7 @@ import { parseRepo } from '../shared/repo';
 import { githubTheme } from './theme';
 
 /**
- * A small verdict next to every title on a repository's issue list: "Looks free",
+ * A small verdict next to every title on a repository's issue lists: "Looks free",
  * "Open PR #12", "Claimed by @sam". One GraphQL request covers the whole page, so it
  * only runs when signed in; anonymously a list would cost about three requests per issue.
  */
@@ -27,10 +27,18 @@ span.pill{display:inline-flex;align-items:center;gap:5px;max-width:230px;padding
 .label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 `;
 
-/** `/owner/name/issues` exactly: the list, not one issue and not `/issues/new`. */
+/**
+ * Pages that list a repository's issues: the issue list (`/owner/name/issues`), the "good first
+ * issues" page GitHub sends newcomers to (`/contribute`), one label (`/labels/bug`) and one
+ * milestone (`/milestone/3`). Not one issue, not `/issues/new`, not the index of all labels.
+ */
 export function isIssueListPath(pathname: string): boolean {
-  const parts = pathname.split('/').filter(Boolean);
-  return parts.length === 3 && parts[2] === 'issues';
+  const [owner, name, section, id, ...rest] = pathname.split('/').filter(Boolean);
+  if (!owner || !name || rest.length) return false;
+  if (section === 'issues' || section === 'contribute') return id === undefined;
+  if (section === 'labels') return id !== undefined;
+  if (section === 'milestone') return id !== undefined && /^\d+$/.test(id);
+  return false;
 }
 
 /** The issue number a link points at, when it is an issue of this repository. */

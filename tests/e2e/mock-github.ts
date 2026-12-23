@@ -388,6 +388,10 @@ export function startMockGitHub(port: number) {
         const layout = url.searchParams.get('layout');
         return send(200, issuesListPage(layout === 'legacy' || layout === 'plain' ? layout : 'current'), 'text/html');
       }
+      // Other pages that list the repository's issues. Their markup is not the issue list's,
+      // so they are served in the plain layout: title links with none of GitHub's markers.
+      if (/^\/acme\/widgets\/(?:contribute|labels\/[^/]+|milestone\/\d+)$/.test(url.pathname))
+        return send(200, issuesListPage('plain'), 'text/html');
       const issue = /^\/acme\/widgets\/issues\/(\d+)$/.exec(url.pathname);
       if (issue) return send(200, issuePage(Number(issue[1])), 'text/html');
       if (url.pathname === '/favicon.ico') return send(204, '');
