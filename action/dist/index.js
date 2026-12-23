@@ -397,9 +397,47 @@ var isTeamOpenText = (text) => {
 function stripQuotes(text) {
 	return text.replace(/[\u2018\u2019]/g, "'").replace(/```[\s\S]*?```/g, " ").replace(/`[^`\n]+`/g, " ").replace(/<!--[\s\S]*?(?:-->|$)/g, " ").replace(/<details\b[\s\S]*?(?:<\/details\s*>|$)/gi, " ").split("\n").filter((line) => !line.trimStart().startsWith(">")).join("\n");
 }
-function detectClaims(comments, isTeam) {
+var OFFERED_WORK = String.raw`(?:(?:submit|open|send|create|raise|make|provide|contribut|implement|writ)\w*\s+(?:a |an |the )?(?:pr|pull request|merge request|patch|fix)\b|(?:work(?:ing)? on|implement(?:ing)?|fix(?:ing)?|tackl(?:e|ing))\s+(?:this|it|the (?:issue|fix|feature|bug))\b|contribut(?:e|ing) (?:to )?(?:this|a fix|the fix|a patch|an implementation)\b)`;
+var OFFER_IN_BOX = new RegExp(OFFERED_WORK, "i");
+var OFFER_QUESTION = new RegExp(String.raw`${OFFERED_WORK}|\bwilling(?:ness)? to (?:contribute|help|submit|work)\b`, "i");
+var SAYS_YES = /^(?:[-*]\s*\[x\]\s*)?(?:yes|yep|yeah|sure|of course|i (?:am|will|can|would)|i'(?:m|d|ll))\b/i;
+var SAYS_NO = /\b(?:no|not|cannot|unable|can'?t|won'?t|don'?t|isn'?t)\b/i;
+var UNSURE = String.raw`(?<!\b(?:not sure|unsure|do(?:n'?t| not) (?:think|know)|doubt)\s+(?:that\s+|if\s+|whether\s+)?)`;
+var OFFER_SENTENCES = [new RegExp(String.raw`${UNSURE}\bi(?:'?m| am| would be|'?d be|'?ll be) (?:happy|willing|glad|keen|open) to (?:submit|open|send|create|raise|make|provide|contribute|write|implement|work on)\b[^.?!\n]{0,40}?\b(?:pr|pull request|patch|fix)\b`, "i"), new RegExp(String.raw`${UNSURE}\b(?:i (?:can|could|will|would like to|plan to|want to|intend to)|i'(?:ll|d like to|d love to)) (?:submit|open|send|create|raise|make|provide|contribute|write) (?:a |an |the )?(?:pr|pull request|patch)\b`, "i")];
+/** The words in an issue body where its author offers to do the work, or null. */
+function authorOffer(body) {
+	const lines = stripQuotes(body).split("\n").map((line) => line.trim());
+	for (let i = 0; i < lines.length; i++) {
+		const box = /^[-*]\s*\[x\]\s*(.+)$/i.exec(lines[i]);
+		if (box && OFFER_IN_BOX.test(box[1]) && !SAYS_NO.test(box[1])) return box[1];
+		const heading = /^#{1,6}\s+(.+)$/.exec(lines[i]);
+		if (heading && OFFER_QUESTION.test(heading[1])) {
+			const answer = lines.slice(i + 1).find(Boolean) ?? "";
+			if (SAYS_YES.test(answer) && !SAYS_NO.test(answer)) return `${heading[1]} ${answer.replace(/^[-*]\s*\[x\]\s*/i, "")}`;
+		}
+	}
+	const prose = lines.filter((line) => !/^[-*]\s*\[[ x]?\]/i.test(line));
+	for (const pattern of OFFER_SENTENCES) {
+		const line = prose.find((candidate) => pattern.test(candidate));
+		if (line) return line;
+	}
+	return null;
+}
+function detectClaims(comments, isTeam, opening) {
 	const released = /* @__PURE__ */ new Map();
 	const claims = [];
+	if (opening?.login && isHuman({
+		login: opening.login,
+		bot: /\[bot\]$/i.test(opening.login)
+	}) && !isTeam(opening.login, opening.association)) {
+		const offer = authorOffer(opening.body);
+		if (offer) claims.push({
+			login: opening.login,
+			at: opening.at,
+			url: opening.url,
+			text: summarize(offer)
+		});
+	}
 	const ordered = [...comments].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 	for (const c of ordered) {
 		if (!isHuman(c.author) || !c.body || isTeam(c.author.login, c.association)) continue;
@@ -458,7 +496,7 @@ function claimStatus(input) {
 		assignees,
 		note: `Assigned to ${assignees.map((a) => `@${a}`).join(", ")}. Ask in the thread before starting.`
 	};
-	const claims = detectClaims(input.comments, input.isTeam);
+	const claims = detectClaims(input.comments, input.isTeam, input.opening);
 	const prAuthors = new Set(input.openPrAuthors.map((a) => a.toLowerCase()));
 	const activity = /* @__PURE__ */ new Map();
 	for (const c of input.comments) {
@@ -658,7 +696,14 @@ function threadText(issue, replies, isTeam) {
 function finish(source, issue, prs, complete, replies, repliesComplete, roster, warnings, note, archived) {
 	const isTeam = roster ? teamCheck(roster) : (_, association) => isTeamAssociation(association);
 	const openPrAuthors = prs.filter((p) => p.state === "open" && p.author).map((p) => p.author);
-	const { body, ...rest } = issue;
+	const { body, association, ...rest } = issue;
+	const opening = {
+		login: issue.author,
+		association,
+		body,
+		at: issue.createdAt,
+		url: issue.url
+	};
 	return {
 		source,
 		issue: rest,
@@ -672,7 +717,8 @@ function finish(source, issue, prs, complete, replies, repliesComplete, roster, 
 			comments: replies,
 			isTeam,
 			assignees: issue.assignees,
-			openPrAuthors
+			openPrAuthors,
+			opening
 		}),
 		discussion: discussionSummary(replies, repliesComplete, isTeam),
 		thread: threadText({
@@ -767,7 +813,8 @@ async function viaRest(ctx, repo, number, roster) {
 		labels: issue.labels.map((l) => typeof l === "string" ? l : l.name),
 		comments: issue.comments,
 		locked: Boolean(issue.locked),
-		body: issue.body ?? ""
+		body: issue.body ?? "",
+		association: issue.author_association ?? "NONE"
 	}, [...prs.values()], complete, replies, repliesComplete, roster, warnings, complete ? "Public timeline references checked. A reference may be unrelated, and unlinked work can exist." : "Timeline references could not be checked completely.", meta.archived);
 }
 var PR_FIELDS = "number title url state isDraft merged author { login } repository { nameWithOwner isPrivate }";
@@ -776,7 +823,7 @@ query Insight($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     isPrivate
     issue(number: $number) {
-      number title url state createdAt body locked
+      number title url state createdAt body locked authorAssociation
       author { login }
       assignees(first: 10) { nodes { login } }
       labels(first: 10) { nodes { name } }
@@ -834,7 +881,8 @@ async function viaGraphql(ctx, repo, number, roster) {
 		labels: issue.labels.nodes.map((l) => l.name),
 		comments: issue.comments.totalCount,
 		locked: Boolean(issue.locked),
-		body: issue.body ?? ""
+		body: issue.body ?? "",
+		association: issue.authorAssociation ?? "NONE"
 	}, prs, complete, issue.comments.nodes.map(gqlComment), issue.comments.totalCount <= issue.comments.nodes.length, roster, errors.map((e) => `Partial data from GitHub: ${e}`), complete ? "Development links, closing keywords and timeline references checked. Unlinked work can still exist." : "Over 50 timeline references; only the latest 50 were checked.", meta.archived);
 }
 var insight = (ctx, repo, number, roster) => preferGraphql(ctx, () => viaGraphql(ctx, repo, number, roster), () => viaRest(ctx, repo, number, roster));
