@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — the claims CONTRI used to miss
 
 **Fixed**
+
+- **Badges on today's issue list sit on the rows again.** GitHub renamed the marker on its issue-list titles, so CONTRI was finding titles by their links alone; a pinned issue's card above the list then took the badge that belonged to its row. The current marker is matched first.
 
 - **A pull request merged without a comment was “still waiting”.** Team reply times counted only comments and reviews, so a maintainer who simply merged an outside pull request looked like one who never answered (in this repository, a pull request merged in 58 minutes was listed as waiting for two months). A merge now counts as the team's first reply, unless the author merged it themselves. Items closed without a team reply are shown as “closed without a team reply”, not as waiting, and `contri-mcp` leaves them out of `stillWaiting`. This also corrects the medians behind [Who answers newcomers?](https://contri-two.vercel.app/repos) and the README badges from the next daily build.
 - **Issues in an archived repository were “Looks free”.** Archiving leaves issues open, unassigned and without pull requests, but nothing can be contributed. The verdict is now **Archived project**, on the issue page, on issue lists and in `contri-mcp` (`"archived": true`). No extra request.
