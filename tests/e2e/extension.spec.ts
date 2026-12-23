@@ -276,6 +276,9 @@ test('issue list: signed in, every title gets its verdict from one request', asy
   // One pill per issue, right after the title link, and none on the pull request row.
   await expect(page.locator('[data-contri="list-badge"]')).toHaveCount(3);
   await expect(page.locator('[data-issue="8"] h3 > a + [data-contri="list-badge"]')).toHaveCount(1);
+  // GitHub shows a pinned issue as a card above the list. It links to the same issue as its
+  // row, and comes first: the badge belongs on the row's title, not on the card.
+  await expect(page.locator('.pinned [data-contri="list-badge"]')).toHaveCount(0);
   await expect(listPill(page, 8)).toHaveAttribute('aria-label', /CONTRI: Looks free\. No assignee/);
   expect(mock.requests.filter((r) => r.includes('POST /graphql'))).toHaveLength(1);
 
@@ -292,7 +295,7 @@ test('issue list: signed in, every title gets its verdict from one request', asy
   await expect(page.locator('[data-contri="list-badge"]')).toHaveCount(0);
 });
 
-for (const layout of ['legacy', 'plain'] as const)
+for (const layout of ['previous', 'legacy', 'plain'] as const)
   test(`issue list: finds titles in the ${layout} layout`, async ({ context, extensionId }) => {
     await signIn(context, extensionId);
     const page = await context.newPage();

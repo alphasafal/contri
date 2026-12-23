@@ -386,7 +386,11 @@ export function startMockGitHub(port: number) {
       if (url.pathname === `/${REPO}`) return send(200, repoPage(), 'text/html');
       if (url.pathname === `/${REPO}/issues`) {
         const layout = url.searchParams.get('layout');
-        return send(200, issuesListPage(layout === 'legacy' || layout === 'plain' ? layout : 'current'), 'text/html');
+        return send(
+          200,
+          issuesListPage(layout === 'previous' || layout === 'legacy' || layout === 'plain' ? layout : 'current'),
+          'text/html',
+        );
       }
       // Other pages that list the repository's issues. Their markup is not the issue list's,
       // so they are served in the plain layout: title links with none of GitHub's markers.
