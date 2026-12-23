@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  authorOffer,
   claimStatus,
   detectClaims,
   detectTeamClaim,
@@ -562,5 +563,99 @@ describe('verdict', () => {
       claim: { ...none, state: 'assigned', assignees: ['sam'], note: 'Assigned.' },
     });
     expect(claimed.label).toBe('Assigned to @sam');
+  });
+});
+
+describe('an offer in the issue body', () => {
+  it.each([
+    "- [x] I'm willing to submit a PR",
+    '- [X] Yes I am willing to submit a PR!',
+    '* [x] I would like to work on this issue',
+    '### Are you willing to submit a PR?\n\nYes',
+    '### Are you willing to submit PR?\n\n- [X] Yes I am willing to submit a PR!',
+    '### Would you like to work on this issue?\n\nYes, with some guidance',
+    '## Willingness to contribute\n\nYes. I can contribute a fix independently.',
+    'The parser drops the last row.\n\nI can submit a PR for this if you agree with the approach.',
+    "Steps to reproduce: ...\n\nI'd be happy to open a pull request.",
+    'I’m willing to send a patch for this.',
+  ])('finds it: %s', (body) => expect(authorOffer(body)).toEqual(expect.any(String)));
+
+  it.each([
+    "- [ ] I'm willing to submit a PR",
+    '- [x] I have searched the existing issues',
+    '- [x] I will submit a minimal reproduction',
+    "- [x] No, I'm not able to submit a PR",
+    '### Are you willing to submit a PR?\n\nNo',
+    '### Are you willing to submit a PR?\n\n_No response_',
+    '### Are you willing to submit a PR?\n\n- [ ] Yes',
+    '### Are you willing to submit a PR?\n\n### Anything else?\n\nYes, it also fails on ARM',
+    '### What happened?\n\nYes it crashes',
+    "I'm not sure I can submit a PR for this.",
+    'I tried to fix this by pinning the version, and I can reproduce it on main.',
+    'Would you accept a PR for this?',
+    '> I can submit a PR\n\nThat was the previous reporter; I only want it fixed.',
+    '<!-- - [x] I am willing to submit a PR -->\nIt crashes.',
+    '',
+  ])('finds none: %s', (body) => expect(authorOffer(body)).toBeNull());
+
+  const opening = (body: string, days: number, association = 'NONE', login = 'reporter') => ({
+    login,
+    association,
+    body,
+    at: isoAgo(days),
+    url: 'https://github.com/a/b/issues/1',
+  });
+  const offer = "It crashes.\n\n- [x] I'm willing to submit a PR";
+  const status = (input: Partial<Parameters<typeof claimStatus>[0]>) =>
+    claimStatus({ comments: [], isTeam, assignees: [], openPrAuthors: [], ...input });
+
+  it('is a claim by the author, dated when the issue was opened', () => {
+    // Before: an issue whose author had ticked "I'm willing to submit a PR" was "No public claim".
+    expect(status({}).state).toBe('none');
+    const claimed = status({ opening: opening(offer, 3) });
+    expect(claimed).toMatchObject({ state: 'claimed', ageDays: 3 });
+    expect(claimed.claim).toMatchObject({ login: 'reporter', url: 'https://github.com/a/b/issues/1' });
+    expect(claimed.claim!.text).toContain("I'm willing to submit a PR");
+    expect(verdict({ issueState: 'open', link: { state: 'clear', prs: [] }, claim: claimed }).label).toBe(
+      'Claimed by @reporter',
+    );
+  });
+  it('goes quiet like any other claim, and stays alive while the author keeps answering', () => {
+    expect(status({ opening: opening(offer, 60) }).state).toBe('stale');
+    expect(
+      status({
+        opening: opening(offer, 60),
+        comments: [comment('reporter', 'Still planning to, sorry for the delay', 2)],
+      }),
+    ).toMatchObject({ state: 'claimed', ageDays: 2 });
+  });
+  it('is withdrawn when the author later hands the issue over', () => {
+    expect(
+      status({
+        opening: opening(offer, 9),
+        comments: [comment('reporter', 'I no longer have time, feel free to take it', 2)],
+      }).state,
+    ).toBe('none');
+  });
+  it('does not count from the project team, a bot or an author GitHub no longer shows', () => {
+    expect(status({ opening: opening(offer, 3, 'MEMBER') }).state).toBe('none');
+    expect(status({ opening: opening(offer, 3, 'NONE', 'triage[bot]') }).state).toBe('none');
+    expect(status({ opening: { ...opening(offer, 3), login: null } }).state).toBe('none');
+  });
+  it('a newer claim in the comments, an assignee or an open pull request still decide first', () => {
+    const later = status({ opening: opening(offer, 30), comments: [comment('newbie', 'Can I take this issue?', 1)] });
+    expect(later.claim?.login).toBe('newbie');
+    expect(status({ opening: opening(offer, 3), assignees: ['maint'] }).state).toBe('assigned');
+    const withPr = status({
+      opening: opening(offer, 40),
+      comments: [comment('newbie', 'Can I take this issue?', 1)],
+      openPrAuthors: ['reporter'],
+    });
+    expect(withPr).toMatchObject({ state: 'claimed', claim: { login: 'reporter' } });
+  });
+  it('comments alone are read exactly as before', () => {
+    expect(detectClaims([comment('newbie', 'Can I take this issue?', 1)], isTeam).map((c) => c.login)).toEqual([
+      'newbie',
+    ]);
   });
 });

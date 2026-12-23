@@ -92,7 +92,7 @@ export function threadText(
 
 function finish(
   source: InsightReport['source'],
-  issue: InsightReport['issue'] & { body: string },
+  issue: InsightReport['issue'] & { body: string; association: string },
   prs: LinkedPR[],
   complete: boolean,
   replies: Reply[],
@@ -104,13 +104,14 @@ function finish(
 ): InsightReport {
   const isTeam = roster ? teamCheck(roster) : (_: string, association: string) => isTeamAssociation(association);
   const openPrAuthors = prs.filter((p) => p.state === 'open' && p.author).map((p) => p.author!);
-  const { body, ...rest } = issue;
+  const { body, association, ...rest } = issue;
+  const opening = { login: issue.author, association, body, at: issue.createdAt, url: issue.url };
   return {
     source,
     issue: rest,
     archived,
     link: { state: linkState(prs, complete), prs, note },
-    claim: claimStatus({ comments: replies, isTeam, assignees: issue.assignees, openPrAuthors }),
+    claim: claimStatus({ comments: replies, isTeam, assignees: issue.assignees, openPrAuthors, opening }),
     discussion: discussionSummary(replies, repliesComplete, isTeam),
     thread: threadText({ title: issue.title, body, author: issue.author }, replies, isTeam),
     warnings,
@@ -126,6 +127,7 @@ type RestIssue = {
   created_at: string;
   body: string | null;
   user: { login: string } | null;
+  author_association?: string;
   assignees?: Array<{ login: string }>;
   labels: Array<{ name: string } | string>;
   comments: number;
@@ -235,6 +237,7 @@ async function viaRest(ctx: Ctx, repo: string, number: number, roster?: Roster):
       comments: issue.comments,
       locked: Boolean(issue.locked),
       body: issue.body ?? '',
+      association: issue.author_association ?? 'NONE',
     },
     [...prs.values()],
     complete,
@@ -255,7 +258,7 @@ query Insight($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     isPrivate
     issue(number: $number) {
-      number title url state createdAt body locked
+      number title url state createdAt body locked authorAssociation
       author { login }
       assignees(first: 10) { nodes { login } }
       labels(first: 10) { nodes { name } }
@@ -290,6 +293,7 @@ type InsightData = {
       createdAt: string;
       body: string;
       locked?: boolean;
+      authorAssociation?: string;
       author: { login: string } | null;
       assignees: { nodes: Array<{ login: string }> };
       labels: { nodes: Array<{ name: string }> };
@@ -350,6 +354,7 @@ async function viaGraphql(ctx: Ctx, repo: string, number: number, roster?: Roste
       comments: issue.comments.totalCount,
       locked: Boolean(issue.locked),
       body: issue.body ?? '',
+      association: issue.authorAssociation ?? 'NONE',
     },
     prs,
     complete,
