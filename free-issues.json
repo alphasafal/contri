@@ -1,0 +1,1180 @@
+{
+ "generatedAt": "2026-12-26T10:22:29.687Z",
+ "issues": [
+  {
+   "repo": "phpmyadmin/phpmyadmin",
+   "number": 17618,
+   "title": "UI/UX regression: Missing tbl_group link in navigation tree for groups",
+   "url": "https://github.com/phpmyadmin/phpmyadmin/issues/17618",
+   "labels": [
+    "Bug",
+    "UI",
+    "good first issue",
+    "affects/5.2"
+   ],
+   "comments": 5,
+   "updatedAt": "2025-08-04T07:37:21Z",
+   "language": "PHP",
+   "stars": 7997,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "phpmyadmin/phpmyadmin",
+   "number": 16213,
+   "title": "Chosen label not shown on GIS-visualization.",
+   "url": "https://github.com/phpmyadmin/phpmyadmin/issues/16213",
+   "labels": [
+    "Bug",
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2025-01-16T11:24:52Z",
+   "language": "PHP",
+   "stars": 7997,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "phpmyadmin/phpmyadmin",
+   "number": 16144,
+   "title": "Ignore ignored on insert",
+   "url": "https://github.com/phpmyadmin/phpmyadmin/issues/16144",
+   "labels": [
+    "Bug",
+    "good first issue",
+    "affects/5.2",
+    "affects/6.0",
+    "confirmed/5.2",
+    "confirmed/6.0"
+   ],
+   "comments": 3,
+   "updatedAt": "2025-01-16T11:24:50Z",
+   "language": "PHP",
+   "stars": 7997,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "woocommerce/woocommerce",
+   "number": 34162,
+   "title": "[Enhancement]: WooCommerce Tax Experimental Feature as a Core element",
+   "url": "https://github.com/woocommerce/woocommerce/issues/34162",
+   "labels": [
+    "Enhancement",
+    "Good First Issue",
+    "Tax",
+    "plugin: woocommerce",
+    "type: community contribution",
+    "Escargot",
+    "needs: engineering"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-06-30T19:57:44Z",
+   "language": "PHP",
+   "stars": 10646,
+   "replyHours": 0.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "TarteelAI/quranic-universal-library",
+   "number": 143,
+   "title": "Generate page images with v4 script ",
+   "url": "https://github.com/TarteelAI/quranic-universal-library/issues/143",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2024-10-24T10:49:19Z",
+   "language": "Ruby",
+   "stars": 1230,
+   "replyHours": 0.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 14680,
+   "title": "Consolidate registerSerde APIs in HiveConnector to a single API",
+   "url": "https://github.com/velox-foundation/velox/issues/14680",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-12-04T21:34:05Z",
+   "language": "C++",
+   "stars": 4362,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 2262,
+   "title": "Add Presto functions",
+   "url": "https://github.com/velox-foundation/velox/issues/2262",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 48,
+   "updatedAt": "2024-04-23T03:09:19Z",
+   "language": "C++",
+   "stars": 4362,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 7389,
+   "title": "Improve enabling/disabling Velox Warnings during build",
+   "url": "https://github.com/velox-foundation/velox/issues/7389",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 4,
+   "updatedAt": "2023-11-03T03:47:20Z",
+   "language": "C++",
+   "stars": 4362,
+   "replyHours": 0.9,
+   "replyInstant": false
+  },
+  {
+   "repo": "OpenTTD/OpenTTD",
+   "number": 12654,
+   "title": "[Bug]: Catchment area gets deselected when expanding a station",
+   "url": "https://github.com/OpenTTD/OpenTTD/issues/12654",
+   "labels": [
+    "good first issue",
+    "candidate: needs considering"
+   ],
+   "comments": 8,
+   "updatedAt": "2026-12-16T13:42:27Z",
+   "language": "C++",
+   "stars": 8634,
+   "replyHours": 1.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "OpenTTD/OpenTTD",
+   "number": 5283,
+   "title": "Scripts and pause mode",
+   "url": "https://github.com/OpenTTD/OpenTTD/issues/5283",
+   "labels": [
+    "good first issue",
+    "flyspray",
+    "component: AI/Game script (squirrel)",
+    "bug"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-11-23T16:12:10Z",
+   "language": "C++",
+   "stars": 8634,
+   "replyHours": 1.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "OpenTTD/OpenTTD",
+   "number": 11034,
+   "title": "[Bug]: Refit in stations can fail if leading articulated part has 0 capacity",
+   "url": "https://github.com/OpenTTD/OpenTTD/issues/11034",
+   "labels": [
+    "good first issue",
+    "bug"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-10-31T06:14:21Z",
+   "language": "C++",
+   "stars": 8634,
+   "replyHours": 1.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 12547,
+   "title": "Epic: Random testing findings — releases and features",
+   "url": "https://github.com/ChurchCRM/CRM/issues/12547",
+   "labels": [
+    "good first issue",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-26T05:44:28Z",
+   "language": "PHP",
+   "stars": 1030,
+   "replyHours": 1.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 4470,
+   "title": "First day of the week",
+   "url": "https://github.com/ChurchCRM/CRM/issues/4470",
+   "labels": [
+    "Feature: Events / Calendar",
+    "good first issue",
+    "help wanted"
+   ],
+   "comments": 4,
+   "updatedAt": "2026-12-25T22:46:44Z",
+   "language": "PHP",
+   "stars": 1030,
+   "replyHours": 1.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 4615,
+   "title": "Feature Request: Flag members in printed Directory",
+   "url": "https://github.com/ChurchCRM/CRM/issues/4615",
+   "labels": [
+    "Feature: Reports",
+    "good first issue",
+    "help wanted",
+    "KWoC"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-12-25T22:46:42Z",
+   "language": "PHP",
+   "stars": 1030,
+   "replyHours": 1.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/maui",
+   "number": 10884,
+   "title": "[Enhancement] Label Autofit Font",
+   "url": "https://github.com/dotnet/maui/issues/10884",
+   "labels": [
+    "good first issue",
+    "proposal/open",
+    "area-fonts"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-12-23T19:54:28Z",
+   "language": "C#",
+   "stars": 23328,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/maui",
+   "number": 8328,
+   "title": "Order of SwipeView items inconsistent across different platforms",
+   "url": "https://github.com/dotnet/maui/issues/8328",
+   "labels": [
+    "t/bug",
+    "good first issue",
+    "platform/windows",
+    "platform/android",
+    "area-controls-swipeview"
+   ],
+   "comments": 9,
+   "updatedAt": "2026-12-19T19:58:47Z",
+   "language": "C#",
+   "stars": 23328,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "dotnet/maui",
+   "number": 12857,
+   "title": "Add more Media* permissions for Android",
+   "url": "https://github.com/dotnet/maui/issues/12857",
+   "labels": [
+    "t/enhancement ☀️",
+    "good first issue",
+    "proposal/open",
+    "platform/android",
+    "p/3",
+    "area-essentials"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-10-29T12:31:18Z",
+   "language": "C#",
+   "stars": 23328,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "bisq-network/bisq",
+   "number": 3145,
+   "title": "Use localised number formats for transaction details",
+   "url": "https://github.com/bisq-network/bisq/issues/3145",
+   "labels": [
+    "in:gui",
+    "in:i18n",
+    "good first issue"
+   ],
+   "comments": 7,
+   "updatedAt": "2022-01-26T15:55:53Z",
+   "language": "Java",
+   "stars": 5157,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "bisq-network/bisq",
+   "number": 5522,
+   "title": "Trade Step 1: If BSQ chosen for trade fees while \"Synchronizing DAO\", show correct warning popup",
+   "url": "https://github.com/bisq-network/bisq/issues/5522",
+   "labels": [
+    "in:gui",
+    "good first issue",
+    "in:trade-process"
+   ],
+   "comments": 2,
+   "updatedAt": "2021-11-02T14:09:40Z",
+   "language": "Java",
+   "stars": 5157,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "bisq-network/bisq",
+   "number": 4380,
+   "title": "UI: Add support for sats, a.k.a. \"make sats the standard\"",
+   "url": "https://github.com/bisq-network/bisq/issues/4380",
+   "labels": [
+    "in:gui",
+    "good first issue"
+   ],
+   "comments": 4,
+   "updatedAt": "2021-06-20T06:25:55Z",
+   "language": "Java",
+   "stars": 5157,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "pytorch/pytorch",
+   "number": 10756,
+   "title": "Unexpected Behavior when Pointwise Operations Write to Expanded Tensors",
+   "url": "https://github.com/pytorch/pytorch/issues/10756",
+   "labels": [
+    "module: internals",
+    "good first issue",
+    "triaged",
+    "module: partial aliasing"
+   ],
+   "comments": 8,
+   "updatedAt": "2023-06-07T22:36:05Z",
+   "language": "Python",
+   "stars": 106389,
+   "replyHours": 2.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "milvus-io/milvus",
+   "number": 16519,
+   "title": "[Feature]: automatic backup data",
+   "url": "https://github.com/milvus-io/milvus/issues/16519",
+   "labels": [
+    "good first issue",
+    "kind/feature"
+   ],
+   "comments": 9,
+   "updatedAt": "2024-12-03T06:34:56Z",
+   "language": "Go",
+   "stars": 46954,
+   "replyHours": 3.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "milvus-io/milvus",
+   "number": 27469,
+   "title": "[Feature]: Implement a preprocessing and post processing module on proxy",
+   "url": "https://github.com/milvus-io/milvus/issues/27469",
+   "labels": [
+    "good first issue",
+    "kind/feature",
+    "hacktoberfest"
+   ],
+   "comments": 11,
+   "updatedAt": "2024-11-14T13:43:16Z",
+   "language": "Go",
+   "stars": 46954,
+   "replyHours": 3.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "stackql/stackql",
+   "number": 237,
+   "title": "Unit testing for package `iqlerror`",
+   "url": "https://github.com/stackql/stackql/issues/237",
+   "labels": [
+    "good first issue",
+    "hacktoberfest",
+    "tests"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-01T01:23:42Z",
+   "language": "Go",
+   "stars": 1286,
+   "replyHours": 3.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1794,
+   "title": "Upload form missing a number of options",
+   "url": "https://github.com/e621ng/glutamate/issues/1794",
+   "labels": [
+    "Type: Feature",
+    "Lang: JS",
+    "Lang: HTML",
+    "Lang: CSS",
+    "Uploads",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-06-30T17:49:30Z",
+   "language": "Ruby",
+   "stars": 617,
+   "replyHours": 3.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1829,
+   "title": "[UI] Add data elements to indexes, tables, and partials",
+   "url": "https://github.com/e621ng/glutamate/issues/1829",
+   "labels": [
+    "Type: Project",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-04-15T15:37:32Z",
+   "language": "Ruby",
+   "stars": 617,
+   "replyHours": 3.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1779,
+   "title": "Post UI Navigation should show sets to maintainers, not just owners",
+   "url": "https://github.com/e621ng/glutamate/issues/1779",
+   "labels": [
+    "Type: Feature",
+    "Posts",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-04-08T23:43:08Z",
+   "language": "Ruby",
+   "stars": 617,
+   "replyHours": 3.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "stackql/stackql",
+   "number": 254,
+   "title": "Unit testing for package `primitivegenerator`",
+   "url": "https://github.com/stackql/stackql/issues/254",
+   "labels": [
+    "good first issue",
+    "hacktoberfest",
+    "tests"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-10-03T21:18:24Z",
+   "language": "Go",
+   "stars": 1286,
+   "replyHours": 3.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "stackql/stackql",
+   "number": 252,
+   "title": "Unit testing for package `primitivebuilder`",
+   "url": "https://github.com/stackql/stackql/issues/252",
+   "labels": [
+    "good first issue",
+    "hacktoberfest",
+    "tests"
+   ],
+   "comments": 0,
+   "updatedAt": "2023-10-03T21:18:22Z",
+   "language": "Go",
+   "stars": 1286,
+   "replyHours": 3.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "Cockatrice/Cockatrice",
+   "number": 3099,
+   "title": "Filter Speeds",
+   "url": "https://github.com/Cockatrice/Cockatrice/issues/3099",
+   "labels": [
+    "Cleanup",
+    "App - Cockatrice",
+    "Good first issue",
+    "Hacktoberfest",
+    "Low Priority"
+   ],
+   "comments": 5,
+   "updatedAt": "2026-08-04T19:49:06Z",
+   "language": "C++",
+   "stars": 1852,
+   "replyHours": 7.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "Cockatrice/Cockatrice",
+   "number": 6629,
+   "title": "Distorted 'legacy' sounds",
+   "url": "https://github.com/Cockatrice/Cockatrice/issues/6629",
+   "labels": [
+    "Defect - Basic",
+    "App - Cockatrice",
+    "Good first issue",
+    "Low Priority"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-05-10T01:41:01Z",
+   "language": "C++",
+   "stars": 1852,
+   "replyHours": 7.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "Cockatrice/Cockatrice",
+   "number": 4014,
+   "title": "Themes and sounds folder are not created on install",
+   "url": "https://github.com/Cockatrice/Cockatrice/issues/4014",
+   "labels": [
+    "App - Cockatrice",
+    "Good first issue",
+    "Hacktoberfest",
+    "Low Priority"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-04-21T14:30:20Z",
+   "language": "C++",
+   "stars": 1852,
+   "replyHours": 7.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 2478,
+   "title": "[FEATURE REQUEST]Add Customizable Key Remapping to the Editor via a Config File",
+   "url": "https://github.com/stride3d/stride/issues/2478",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area-GameStudio",
+    "area-Input"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-31T01:11:43Z",
+   "language": "C#",
+   "stars": 8031,
+   "replyHours": 8.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 1726,
+   "title": "Wiki - Add the below so we know how to update contributors in Readme",
+   "url": "https://github.com/stride3d/stride/issues/1726",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "priority-Low",
+    "area-Doc"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-31T01:06:22Z",
+   "language": "C#",
+   "stars": 8031,
+   "replyHours": 8.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 257,
+   "title": "[Request] Video Tutorials ",
+   "url": "https://github.com/stride3d/stride/issues/257",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area-Doc"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-10-31T01:02:24Z",
+   "language": "C#",
+   "stars": 8031,
+   "replyHours": 8.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "msoedov/agentic_security",
+   "number": 435,
+   "title": "Dogfooding call: run small local scans and report what breaks",
+   "url": "https://github.com/msoedov/agentic_security/issues/435",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-07T17:10:38Z",
+   "language": "Python",
+   "stars": 2098,
+   "replyHours": 10.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "msoedov/agentic_security",
+   "number": 78,
+   "title": "Introduce multi-prompt variable templates for greater flexibility",
+   "url": "https://github.com/msoedov/agentic_security/issues/78",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2025-02-19T21:45:15Z",
+   "language": "Python",
+   "stars": 2098,
+   "replyHours": 10.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "msoedov/agentic_security",
+   "number": 75,
+   "title": "Develop an operator functional interface to allow LLMs to orchestrate tests",
+   "url": "https://github.com/msoedov/agentic_security/issues/75",
+   "labels": [
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2025-01-16T15:12:36Z",
+   "language": "Python",
+   "stars": 2098,
+   "replyHours": 10.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "GraphiteEditor/Graphite",
+   "number": 2879,
+   "title": "Set exported SVG tag ID to its source layer name",
+   "url": "https://github.com/GraphiteEditor/Graphite/issues/2879",
+   "labels": [
+    "Good First Issue"
+   ],
+   "comments": 10,
+   "updatedAt": "2026-12-16T13:58:38Z",
+   "language": "Rust",
+   "stars": 28383,
+   "replyHours": 11.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "GraphiteEditor/Graphite",
+   "number": 3771,
+   "title": "Line tool needs Ctrl to lock angle only after drag has begun",
+   "url": "https://github.com/GraphiteEditor/Graphite/issues/3771",
+   "labels": [
+    "Good First Issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-10-21T06:35:48Z",
+   "language": "Rust",
+   "stars": 28383,
+   "replyHours": 11.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "GraphiteEditor/Graphite",
+   "number": 2621,
+   "title": "File > Import should allow the user to place the image(s) in the viewport",
+   "url": "https://github.com/GraphiteEditor/Graphite/issues/2621",
+   "labels": [
+    "Good First Issue"
+   ],
+   "comments": 5,
+   "updatedAt": "2026-02-04T00:01:11Z",
+   "language": "Rust",
+   "stars": 28383,
+   "replyHours": 11.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 3125,
+   "title": "MudTable: Allow changing sort direction on mobile",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/3125",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "device: mobile",
+    "stale"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-11-13T06:13:16Z",
+   "language": "C#",
+   "stars": 10687,
+   "replyHours": 32.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 9979,
+   "title": "MudProgressLinear bar inside a MudToolTip does not display",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/9979",
+   "labels": [
+    "bug",
+    "good first issue",
+    "has workaround",
+    "stale"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-11-10T06:16:35Z",
+   "language": "C#",
+   "stars": 10687,
+   "replyHours": 32.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 8025,
+   "title": "Add MinTime and MaxTime properties to MudTimePicker",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/8025",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-10-22T03:41:24Z",
+   "language": "C#",
+   "stars": 10687,
+   "replyHours": 32.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "PrestaShop/PrestaShop",
+   "number": 16420,
+   "title": "Theme.yml - Hooks configuration, alternative to except_pages",
+   "url": "https://github.com/PrestaShop/PrestaShop/issues/16420",
+   "labels": [
+    "Feature",
+    "CO",
+    "Theme & logo",
+    "Ready",
+    "Developer Feature",
+    "PR available",
+    "Good first issue",
+    "Hook",
+    "Hacktoberfest"
+   ],
+   "comments": 2,
+   "updatedAt": "2023-09-21T12:39:20Z",
+   "language": "PHP",
+   "stars": 9304,
+   "replyHours": 0,
+   "replyInstant": true
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 1699,
+   "title": "[cli] container image-based generator",
+   "url": "https://github.com/cdxgen/cdxgen/issues/1699",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-11T06:48:04Z",
+   "language": "JavaScript",
+   "stars": 1167,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 27106,
+   "title": "Given_Image.When_Image_Is_Loaded_From_URL is flaky: it waits only 3 s for a remote image on CI",
+   "url": "https://github.com/unoplatform/uno/issues/27106",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "platform/linux 🐧",
+    "area/tests 🧪",
+    "difficulty/starter 🚀",
+    "area/ci"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-05T22:10:37Z",
+   "language": "C#",
+   "stars": 10145,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 26178,
+   "title": "Headless host logs two input-manager errors on every healthy startup",
+   "url": "https://github.com/unoplatform/uno/issues/26178",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "area/skia ✏️",
+    "project/core-tools 🛠️",
+    "project/input ⌨️",
+    "difficulty/starter 🚀",
+    "platform/desktop 🖥️"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-05T22:01:54Z",
+   "language": "C#",
+   "stars": 10145,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 26154,
+   "title": "WebAssembly apps publish the runtime package's .props, .targets and uno_gl_shim.c as web assets",
+   "url": "https://github.com/unoplatform/uno/issues/26154",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "platform/wasm 🌐",
+    "area/build",
+    "difficulty/starter 🚀"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-05T22:01:09Z",
+   "language": "C#",
+   "stars": 10145,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "lance-format/lance",
+   "number": 1211,
+   "title": "Merge with more than a single column for `left_on` possible?",
+   "url": "https://github.com/lance-format/lance/issues/1211",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "rust",
+    "Stale"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-03T01:48:08Z",
+   "language": "Rust",
+   "stars": 7482,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "lance-format/lance",
+   "number": 1287,
+   "title": "Enable stricter clippy lints",
+   "url": "https://github.com/lance-format/lance/issues/1287",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "rust",
+    "Stale"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-03T01:48:00Z",
+   "language": "Rust",
+   "stars": 7482,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "lance-format/lance",
+   "number": 2039,
+   "title": "`load_indices` should include index config",
+   "url": "https://github.com/lance-format/lance/issues/2039",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "Stale"
+   ],
+   "comments": 4,
+   "updatedAt": "2026-12-03T01:47:23Z",
+   "language": "Rust",
+   "stars": 7482,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 802,
+   "title": "[pnpm] capture requiresBuild and hasBin attributes",
+   "url": "https://github.com/cdxgen/cdxgen/issues/802",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-11-27T04:46:32Z",
+   "language": "JavaScript",
+   "stars": 1167,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "trinodb/trino",
+   "number": 30020,
+   "title": "Oracle Geometry type not handled / not queryable in Trino",
+   "url": "https://github.com/trinodb/trino/issues/30020",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 4,
+   "updatedAt": "2026-11-17T08:14:52Z",
+   "language": "Java",
+   "stars": 13627,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 920,
+   "title": "[formulation] formulation section is not populated without git",
+   "url": "https://github.com/cdxgen/cdxgen/issues/920",
+   "labels": [
+    "good first issue",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-30T16:53:22Z",
+   "language": "JavaScript",
+   "stars": 1167,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "GreptimeTeam/greptimedb",
+   "number": 5905,
+   "title": "[Tracking Issue] Integration with big data ecosystem",
+   "url": "https://github.com/GreptimeTeam/greptimedb/issues/5905",
+   "labels": [
+    "C-enhancement",
+    "good first issue",
+    "tracking-issue",
+    "C-feature",
+    "C-user-experience"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-10-15T17:08:58Z",
+   "language": "Rust",
+   "stars": 6922,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 12751,
+   "title": "add support for signed data types for TTL",
+   "url": "https://github.com/ydb-platform/ydb/issues/12751",
+   "labels": [
+    "good first issue",
+    "improvement",
+    "area/core"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-08-03T03:38:58Z",
+   "language": "C++",
+   "stars": 4795,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 2887,
+   "title": "TMemoryLimitException should be inherited from std::exception",
+   "url": "https://github.com/ydb-platform/ydb/issues/2887",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-08-02T06:55:31Z",
+   "language": "C++",
+   "stars": 4795,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "sgl-project/sglang",
+   "number": 8174,
+   "title": "[Bug] Mllama ambiguous multi-image behaviour",
+   "url": "https://github.com/sgl-project/sglang/issues/8174",
+   "labels": [
+    "good first issue",
+    "help wanted",
+    "Multi-modal"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-07-08T16:38:49Z",
+   "language": "Python",
+   "stars": 40219,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "sgl-project/sglang",
+   "number": 1190,
+   "title": "[Feature] Jamba 1.5 Support PLS",
+   "url": "https://github.com/sgl-project/sglang/issues/1190",
+   "labels": [
+    "good first issue",
+    "new-model"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-03-11T17:32:06Z",
+   "language": "Python",
+   "stars": 40219,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "trinodb/trino",
+   "number": 4720,
+   "title": "EXPLAIN ANALYZE removes top stage",
+   "url": "https://github.com/trinodb/trino/issues/4720",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-01-02T12:25:33Z",
+   "language": "Java",
+   "stars": 13627,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "GreptimeTeam/greptimedb",
+   "number": 6621,
+   "title": "Add config option to host on subpath",
+   "url": "https://github.com/GreptimeTeam/greptimedb/issues/6621",
+   "labels": [
+    "good first issue",
+    "C-feature"
+   ],
+   "comments": 6,
+   "updatedAt": "2025-09-22T09:31:30Z",
+   "language": "Rust",
+   "stars": 6922,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/eventmesh",
+   "number": 3764,
+   "title": "[Enhancement] unnecessary assignment to the blank identifier [consumer.go]",
+   "url": "https://github.com/apache/eventmesh/issues/3764",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "Stale"
+   ],
+   "comments": 3,
+   "updatedAt": "2025-09-02T18:37:30Z",
+   "language": "Java",
+   "stars": 1765,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "GreptimeTeam/greptimedb",
+   "number": 6546,
+   "title": "Unable to list tables in GreptimeDB using the database client in VSCode",
+   "url": "https://github.com/GreptimeTeam/greptimedb/issues/6546",
+   "labels": [
+    "C-enhancement",
+    "good first issue"
+   ],
+   "comments": 5,
+   "updatedAt": "2025-07-24T03:45:23Z",
+   "language": "Rust",
+   "stars": 6922,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "lapce/lapce",
+   "number": 1738,
+   "title": "Ability to change signature position",
+   "url": "https://github.com/lapce/lapce/issues/1738",
+   "labels": [
+    "C-feature",
+    "good first issue",
+    "A-ui"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-07-22T19:12:55Z",
+   "language": "Rust",
+   "stars": 39284,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "ydb-platform/ydb",
+   "number": 18574,
+   "title": "ydb tools restore: restore scheme objects concurrently",
+   "url": "https://github.com/ydb-platform/ydb/issues/18574",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2025-05-20T13:31:27Z",
+   "language": "C++",
+   "stars": 4795,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/eventmesh",
+   "number": 4962,
+   "title": "[Enhancement] Upgrade jetcd-core to 0.7.7",
+   "url": "https://github.com/apache/eventmesh/issues/4962",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "Stale"
+   ],
+   "comments": 2,
+   "updatedAt": "2024-09-10T18:35:13Z",
+   "language": "Java",
+   "stars": 1765,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "apache/eventmesh",
+   "number": 3761,
+   "title": "[Enhancement] eliminate type assertions in the switch case.[jqer.go]",
+   "url": "https://github.com/apache/eventmesh/issues/3761",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "Stale"
+   ],
+   "comments": 1,
+   "updatedAt": "2024-07-22T18:34:15Z",
+   "language": "Java",
+   "stars": 1765,
+   "replyHours": null,
+   "replyInstant": false
+  }
+ ]
+}
