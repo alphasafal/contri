@@ -1,0 +1,1258 @@
+{
+ "generatedAt": "2027-01-02T10:37:52.719Z",
+ "issues": [
+  {
+   "repo": "study8677/repobrain",
+   "number": 541,
+   "title": "Keep Python call-site ordering consistent across directories before applying Ask’s result cap",
+   "url": "https://github.com/study8677/repobrain/issues/541",
+   "labels": [
+    "bug",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-12-31T20:41:06Z",
+   "language": "Python",
+   "stars": 1395,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "study8677/repobrain",
+   "number": 278,
+   "title": "Resolve quoted home-relative workspace paths in rb ask",
+   "url": "https://github.com/study8677/repobrain/issues/278",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-28T13:52:31Z",
+   "language": "Python",
+   "stars": 1395,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "study8677/repobrain",
+   "number": 467,
+   "title": "Preserve test-location suggestions for BOM-prefixed Python test files",
+   "url": "https://github.com/study8677/repobrain/issues/467",
+   "labels": [
+    "bug",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-24T19:11:34Z",
+   "language": "Python",
+   "stars": 1395,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 14680,
+   "title": "Consolidate registerSerde APIs in HiveConnector to a single API",
+   "url": "https://github.com/velox-foundation/velox/issues/14680",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-12-04T21:34:05Z",
+   "language": "C++",
+   "stars": 4366,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 2262,
+   "title": "Add Presto functions",
+   "url": "https://github.com/velox-foundation/velox/issues/2262",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 48,
+   "updatedAt": "2024-04-23T03:09:19Z",
+   "language": "C++",
+   "stars": 4366,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "velox-foundation/velox",
+   "number": 7389,
+   "title": "Improve enabling/disabling Velox Warnings during build",
+   "url": "https://github.com/velox-foundation/velox/issues/7389",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 4,
+   "updatedAt": "2023-11-03T03:47:20Z",
+   "language": "C++",
+   "stars": 4366,
+   "replyHours": 0.3,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 28208,
+   "title": "Win32: with an extended title bar, the minimize, maximize and close buttons stay over the page in full screen and take its clicks",
+   "url": "https://github.com/unoplatform/uno/issues/28208",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "triage/untriaged",
+    "difficulty/starter 🚀",
+    "area/windowing",
+    "platform/desktop 🖥️"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-29T19:11:38Z",
+   "language": "C#",
+   "stars": 10151,
+   "replyHours": 1.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 28200,
+   "title": "WebAssembly: a failed save to a picked file goes unnoticed, because `await using` neither waits for the write nor throws",
+   "url": "https://github.com/unoplatform/uno/issues/28200",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "platform/wasm 🌐",
+    "triage/untriaged",
+    "area/storage 📦",
+    "project/non-ui ⚙️",
+    "difficulty/starter 🚀"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-29T18:39:55Z",
+   "language": "C#",
+   "stars": 10151,
+   "replyHours": 1.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "unoplatform/uno",
+   "number": 28183,
+   "title": "Win32: an `OverlappedPresenter` that was replaced still changes the window, for example `Restore()` during full screen",
+   "url": "https://github.com/unoplatform/uno/issues/28183",
+   "labels": [
+    "kind/bug",
+    "good first issue",
+    "triage/untriaged",
+    "difficulty/starter 🚀",
+    "area/windowing",
+    "platform/win32 🪟"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-29T14:59:36Z",
+   "language": "C#",
+   "stars": 10151,
+   "replyHours": 1.4,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 3125,
+   "title": "MudTable: Allow changing sort direction on mobile",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/3125",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "device: mobile",
+    "stale"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-11-13T06:13:16Z",
+   "language": "C#",
+   "stars": 10687,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 8025,
+   "title": "Add MinTime and MaxTime properties to MudTimePicker",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/8025",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-10-22T03:41:24Z",
+   "language": "C#",
+   "stars": 10687,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "MudBlazor/MudBlazor",
+   "number": 10969,
+   "title": "DatePicker month selection does not update with PickerActions and static variant",
+   "url": "https://github.com/MudBlazor/MudBlazor/issues/10969",
+   "labels": [
+    "bug",
+    "good first issue",
+    "stale"
+   ],
+   "comments": 8,
+   "updatedAt": "2026-10-18T06:18:23Z",
+   "language": "C#",
+   "stars": 10687,
+   "replyHours": 1.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "pipeshub-ai/pipeshub-ai",
+   "number": 5048,
+   "title": "Re-enable PagerDuty in the MCP server catalog",
+   "url": "https://github.com/pipeshub-ai/pipeshub-ai/issues/5048",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-11-11T14:04:00Z",
+   "language": "Python",
+   "stars": 4238,
+   "replyHours": 2,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1762,
+   "title": "[Hotkeys] Link to relevant user setting on keyboard shortcut page",
+   "url": "https://github.com/e621ng/glutamate/issues/1762",
+   "labels": [
+    "Type: Feature",
+    "Lang: Ruby",
+    "Lang: HTML",
+    "UI",
+    "Hotkeys",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 4,
+   "updatedAt": "2027-01-02T09:57:42Z",
+   "language": "Ruby",
+   "stars": 617,
+   "replyHours": 2.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1794,
+   "title": "Upload form missing a number of options",
+   "url": "https://github.com/e621ng/glutamate/issues/1794",
+   "labels": [
+    "Type: Feature",
+    "Lang: JS",
+    "Lang: HTML",
+    "Lang: CSS",
+    "Uploads",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-06-30T17:49:30Z",
+   "language": "Ruby",
+   "stars": 617,
+   "replyHours": 2.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "e621ng/glutamate",
+   "number": 1829,
+   "title": "[UI] Add data elements to indexes, tables, and partials",
+   "url": "https://github.com/e621ng/glutamate/issues/1829",
+   "labels": [
+    "Type: Project",
+    "UI",
+    "Good first issue",
+    "Help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-04-15T15:37:32Z",
+   "language": "Ruby",
+   "stars": 617,
+   "replyHours": 2.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "gitextensions/gitextensions",
+   "number": 9160,
+   "title": "Improve `EnvironmentPathsProvider.IsValidPath` API",
+   "url": "https://github.com/gitextensions/gitextensions/issues/9160",
+   "labels": [
+    "up-for-grabs",
+    "good first issue"
+   ],
+   "comments": 4,
+   "updatedAt": "2025-07-04T06:46:59Z",
+   "language": "C#",
+   "stars": 8681,
+   "replyHours": 3.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "gitextensions/gitextensions",
+   "number": 9144,
+   "title": "Format Patch Dialog: UX issues",
+   "url": "https://github.com/gitextensions/gitextensions/issues/9144",
+   "labels": [
+    "area: user experience",
+    "up-for-grabs",
+    "good first issue"
+   ],
+   "comments": 2,
+   "updatedAt": "2023-08-03T03:07:23Z",
+   "language": "C#",
+   "stars": 8681,
+   "replyHours": 3.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "gitextensions/gitextensions",
+   "number": 8665,
+   "title": "Main settings window reports Git shell tools not available/configured correctly, when they are",
+   "url": "https://github.com/gitextensions/gitextensions/issues/8665",
+   "labels": [
+    "up-for-grabs",
+    "good first issue"
+   ],
+   "comments": 6,
+   "updatedAt": "2022-11-28T15:01:28Z",
+   "language": "C#",
+   "stars": 8681,
+   "replyHours": 3.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "mxsm/rocketmq-rust",
+   "number": 16936,
+   "title": "[Refactor♻️] Describe registration rollback and capacity release in a rocketmq-transport test name",
+   "url": "https://github.com/mxsm/rocketmq-rust/issues/16936",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "refactor♻️",
+    "rust",
+    "Difficulty level/Easy"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-02T09:56:47Z",
+   "language": "Rust",
+   "stars": 1612,
+   "replyHours": 4,
+   "replyInstant": false
+  },
+  {
+   "repo": "mxsm/rocketmq-rust",
+   "number": 16935,
+   "title": "[Refactor♻️] Name the deferred response result in the rocketmq-transport receipt helper",
+   "url": "https://github.com/mxsm/rocketmq-rust/issues/16935",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "refactor♻️",
+    "rust",
+    "Difficulty level/Easy"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-02T09:56:39Z",
+   "language": "Rust",
+   "stars": 1612,
+   "replyHours": 4,
+   "replyInstant": false
+  },
+  {
+   "repo": "mxsm/rocketmq-rust",
+   "number": 16934,
+   "title": "[Refactor♻️] Name the registration result in the rocketmq-transport expiry test helper",
+   "url": "https://github.com/mxsm/rocketmq-rust/issues/16934",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "refactor♻️",
+    "rust",
+    "Difficulty level/Easy"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-02T08:23:32Z",
+   "language": "Rust",
+   "stars": 1612,
+   "replyHours": 4,
+   "replyInstant": false
+  },
+  {
+   "repo": "ggml-org/llama.cpp",
+   "number": 10747,
+   "title": "Compile bug: ios swift xcode build error when upgrade to llama : use cmake for swift build ",
+   "url": "https://github.com/ggml-org/llama.cpp/issues/10747",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "build"
+   ],
+   "comments": 41,
+   "updatedAt": "2025-03-21T15:58:29Z",
+   "language": "C++",
+   "stars": 141624,
+   "replyHours": 4.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "ggml-org/llama.cpp",
+   "number": 5276,
+   "title": "MiniCPM 2b model support?",
+   "url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+   "labels": [
+    "enhancement",
+    "good first issue"
+   ],
+   "comments": 26,
+   "updatedAt": "2024-04-23T08:21:55Z",
+   "language": "C++",
+   "stars": 141624,
+   "replyHours": 4.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "fournarin/claymation",
+   "number": 441,
+   "title": "A bowl of noodles: a new vertical scene for the playground",
+   "url": "https://github.com/fournarin/claymation/issues/441",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "good first issue",
+    "scene"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-02T08:44:57Z",
+   "language": "JavaScript",
+   "stars": 2367,
+   "replyHours": 5,
+   "replyInstant": false
+  },
+  {
+   "repo": "fournarin/claymation",
+   "number": 438,
+   "title": "\"Draw one for me\" should know how to draw a pig",
+   "url": "https://github.com/fournarin/claymation/issues/438",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "good first issue",
+    "drawing"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-02T08:44:55Z",
+   "language": "JavaScript",
+   "stars": 2367,
+   "replyHours": 5,
+   "replyInstant": false
+  },
+  {
+   "repo": "fournarin/claymation",
+   "number": 437,
+   "title": "\"Draw one for me\" should know how to draw a bee",
+   "url": "https://github.com/fournarin/claymation/issues/437",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "good first issue",
+    "drawing"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-02T08:44:55Z",
+   "language": "JavaScript",
+   "stars": 2367,
+   "replyHours": 5,
+   "replyInstant": false
+  },
+  {
+   "repo": "TabularisDB/tabularis",
+   "number": 2194,
+   "title": "[Feat]: Add the Grok Build terminal app (grok) as a one-click MCP client",
+   "url": "https://github.com/TabularisDB/tabularis/issues/2194",
+   "labels": [
+    "good first issue",
+    "feature request",
+    "area: ai"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-29T22:38:34Z",
+   "language": "TypeScript",
+   "stars": 5893,
+   "replyHours": 5.1,
+   "replyInstant": false
+  },
+  {
+   "repo": "phpmyadmin/phpmyadmin",
+   "number": 17618,
+   "title": "UI/UX regression: Missing tbl_group link in navigation tree for groups",
+   "url": "https://github.com/phpmyadmin/phpmyadmin/issues/17618",
+   "labels": [
+    "Bug",
+    "UI",
+    "good first issue",
+    "affects/5.2"
+   ],
+   "comments": 5,
+   "updatedAt": "2025-08-04T07:37:21Z",
+   "language": "PHP",
+   "stars": 8001,
+   "replyHours": 6,
+   "replyInstant": false
+  },
+  {
+   "repo": "phpmyadmin/phpmyadmin",
+   "number": 16213,
+   "title": "Chosen label not shown on GIS-visualization.",
+   "url": "https://github.com/phpmyadmin/phpmyadmin/issues/16213",
+   "labels": [
+    "Bug",
+    "help wanted",
+    "good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2025-01-16T11:24:52Z",
+   "language": "PHP",
+   "stars": 8001,
+   "replyHours": 6,
+   "replyInstant": false
+  },
+  {
+   "repo": "phpmyadmin/phpmyadmin",
+   "number": 17403,
+   "title": "Back button from another theme",
+   "url": "https://github.com/phpmyadmin/phpmyadmin/issues/17403",
+   "labels": [
+    "Bug",
+    "UI",
+    "good first issue",
+    "affects/5.2",
+    "affects/6.0",
+    "confirmed/5.2",
+    "confirmed/6.0"
+   ],
+   "comments": 7,
+   "updatedAt": "2025-01-16T11:24:00Z",
+   "language": "PHP",
+   "stars": 8001,
+   "replyHours": 6,
+   "replyInstant": false
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 4999,
+   "title": "Mark Python packages that ship native extension modules or GPU device code",
+   "url": "https://github.com/cdxgen/cdxgen/issues/4999",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "lang:python",
+    "ai-contribution-allowed",
+    "ai-auto",
+    "memory-safety"
+   ],
+   "comments": 2,
+   "updatedAt": "2027-01-01T15:17:41Z",
+   "language": "JavaScript",
+   "stars": 1169,
+   "replyHours": 8.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 5001,
+   "title": "Record fuzzing evidence per component (harnesses, OSS-Fuzz and ClusterFuzzLite)",
+   "url": "https://github.com/cdxgen/cdxgen/issues/5001",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "ai-contribution-allowed",
+    "ai-auto",
+    "memory-safety"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-31T15:31:38Z",
+   "language": "JavaScript",
+   "stars": 1169,
+   "replyHours": 8.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "cdxgen/cdxgen",
+   "number": 5207,
+   "title": "Run the server on node:http without middleware packages",
+   "url": "https://github.com/cdxgen/cdxgen/issues/5207",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "mode:server",
+    "dependency",
+    "ai-contribution-allowed"
+   ],
+   "comments": 1,
+   "updatedAt": "2026-12-31T15:31:35Z",
+   "language": "JavaScript",
+   "stars": 1169,
+   "replyHours": 8.7,
+   "replyInstant": false
+  },
+  {
+   "repo": "logisim-evolution/logisim-evolution",
+   "number": 1662,
+   "title": "No icon to launch logisim-evolution on snap version",
+   "url": "https://github.com/logisim-evolution/logisim-evolution/issues/1662",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "linux",
+    "good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-09-07T12:48:41Z",
+   "language": "Java",
+   "stars": 8102,
+   "replyHours": 11.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "logisim-evolution/logisim-evolution",
+   "number": 1970,
+   "title": "AppImage",
+   "url": "https://github.com/logisim-evolution/logisim-evolution/issues/1970",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "pri -1",
+    "linux",
+    "good first issue"
+   ],
+   "comments": 5,
+   "updatedAt": "2026-09-07T08:50:18Z",
+   "language": "Java",
+   "stars": 8102,
+   "replyHours": 11.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "logisim-evolution/logisim-evolution",
+   "number": 1902,
+   "title": "Feature Request - TinyFPGA BX synthesis",
+   "url": "https://github.com/logisim-evolution/logisim-evolution/issues/1902",
+   "labels": [
+    "enhancement",
+    "help wanted",
+    "pri std",
+    "good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2024-05-15T12:55:07Z",
+   "language": "Java",
+   "stars": 8102,
+   "replyHours": 11.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "stdlib-js/stdlib",
+   "number": 3429,
+   "title": "[RFC]: Add C implementation for `@stdlib/stats/base/dists/beta/median`",
+   "url": "https://github.com/stdlib-js/stdlib/issues/3429",
+   "labels": [
+    "RFC",
+    "Feature",
+    "Statistics",
+    "Accepted",
+    "Good First Issue",
+    "priority: Normal",
+    "C",
+    "difficulty: 2"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-08-22T21:23:45Z",
+   "language": "JavaScript",
+   "stars": 6073,
+   "replyHours": 13.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "stdlib-js/stdlib",
+   "number": 3508,
+   "title": "[RFC]: Add C implementation for `@stdlib/stats/base/dists/chisquare/pdf`",
+   "url": "https://github.com/stdlib-js/stdlib/issues/3508",
+   "labels": [
+    "RFC",
+    "Feature",
+    "Statistics",
+    "Accepted",
+    "Good First Issue",
+    "priority: Normal",
+    "C",
+    "difficulty: 2"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-08-22T14:22:05Z",
+   "language": "JavaScript",
+   "stars": 6073,
+   "replyHours": 13.2,
+   "replyInstant": false
+  },
+  {
+   "repo": "spiceai/spiceai",
+   "number": 4869,
+   "title": "Apache Doris data connector feature request",
+   "url": "https://github.com/spiceai/spiceai/issues/4869",
+   "labels": [
+    "good first issue",
+    "area/data-connectors",
+    "help wanted",
+    "community",
+    "kind/feature"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-09-12T09:29:48Z",
+   "language": "Rust",
+   "stars": 3155,
+   "replyHours": 14.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "organicmaps/organicmaps",
+   "number": 12106,
+   "title": "Make sure opening hours show proper schedule on selecting another POI",
+   "url": "https://github.com/organicmaps/organicmaps/issues/12106",
+   "labels": [
+    "Good first issue",
+    "Android",
+    "UI"
+   ],
+   "comments": 7,
+   "updatedAt": "2026-10-09T07:00:19Z",
+   "language": "C++",
+   "stars": 16570,
+   "replyHours": 22.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "organicmaps/organicmaps",
+   "number": 10142,
+   "title": "Add Bluesky and Mastodon to the Edit Place screen",
+   "url": "https://github.com/organicmaps/organicmaps/issues/10142",
+   "labels": [
+    "Good first issue",
+    "Raw Idea",
+    "Editor",
+    "POI Info"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-09-09T06:31:06Z",
+   "language": "C++",
+   "stars": 16570,
+   "replyHours": 22.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "organicmaps/organicmaps",
+   "number": 10784,
+   "title": "Distance to stop in route",
+   "url": "https://github.com/organicmaps/organicmaps/issues/10784",
+   "labels": [
+    "Good first issue",
+    "UI",
+    "Route Planning"
+   ],
+   "comments": 10,
+   "updatedAt": "2026-07-30T14:56:29Z",
+   "language": "C++",
+   "stars": 16570,
+   "replyHours": 22.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 2478,
+   "title": "[FEATURE REQUEST]Add Customizable Key Remapping to the Editor via a Config File",
+   "url": "https://github.com/stride3d/stride/issues/2478",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area-GameStudio",
+    "area-Input"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-31T01:11:43Z",
+   "language": "C#",
+   "stars": 8046,
+   "replyHours": 39.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 1726,
+   "title": "Wiki - Add the below so we know how to update contributors in Readme",
+   "url": "https://github.com/stride3d/stride/issues/1726",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "priority-Low",
+    "area-Doc"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-10-31T01:06:22Z",
+   "language": "C#",
+   "stars": 8046,
+   "replyHours": 39.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "stride3d/stride",
+   "number": 257,
+   "title": "[Request] Video Tutorials ",
+   "url": "https://github.com/stride3d/stride/issues/257",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "area-Doc"
+   ],
+   "comments": 6,
+   "updatedAt": "2026-10-31T01:02:24Z",
+   "language": "C#",
+   "stars": 8046,
+   "replyHours": 39.6,
+   "replyInstant": false
+  },
+  {
+   "repo": "TeamNewPipe/NewPipe",
+   "number": 4296,
+   "title": "Popup restores bad size",
+   "url": "https://github.com/TeamNewPipe/NewPipe/issues/4296",
+   "labels": [
+    "bug",
+    "good first issue",
+    "player"
+   ],
+   "comments": 11,
+   "updatedAt": "2026-11-02T21:33:00Z",
+   "language": "Java",
+   "stars": 41763,
+   "replyHours": 58.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "TeamNewPipe/NewPipe",
+   "number": 9161,
+   "title": "Visual Bug: Player Notification Thumbnail and Colorization only displaying in certain cases.",
+   "url": "https://github.com/TeamNewPipe/NewPipe/issues/9161",
+   "labels": [
+    "bug",
+    "good first issue",
+    "GUI",
+    "player notification"
+   ],
+   "comments": 2,
+   "updatedAt": "2026-10-26T20:09:13Z",
+   "language": "Java",
+   "stars": 41763,
+   "replyHours": 58.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "TeamNewPipe/NewPipe",
+   "number": 11708,
+   "title": "Crash while scrolling comments section or playing popup and rotating the phone",
+   "url": "https://github.com/TeamNewPipe/NewPipe/issues/11708",
+   "labels": [
+    "bug",
+    "good first issue",
+    "comments"
+   ],
+   "comments": 8,
+   "updatedAt": "2026-10-24T02:50:07Z",
+   "language": "Java",
+   "stars": 41763,
+   "replyHours": 58.5,
+   "replyInstant": false
+  },
+  {
+   "repo": "SemanticMediaWiki/SemanticMediaWiki",
+   "number": 1218,
+   "title": "Docker support for SemanticMediaWiki",
+   "url": "https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/1218",
+   "labels": [
+    "infrastructure",
+    "good first issue"
+   ],
+   "comments": 16,
+   "updatedAt": "2026-05-29T18:41:18Z",
+   "language": "PHP",
+   "stars": 633,
+   "replyHours": 132.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "SemanticMediaWiki/SemanticMediaWiki",
+   "number": 4184,
+   "title": "Ask UX",
+   "url": "https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/4184",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "UX"
+   ],
+   "comments": 1,
+   "updatedAt": "2023-03-24T17:46:32Z",
+   "language": "PHP",
+   "stars": 633,
+   "replyHours": 132.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "SemanticMediaWiki/SemanticMediaWiki",
+   "number": 4835,
+   "title": "New results format in order to edit the results of the smw query",
+   "url": "https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/4835",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 11,
+   "updatedAt": "2020-09-09T19:29:29Z",
+   "language": "PHP",
+   "stars": 633,
+   "replyHours": 132.8,
+   "replyInstant": false
+  },
+  {
+   "repo": "lingdojo/kana-dojo",
+   "number": 36889,
+   "title": "[good first issue, hacktoberfest] 🍱 Add new Japanese Proverb 1290 (good-first-issue)",
+   "url": "https://github.com/lingdojo/kana-dojo/issues/36889",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "hacktoberfest",
+    "community",
+    "low hanging fruit",
+    "up-for-grabs",
+    "first-timers-only",
+    "good-first-issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2027-01-02T10:31:13Z",
+   "language": "TypeScript",
+   "stars": 4096,
+   "replyHours": 0,
+   "replyInstant": true
+  },
+  {
+   "repo": "lingdojo/kana-dojo",
+   "number": 36871,
+   "title": "[good first issue, hacktoberfest] 🐉 Add new Anime Quote 848 (good-first-issue)",
+   "url": "https://github.com/lingdojo/kana-dojo/issues/36871",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "hacktoberfest",
+    "community",
+    "low hanging fruit",
+    "up-for-grabs",
+    "first-timers-only",
+    "good-first-issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2027-01-02T04:20:57Z",
+   "language": "TypeScript",
+   "stars": 4096,
+   "replyHours": 0,
+   "replyInstant": true
+  },
+  {
+   "repo": "lingdojo/kana-dojo",
+   "number": 36867,
+   "title": "[good first issue, hacktoberfest] 🐙 Add new Trivia Question 881 (good-first-issue)",
+   "url": "https://github.com/lingdojo/kana-dojo/issues/36867",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "hacktoberfest",
+    "community",
+    "low hanging fruit",
+    "up-for-grabs",
+    "first-timers-only",
+    "good-first-issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2027-01-02T02:10:57Z",
+   "language": "TypeScript",
+   "stars": 4096,
+   "replyHours": 0,
+   "replyInstant": true
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 13441,
+   "title": "Stop the portal serving a tax-looking empty statement, and label which document a download produces",
+   "url": "https://github.com/ChurchCRM/CRM/issues/13441",
+   "labels": [
+    "good first issue",
+    "pri:p1",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-01T23:12:06Z",
+   "language": "PHP",
+   "stars": 1042,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 14754,
+   "title": "Sync roster person selections when returning to People Matching",
+   "url": "https://github.com/ChurchCRM/CRM/issues/14754",
+   "labels": [
+    "good first issue",
+    "follow-up",
+    "pri:p1",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-01T23:11:57Z",
+   "language": "PHP",
+   "stars": 1042,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "ChurchCRM/CRM",
+   "number": 14759,
+   "title": "Replace remaining Latin transliteration in the Russian UI",
+   "url": "https://github.com/ChurchCRM/CRM/issues/14759",
+   "labels": [
+    "good first issue",
+    "follow-up",
+    "pri:p1",
+    "help wanted"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-01T23:11:56Z",
+   "language": "PHP",
+   "stars": 1042,
+   "replyHours": 0.2,
+   "replyInstant": true
+  },
+  {
+   "repo": "symfony/symfony",
+   "number": 69751,
+   "title": "Missing translations for Slovenian (sl)",
+   "url": "https://github.com/symfony/symfony/issues/69751",
+   "labels": [
+    "Good first issue",
+    "Help wanted",
+    "Missing translations"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-01T15:26:28Z",
+   "language": "PHP",
+   "stars": 31511,
+   "replyHours": 0.1,
+   "replyInstant": true
+  },
+  {
+   "repo": "symfony/symfony",
+   "number": 69749,
+   "title": "Missing translations for Serbian (sr_Latn)",
+   "url": "https://github.com/symfony/symfony/issues/69749",
+   "labels": [
+    "Good first issue",
+    "Help wanted",
+    "Missing translations"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-01T15:26:27Z",
+   "language": "PHP",
+   "stars": 31511,
+   "replyHours": 0.1,
+   "replyInstant": true
+  },
+  {
+   "repo": "symfony/symfony",
+   "number": 69750,
+   "title": "Missing translations for Slovak (sk)",
+   "url": "https://github.com/symfony/symfony/issues/69750",
+   "labels": [
+    "Good first issue",
+    "Help wanted",
+    "Missing translations"
+   ],
+   "comments": 0,
+   "updatedAt": "2027-01-01T15:26:27Z",
+   "language": "PHP",
+   "stars": 31511,
+   "replyHours": 0.1,
+   "replyInstant": true
+  },
+  {
+   "repo": "martian56/redcell",
+   "number": 1027,
+   "title": "Evidence headings are shortened to Req and Resp",
+   "url": "https://github.com/martian56/redcell/issues/1027",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "frontend"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-30T06:06:15Z",
+   "language": "Python",
+   "stars": 609,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "martian56/redcell",
+   "number": 1025,
+   "title": "A finding without evidence says \"No bound evidence\"",
+   "url": "https://github.com/martian56/redcell/issues/1025",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "frontend"
+   ],
+   "comments": 0,
+   "updatedAt": "2026-12-30T06:06:05Z",
+   "language": "Python",
+   "stars": 609,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 8939,
+   "title": "implement completions for powershell",
+   "url": "https://github.com/oven-sh/bun/issues/8939",
+   "labels": [
+    "enhancement",
+    "good first issue",
+    "windows",
+    "cli"
+   ],
+   "comments": 7,
+   "updatedAt": "2026-12-12T08:19:09Z",
+   "language": "Rust",
+   "stars": 97778,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "AlaSQL/alasql",
+   "number": 1747,
+   "title": "4.1.2 > 4.1.3 break indexedDB queries",
+   "url": "https://github.com/AlaSQL/alasql/issues/1747",
+   "labels": [
+    "Help wanted",
+    "Bug: Code provided to reproduced",
+    "Was previously working",
+    "Good first issue"
+   ],
+   "comments": 3,
+   "updatedAt": "2026-10-21T02:16:05Z",
+   "language": "JavaScript",
+   "stars": 7304,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "oven-sh/bun",
+   "number": 2467,
+   "title": "Documentation and Accessibility",
+   "url": "https://github.com/oven-sh/bun/issues/2467",
+   "labels": [
+    "docs",
+    "good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-11-07T05:08:49Z",
+   "language": "Rust",
+   "stars": 97778,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "AlaSQL/alasql",
+   "number": 1058,
+   "title": "indexedDB engine not throw onerror on IOS 9.3.5 mobile safari",
+   "url": "https://github.com/AlaSQL/alasql/issues/1058",
+   "labels": [
+    "Help wanted",
+    "Bug: Code provided to reproduced",
+    "Good first issue"
+   ],
+   "comments": 1,
+   "updatedAt": "2025-05-31T09:48:21Z",
+   "language": "JavaScript",
+   "stars": 7304,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "cube-js/cube",
+   "number": 642,
+   "title": "Support for dynamodb as datasource",
+   "url": "https://github.com/cube-js/cube/issues/642",
+   "labels": [
+    "help wanted",
+    "good first issue",
+    "data source driver"
+   ],
+   "comments": 9,
+   "updatedAt": "2025-05-30T04:10:42Z",
+   "language": "Rust",
+   "stars": 21857,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "AlaSQL/alasql",
+   "number": 1841,
+   "title": "can not select use where in  json file",
+   "url": "https://github.com/AlaSQL/alasql/issues/1841",
+   "labels": [
+    "Help wanted",
+    "Theme: Code quality",
+    "Bug: Code provided to reproduced",
+    "Good first issue"
+   ],
+   "comments": 8,
+   "updatedAt": "2025-05-27T08:34:29Z",
+   "language": "JavaScript",
+   "stars": 7304,
+   "replyHours": null,
+   "replyInstant": false
+  },
+  {
+   "repo": "TarteelAI/quranic-universal-library",
+   "number": 143,
+   "title": "Generate page images with v4 script ",
+   "url": "https://github.com/TarteelAI/quranic-universal-library/issues/143",
+   "labels": [
+    "good first issue"
+   ],
+   "comments": 0,
+   "updatedAt": "2024-10-24T10:49:19Z",
+   "language": "Ruby",
+   "stars": 1234,
+   "replyHours": null,
+   "replyInstant": false
+  }
+ ]
+}
